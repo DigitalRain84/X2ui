@@ -27,6 +27,18 @@ and almost every panel can be resized by hand afterwards.
 Everything updates every 2 seconds, which is HWiNFO's own rate. The exceptions are the Clock (every second, for the second hand),
 Music (every second for the track clock; every 50 ms only while LIVE spectrum is on) and Fan Monitoring while blade animation is on.
 
+## Screenshots
+
+X2UI picks a layout for the screen it's given. The same panels at 21:9, 16:9 and 32:9:
+
+<p align="center"><img src="docs/layout-21x9.png" alt="X2UI at 21:9 (3440x1440)" width="100%"></p>
+<p align="center"><img src="docs/layout-16x9.png" alt="X2UI at 16:9 (2560x1440)" width="100%"></p>
+<p align="center"><img src="docs/layout-32x9.png" alt="X2UI at 32:9 (5120x1440)" width="100%"></p>
+
+Weather with radar, Music, Critical Monitoring's alert settings, and X2ui Settings:
+
+<p align="center"><img src="docs/panels.png" alt="Weather, Music, critical temperature alerts and X2ui Settings" width="100%"></p>
+
 ## Requirements
 
 - Windows 10 or 11
@@ -53,6 +65,8 @@ Either way, **Setup** walks you through the rest. There are five steps and you n
 4. **Apps**: browser for links, Quick Launch apps, and games for Game Mode.
 5. **Finish**: theme, language and units, and the radar map key (below).
 
+<p align="center"><img src="docs/setup.png" alt="Setup: layout and sensor steps" width="100%"></p>
+
 Setup can be run again at any time from X2ui Settings.
 
 ### Radar map key (free)
@@ -69,6 +83,8 @@ Every panel on the deck can be resized: click the resize icon in its header.
 The screen dims and shows the panel's outline. Click an edge, then click where it should go, or type an exact width
 and height. Right-click or **CANCEL** leaves without saving. The contents redraw to fit, because everything is drawn
 rather than stretched. CPU and GPU keep their shape and scale as a whole.
+
+<p align="center"><img src="docs/resize.png" alt="Resize mode on the Fan Monitoring panel" width="100%"></p>
 
 ## Updates
 
