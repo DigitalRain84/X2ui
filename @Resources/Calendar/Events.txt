@@ -1,0 +1,6 @@
+; X2UI calendar events. One per line; lines starting with ; are ignored.
+;   2026-12-09 15:00|Dentist      one day, with a time (reminds you ReminderLead minutes before)
+;   2026-12-31|NYE                one day, all day
+;   yearly 12-24|Eve             every year
+;   monthly 18|Payday            every month on that day
+;   weekly Fri|Pizza             every week on that day

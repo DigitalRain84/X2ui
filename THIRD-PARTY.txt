@@ -1,0 +1,19 @@
+Third-party parts shipped with X2UI (unchanged, as their authors released them)
+
+FrostedGlass Rainmeter plugin 1.2.0, 64-bit and 32-bit  (@Resources/SkinPlugins/FrostedGlass/x64 and x86)
+  Copyright (c) 2018 theAzack9, khanhas, Meti0X7CB, KazukiGames82
+  Licence: GNU General Public License v3.0
+  Source code: https://github.com/KazukiGames82/RmPlugin-FrostedGlass  (release v1.2.0)
+
+AppVolume Rainmeter plugin 1.2.3, 64-bit and 32-bit  (@Resources/SkinPlugins/AppVolume/x64 and x86)
+  Copyright (c) 2018 khanhas
+  Licence: GNU General Public License v3.0
+  Source code: https://github.com/khanhas/AppVolumePlugin
+
+Both are separate programs that Rainmeter loads; X2UI's own files stay under its MIT licence (LICENSE.txt).
+The .rmskin package also carries them in Plugins/32bit and Plugins/64bit, where Rainmeter's installer expects them.
+The full text of the GNU GPL v3 is in @Resources/SkinPlugins/GPL-3.0.txt, and at https://www.gnu.org/licenses/gpl-3.0.txt
+
+Oxanium font  (@Resources/Fonts)
+  Copyright 2019 The Oxanium Project Authors
+  Licence: SIL Open Font License 1.1 (@Resources/Fonts/Oxanium-OFL.txt)

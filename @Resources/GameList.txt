@@ -1,0 +1,5 @@
+; X2UI auto game mode: one program per line (the .exe name). Steam, Epic and Xbox games are found
+; automatically from their install folders (programs with a window only); add anything else here.
+; Start a line with ! for a program that should never count as a game, e.g. !wallpaper64.exe
+; The last program that switched game mode on is GMLastGame in Variables.inc.
+example-game.exe

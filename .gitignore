@@ -1,0 +1,2 @@
+# release packages: upload these to the GitHub release, never commit them
+dist/
