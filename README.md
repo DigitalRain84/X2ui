@@ -4,7 +4,8 @@
 
 X2UI is a Rainmeter suite that turns a spare monitor (or the edge of an ultrawide) into a telemetry deck.
 It reads your sensors from HWiNFO and draws everything itself: rings, bars, histories and gauges, all scalable,
-all in one design language. It arranges itself to fill the screen you give it, from 1280x800 up to 32:9.
+all in one design language. It arranges itself to fill the screen you give it, from 1280x800 up to 32:9,
+and almost every panel can be resized by hand afterwards.
 
 ## What's in it
 
@@ -47,7 +48,8 @@ Either way, **Setup** walks you through the rest. There are five steps and you n
 1. **System check**: Rainmeter version, HWiNFO, Gadget output, and how many sensors it can see.
    It also adds the two plugins X2UI uses (FrostedGlass and AppVolume) if they're missing.
 2. **Layout**: which monitor, which panels to load. X2UI picks the arrangement that fills that screen.
-3. **Sensors**: pick your CPU, GPU, fan, drive and voltage sensors from lists of what HWiNFO reports.
+3. **Sensors**: X2UI auto-detects your CPU, GPU, frame-rate, temperature, voltage and fan sensors from what HWiNFO reports.
+   Anything it gets wrong can be changed from lists of every reading.
 4. **Apps**: browser for links, Quick Launch apps, and games for Game Mode.
 5. **Finish**: theme, language and units, and the radar map key (below).
 
@@ -60,6 +62,13 @@ without one, the map tiles carry an "API key required" watermark.
 Get one at [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey/) (Setup's **GET A FREE KEY** button opens it),
 then paste it into Setup's **CARTO MAP KEY** box or the same box in Weather Settings.
 Forecasts (Open-Meteo) and radar frames (RainViewer) need no key.
+
+## Resizing panels
+
+Every panel on the deck can be resized: click the resize icon in its header.
+The screen dims and shows the panel's outline. Click an edge, then click where it should go, or type an exact width
+and height. Right-click or **CANCEL** leaves without saving. The contents redraw to fit, because everything is drawn
+rather than stretched. CPU and GPU keep their shape and scale as a whole.
 
 ## Updates
 
