@@ -2,7 +2,7 @@
 
 # X2UI 4.0.0
 
-X2UI is a Rainmeter suite that turns a spare monitor (or the edge of an ultrawide) into a telemetry deck.
+X2UI is a Rainmeter suite that turns your desktop into a telemetry deck.
 It reads your sensors from HWiNFO and draws everything itself: rings, bars, histories and gauges, all scalable,
 all in one design language. It arranges itself to fill the screen you give it, from 1280x800 up to 32:9,
 and almost every panel can be resized by hand afterwards.
