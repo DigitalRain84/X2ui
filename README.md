@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" alt="X2UI telemetry dashboard" width="100%"></p>
 
-# X2UI 4.0.0
+# X2UI Telemetry Dashboard
 
 X2UI is a Rainmeter suite that turns your desktop into a telemetry deck.
 It reads your sensors from HWiNFO and draws everything itself: rings, bars, histories and gauges, all scalable,
