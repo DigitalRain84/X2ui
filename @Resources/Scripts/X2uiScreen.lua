@@ -1,0 +1,109 @@
+-- X2uiScreen.lua (X2UI 4): monitor geometry in the units Rainmeter places skins in.
+--   X2Screen.get('WORKAREAX@5')   like tonumber(SKIN:ReplaceVariables('#WORKAREAX@5#')), in placement units
+--   X2Screen.monitors()           every monitor once: { idx, x, y, w, h (placement units), pw, ph (physical pixels), k }
+--   X2Screen.k(n)                 physical pixels per placement unit on monitor n (1 in Rainmeter 4.5)
+-- Rainmeter 4.5 works in physical pixels: the #SCREENAREA# / #WORKAREA# variables are used as they are.
+-- Rainmeter 5.0 follows Windows display scaling. Those variables are logical (physical / scaling), and skins are placed in
+-- logical units too - unless Rainmeter.exe carries Windows' "Override high DPI scaling behavior: Application" setting (a
+-- common fix in the 4.5 days): then 5.0 places skins in physical pixels and zooms them back to 100%, while the variables
+-- stay logical, so a layout worked out from them lands short and high. In that case the physical sizes are used, from
+-- 5.0's [$Display...] variables (MeasureX2Screen), matched to each monitor number by its logical rectangle.
+X2Screen = {}
+local NF = 17                 -- fields per display in MeasureX2Screen, see screen.py
+local function ms(n) local m = SKIN:GetMeasure(n); return m and m:GetStringValue() or '' end
+local function lv(k) return tonumber(SKIN:ReplaceVariables('#' .. k .. '#')) end
+
+local function data()
+    local m = SKIN:GetMeasure('MeasureX2Screen'); if not m then return nil end
+    SKIN:Bang('!UpdateMeasure', 'MeasureX2Screen')
+    local s = m:GetStringValue() or ''
+    if s == '' or s:find('[$', 1, true) then return nil end            -- Rainmeter 4.5
+    local t = {}
+    for v in (s .. '|'):gmatch('([^|]*)|') do t[#t + 1] = tonumber(v) or 0 end
+    local d = { count = t[1], x = t[2], y = t[3], px = t[4], py = t[5], zoom = t[6], dpi = t[7], disp = {} }
+    for i = 0, (#t - 7) / NF - 1 do
+        local b = 7 + i * NF
+        local e = { X = t[b + 1], Y = t[b + 2], W = t[b + 3], H = t[b + 4], PX = t[b + 5], PY = t[b + 6], PW = t[b + 7], PH = t[b + 8],
+                    WX = t[b + 9], WY = t[b + 10], WW = t[b + 11], WH = t[b + 12], WPX = t[b + 13], WPY = t[b + 14], WPW = t[b + 15],
+                    WPH = t[b + 16], DPI = t[b + 17] }
+        if e.W > 0 and e.PW > 0 then d.disp[#d.disp + 1] = e end
+    end
+    return d
+end
+
+-- true when skins are placed in physical pixels while the monitor variables are logical (see above)
+local function physical(d)
+    if not d then return false end
+    local scaled = false
+    for _, e in ipairs(d.disp) do if math.abs(e.PW - e.W) > 1 or math.abs(e.PH - e.H) > 1 then scaled = true end end
+    if not scaled then return false end                                 -- 100% everywhere: both are the same
+    if d.dpi > 1.01 then
+        -- on a scaled monitor the skin's own numbers tell: placed in physical pixels, its physical and logical
+        -- positions are the same; at 0,0 they are the same anyway, and the 4.5-style zoom (1 / scaling) tells
+        if d.x ~= 0 or d.y ~= 0 then return math.abs(d.px - d.x) <= 1 and math.abs(d.py - d.y) <= 1 end
+        if math.abs(d.zoom * d.dpi - 1) < 0.02 then return true end
+    end
+    -- the skin sits on a 100% monitor: Windows' DPI override on Rainmeter.exe decides
+    return (ms('MeasureX2DpiFlag') .. ' ' .. ms('MeasureX2DpiFlag2')):upper():find('HIGHDPIAWARE', 1, true) ~= nil
+end
+
+local cache, cacheAt = nil, -1
+local function state()
+    local now = os.time()                 -- read again each second: a call works through many monitor numbers at once
+    if cache == nil or now ~= cacheAt then local d = data(); cache = { d = d, phys = physical(d) }; cacheAt = now end
+    return cache
+end
+
+-- the 5.0 display whose logical rectangle is the legacy monitor's (pre 'P' = primary, at '@n' or '')
+local function display(d, pre, at)
+    local x, y, w, h = lv(pre .. 'SCREENAREAX' .. at), lv(pre .. 'SCREENAREAY' .. at), lv(pre .. 'SCREENAREAWIDTH' .. at), lv(pre .. 'SCREENAREAHEIGHT' .. at)
+    if not (x and y and w and h) then return nil end
+    for _, e in ipairs(d.disp) do
+        if math.abs(e.X - x) <= 1 and math.abs(e.Y - y) <= 1 and math.abs(e.W - w) <= 1 and math.abs(e.H - h) <= 1 then return e end
+    end
+    return nil
+end
+
+local PHYS = { SCREEN = { X = 'PX', Y = 'PY', WIDTH = 'PW', HEIGHT = 'PH' }, WORK = { X = 'WPX', Y = 'WPY', WIDTH = 'WPW', HEIGHT = 'WPH' } }
+
+function X2Screen.get(k)
+    local legacy = lv(k)
+    local st = state()
+    if not st.phys then return legacy end
+    local pre, kind, field, at = k:match('^(P?)(%u-)AREA(%u+)(.*)$')
+    local e = kind and PHYS[kind] and display(st.d, pre, at)
+    if e then return e[PHYS[kind][field]] end
+    if legacy and st.d.disp[1] then return math.floor(legacy * st.d.disp[1].DPI + 0.5) end
+    return legacy
+end
+
+-- physical pixels per placement unit on monitor n (n '' = the skin's own monitor), and its physical size
+function X2Screen.k(n)
+    local st = state(); if not st.d then return 1, nil, nil end
+    local at = (n and n ~= '') and ('@' .. n) or ''
+    local e = display(st.d, '', at); if not e then return 1, nil, nil end
+    if st.phys then return 1, e.PW, e.PH end
+    return e.PW / math.max(1, e.W), e.PW, e.PH
+end
+
+-- every monitor once, by number: Rainmeter's numbers can have gaps, and a number with no monitor answers with the primary
+-- monitor's values, so a rectangle seen before is the same monitor again
+function X2Screen.monitors()
+    local list, seen = {}, {}
+    for i = 1, 16 do
+        local w = X2Screen.get('SCREENAREAWIDTH@' .. i)
+        if w and w > 0 then
+            local x, y, h = X2Screen.get('SCREENAREAX@' .. i) or 0, X2Screen.get('SCREENAREAY@' .. i) or 0, X2Screen.get('SCREENAREAHEIGHT@' .. i) or 0
+            local key = x .. ',' .. y .. ',' .. w .. ',' .. h
+            if not seen[key] then
+                seen[key] = true
+                local k, pw, ph = X2Screen.k(i)
+                list[#list + 1] = { idx = i, x = x, y = y, w = w, h = h, k = k, pw = pw or math.floor(w * k + 0.5), ph = ph or math.floor(h * k + 0.5) }
+            end
+        end
+    end
+    return list
+end
+
+-- true when Rainmeter.exe carries Windows' DPI override and Rainmeter 5.0 is placing skins in physical pixels
+function X2Screen.physical() return state().phys end

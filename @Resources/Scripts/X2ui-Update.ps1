@@ -1,5 +1,5 @@
 # X2ui-Update.ps1 (X2UI 4): updates the suite from the GitHub releases of UpdateRepo (Variables.inc, e.g. DigitalRain84/X2ui).
-#   -Check   prints one line for X2ui Settings: "V4.0.0 IS CURRENT", "V4.0.1 AVAILABLE", "NO UPDATE REPO SET" or "CHECK FAILED"
+#   -Check   prints one line for X2ui Settings: "V4.0.1 IS CURRENT", "V4.0.2 AVAILABLE", "NO UPDATE REPO SET" or "CHECK FAILED"
 #   -Apply   downloads the newest release and installs it over the suite, keeping your settings
 #   -Auto    -Check, then -Apply when a newer release exists (Master Control runs this when AutoUpdate=1)
 # A release is a tag like v4.0.1 with an asset named X2ui*.zip (or, failing that, GitHub's source zip). The zip holds the X2ui folder

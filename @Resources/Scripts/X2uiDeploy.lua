@@ -185,10 +185,12 @@ end
 function X2Deploy.launch(n, mode, extra)
     local R = SKIN:ReplaceVariables('#ROOTCONFIG#') .. '\\Skins\\'
     local V = SKIN:ReplaceVariables('#@#Variables.inc')
-    local function val(s) return tonumber(SKIN:ReplaceVariables(s)) or 0 end
-    local mx, my = val('#WORKAREAX@' .. n .. '#'), val('#WORKAREAY@' .. n .. '#')
-    local W, H = val('#WORKAREAWIDTH@' .. n .. '#'), val('#WORKAREAHEIGHT@' .. n .. '#')
-    if W <= 0 then mx, my, W, H = val('#WORKAREAX#'), val('#WORKAREAY#'), val('#WORKAREAWIDTH#'), val('#WORKAREAHEIGHT#') end
+    -- monitor geometry in the units skins are placed in (Rainmeter 4.5 and 5.0, X2uiScreen.lua)
+    if not X2Screen then dofile(SKIN:MakePathAbsolute(SKIN:ReplaceVariables('#@#Scripts\\X2uiScreen.lua'))) end
+    local function val(k) return X2Screen.get(k) or 0 end
+    local mx, my = val('WORKAREAX@' .. n), val('WORKAREAY@' .. n)
+    local W, H = val('WORKAREAWIDTH@' .. n), val('WORKAREAHEIGHT@' .. n)
+    if W <= 0 then mx, my, W, H = val('WORKAREAX'), val('WORKAREAY'), val('WORKAREAWIDTH'), val('WORKAREAHEIGHT') end
     -- a second row in use (Fan Monitoring: as FansRows says, below; Drives: as DrivesRows says - auto: 10 drives or more, fewer
     -- are one row with pages so Quick Launch keeps its place; page: never; expand: 6 drives or more):
     -- see growInto. Values are read from the files, so any skin can run a launch (Drives does, when its option changes).
@@ -248,6 +250,9 @@ function X2Deploy.launch(n, mode, extra)
         -- Keep On Screen off first: the skin is still its old monitor's size when it is moved (it only shrinks on the
         -- refresh below), and with it on Windows-edge clamping shoved anything that overhung the screen to the left
         SKIN:Bang('!KeepOnScreen', '0', cfg)
+        -- Snap To Edges off too: Rainmeter pulls a skin onto a neighbour's edge when it is moved or resized near one,
+        -- and with Windows display scaling (Rainmeter 5.0) its reach covers X2UI's 10 px gaps
+        SKIN:Bang('!SnapEdges', '0', cfg)
         SKIN:Bang('!Move', tostring(round(mx + ox + it[2] * s)), tostring(round(my + oy + it[3] * s)), cfg)
     end
     SKIN:Bang('!RefreshGroup', 'X2ui')

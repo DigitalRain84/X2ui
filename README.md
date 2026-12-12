@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" alt="X2UI telemetry dashboard" width="100%"></p>
 
-# X2UI 4.0.0
+# X2UI 4.0.1
 
 X2UI is a Rainmeter suite that turns a spare monitor (or the edge of an ultrawide) into a telemetry deck.
 It reads your sensors from HWiNFO and draws everything itself: rings, bars, histories and gauges, all scalable,
@@ -48,22 +48,23 @@ Weather with radar, Music, Critical Monitoring's alert settings, and X2ui Settin
 
 ## Install
 
-**Option A: `.rmskin` (easiest).** Download `X2ui-4.0.0.rmskin` from the
+**Option A: `.rmskin` (easiest).** Download `X2ui-4.0.1.rmskin` from the
 [latest release](../../releases/latest) and double-click it. Rainmeter installs it (with the two plugins it needs) and opens Setup.
 
-**Option B: zip.** Download `X2ui-4.0.0.zip`, extract it anywhere, then right-click `X2ui\Install-X2ui.ps1` and pick
+**Option B: zip.** Download `X2ui-4.0.1.zip`, extract it anywhere, then right-click `X2ui\Install-X2ui.ps1` and pick
 **Run with PowerShell**. It copies X2UI into your Rainmeter Skins folder and opens Setup.
 Running it again upgrades in place and keeps your settings.
 
 Either way, **Setup** walks you through the rest. There are five steps and you never have to edit a text file:
 
 1. **System check**: Rainmeter version, HWiNFO, Gadget output, and how many sensors it can see.
-   It also adds the two plugins X2UI uses (FrostedGlass and AppVolume) if they're missing.
+   It also adds the two plugins X2UI uses (FrostedGlass and AppVolume) if they're missing, and sets language and units
+   (°F or °C, 12- or 24-hour clock).
 2. **Layout**: which monitor, which panels to load. X2UI picks the arrangement that fills that screen.
 3. **Sensors**: X2UI auto-detects your CPU, GPU, frame-rate, temperature, voltage and fan sensors from what HWiNFO reports.
    Anything it gets wrong can be changed from lists of every reading.
-4. **Apps**: browser for links, Quick Launch apps, and games for Game Mode.
-5. **Finish**: theme, language and units, and the radar map key (below).
+4. **Apps**: the browser for links, and your Quick Launch apps. Games for Game Mode are added later in X2ui Settings.
+5. **Finish**: theme, a summary of what will load, and the radar map key (below).
 
 <p align="center"><img src="docs/setup.png" alt="Setup: layout and sensor steps" width="100%"></p>
 
