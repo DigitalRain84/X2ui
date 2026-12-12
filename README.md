@@ -2,8 +2,9 @@
 
 # X2UI Telemetry Dashboard
 
-X2UI is a comprehensive desktop operations suite that uses Rainmeter as its GUI, Lua and PowerShell for its 
-underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully 
+X2UI takes technologies that were not originally designed to function as one unified desktop operations environment 
+and coordinates them into one coherent system. It uses Rainmeter as its GUI, Lua and PowerShell for its 
+underlying functionality, and HWiNFO for hardware telemetry, it transforms the your desktop into a fully 
 customizable, real-time monitoring and control environment, with a dynamically rendered visual interface.
 It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 
 formats, with nearly every panel offering additional manual resizing.
