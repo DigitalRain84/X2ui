@@ -103,7 +103,7 @@ If you can't spot it, search that folder for `UserSensorInput.inc`.
 - **X2UI version:** <!-- e.g. 4.0.0 (shown in X2ui Settings, or the release you downloaded) -->
 - **Rainmeter version:** <!-- Tray icon → About -->
 - **HWiNFO version:** <!-- Help → About in HWiNFO -->
-- **HWiNFO "Shared Memory Support" enabled?** <!-- Yes / No / Not sure (Settings → General) -->
+- **HWiNFO Gadget reporting turned on?** <!-- Yes / No / Not sure (HWiNFO: Settings > HWiNFO Gadget > Enable reporting to Gadget) -->
 - **Windows version:** <!-- e.g. Windows 11 24H2 -->
 - **Monitor resolution(s) and which monitor X2UI is on:** <!-- e.g. 5120x1440 primary, 2560x1440 secondary -->
 - **Windows display scaling:** <!-- e.g. 100%, 125%, 150% -->
