@@ -27,7 +27,10 @@ if ($items.Count -eq 0 -and $xml.feed) { $items = @($xml.feed.entry) }
 $out = New-Object System.Collections.Generic.List[string]
 $out.Add('[Variables]')
 $n = 0
-$epoch = [datetime]'1970-01-01T00:00:00Z'
+# the Unix epoch as a plain 1970-01-01 00:00 (Utc). [datetime]'...Z' would convert it to local time, and since
+# DateTime subtraction ignores time zones every stamp came out off by the UTC offset (6 hours ahead at UTC-6:
+# the stories then looked fresh for 6 hours and never refreshed)
+$epoch = New-Object DateTime 1970, 1, 1, 0, 0, 0, ([DateTimeKind]::Utc)
 foreach ($it in $items) {
     if ($n -ge $Max) { break }
     $title = Clean ([string]$it.title.InnerText); if ($title -eq '') { $title = Clean ([string]$it.title) }

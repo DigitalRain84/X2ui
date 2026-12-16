@@ -22,6 +22,13 @@ local function nominalFromName(n)
     return nil
 end
 
+-- a rail with no real name (VIN4, IN3, Voltage #2 ...): a board input whose job is unknown. It is shown, but never
+-- raises an alert, whatever its range (AUTO, set per rail, or MANUAL).
+function X2Ranges.unnamed(label)
+    local n = upper(label):gsub('^%s+', ''):gsub('%s+$', '')
+    return n:match('^VIN%s*%d+$') ~= nil or n:match('^IN%s*%d+$') ~= nil or n:match('^VOLTAGE%s*#?%d+$') ~= nil
+end
+
 -- returns mode, lo, hi, nom (nom nil for LOAD)
 function X2Ranges.classify(label, value, first, peak, manual, mlo, mhi, mnom)
     local n = upper(label)

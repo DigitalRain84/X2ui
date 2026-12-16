@@ -1,5 +1,6 @@
 # WeatherFetch.ps1 (X2UI 4): Open-Meteo forecast (no API key) -> a small text file for WeatherView.lua.
-#   Temp, Code, IsDay  then  Day=date|code|max|min|rain%  for today and the next six days.  On failure: Error=<reason>
+#   Temp, Code, IsDay, Units=<rain>|<wind>  then  Day=date|code|max|min|rain%|rain amount|wind|gusts|uv|sunrise|sunset
+#   for today and the next six days.  On failure: Error=<reason>
 param([string]$Lat, [string]$Long, [string]$Units = 'fahrenheit', [Parameter(Mandatory = $true)][string]$Out)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -11,15 +12,21 @@ try {
     if ($Units -notin @('fahrenheit', 'celsius')) { $Units = 'fahrenheit' }
     $url = 'https://api.open-meteo.com/v1/forecast?latitude=' + $la.ToString('0.####', $inv) + '&longitude=' + $lo.ToString('0.####', $inv) +
            '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
-           '&temperature_unit=' + $Units + '&timezone=auto&forecast_days=7'
+           ',precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset' +
+           '&temperature_unit=' + $Units + $(if ($Units -eq 'fahrenheit') { '&wind_speed_unit=mph&precipitation_unit=inch' } else { '&wind_speed_unit=kmh' }) +
+           '&timezone=auto&forecast_days=7'
     $r = Invoke-RestMethod -Uri $url -Headers @{ 'User-Agent' = 'X2UI-Weather/4.0' } -TimeoutSec 25
     $lines.Add('Temp=' + ([double]$r.current.temperature_2m).ToString('0.0', $inv))
     $lines.Add('Code=' + $r.current.weather_code)
     $lines.Add('IsDay=' + $r.current.is_day)
-    for ($i = 0; $i -lt $r.daily.time.Count; $i++) {
-        $p = $r.daily.precipitation_probability_max[$i]; if ($null -eq $p) { $p = '' }
-        $lines.Add('Day=' + $r.daily.time[$i] + '|' + $r.daily.weather_code[$i] + '|' + ([double]$r.daily.temperature_2m_max[$i]).ToString('0.0', $inv) + '|' +
-                   ([double]$r.daily.temperature_2m_min[$i]).ToString('0.0', $inv) + '|' + $p)
+    $lines.Add('Units=' + $(if ($Units -eq 'fahrenheit') { 'in|mph' } else { 'mm|km/h' }))
+    # a reading the service leaves out stays blank
+    function D($arr, $i, $fmt) { if ($null -eq $arr -or $i -ge @($arr).Count -or $null -eq $arr[$i]) { return '' }; if ($fmt) { return ([double]$arr[$i]).ToString($fmt, $inv) }; return [string]$arr[$i] }
+    $dl = $r.daily
+    for ($i = 0; $i -lt $dl.time.Count; $i++) {
+        $lines.Add('Day=' + (@($dl.time[$i], $dl.weather_code[$i], (D $dl.temperature_2m_max $i '0.0'), (D $dl.temperature_2m_min $i '0.0'),
+                               (D $dl.precipitation_probability_max $i ''), (D $dl.precipitation_sum $i '0.00'), (D $dl.wind_speed_10m_max $i '0'),
+                               (D $dl.wind_gusts_10m_max $i '0'), (D $dl.uv_index_max $i '0.0'), (D $dl.sunrise $i ''), (D $dl.sunset $i '')) -join '|'))
     }
     # the place name for the card: reverse geocoding (BigDataCloud, free, no key)
     try {

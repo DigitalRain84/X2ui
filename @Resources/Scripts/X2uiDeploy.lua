@@ -99,10 +99,10 @@ local function stretch(a, items, ex, ey)
     return out, slx, sly, slw, slh
 end
 
--- grow = { Fans = true, Drives = true }: those panels have their second row in use. Where Quick Launch can make room it
--- does: Fans grows down into Quick Launch's place (it sits right above it, the same width), or Voltage moves into Quick
--- Launch's place and Drives grows up into Voltage's (only when its second row is full). Fans first; only one can have it.
--- Elsewhere the second row is a page.
+-- grow = { Fans = true, Drives = true, Voltage = true }: those panels are set to ROWS: EXTENDED. Where the arrangement has
+-- Quick Launch, one of them takes its place, so the layout stays tidy: Fans grows down into it (it sits right above it, the
+-- same width); else Voltage moves into it and Drives grows up into Voltage's; else Drives moves into it and Voltage grows
+-- down into Drives'. Any other EXTENDED panel just grows taller where it is (X2Deploy.launch).
 local function size(it, wk, hk) return (it[4] and it[4][wk]) or DEFAULTS[wk], (it[4] and it[4][hk]) or DEFAULTS[hk] end
 local function growInto(items, grow)
     if not grow then return items end
@@ -132,6 +132,20 @@ local function growInto(items, grow)
             local dv = copyVars(D[4]); dv.DrivesW, dv.DrivesH = dw, dh + 10 + vh
             items[idx['Voltage Monitoring']] = { V[1], Q[2], Q[3], vv }
             items[idx['Drives']] = { D[1], V[2], V[3], dv }
+            table.remove(items, q)
+            return items
+        end
+    end
+    -- Voltage: Drives (right under it, the same width) moves into Quick Launch's place and Voltage grows down into Drives'
+    if grow.Voltage and idx['Drives'] and idx['Voltage Monitoring'] then
+        local D, V = items[idx['Drives']], items[idx['Voltage Monitoring']]
+        local dw, dh = size(D, 'DrivesW', 'DrivesH')
+        local vw, vh = size(V, 'VoltW', 'VoltH')
+        if D[2] == V[2] and dw == vw and V[3] + vh + 10 == D[3] then
+            local dv = copyVars(D[4]); dv.DrivesW, dv.DrivesH = qw, qh
+            local vv = copyVars(V[4]); vv.VoltW, vv.VoltH = vw, vh + 10 + dh
+            items[idx['Drives']] = { D[1], Q[2], Q[3], dv }
+            items[idx['Voltage Monitoring']] = { V[1], V[2], V[3], vv }
             table.remove(items, q)
         end
     end
@@ -182,7 +196,10 @@ function X2Deploy.plan(W, H, extra, grow)
 end
 
 -- load the plan on monitor n (work area); mode 'full' or 'game'
-function X2Deploy.launch(n, mode, extra)
+-- fresh: a first setup, or X2ui Settings > AUTO LAYOUT: the arrangement exactly as designed, every panel back to ROWS: DEFAULT.
+-- Otherwise (setup run again) panels set to EXTENDED stay two rows tall: one takes Quick Launch's place where the
+-- arrangement allows (growInto), the rest just grow taller where they are; what they cover is the user's choice.
+function X2Deploy.launch(n, mode, extra, fresh)
     local R = SKIN:ReplaceVariables('#ROOTCONFIG#') .. '\\Skins\\'
     local V = SKIN:ReplaceVariables('#@#Variables.inc')
     -- monitor geometry in the units skins are placed in (Rainmeter 4.5 and 5.0, X2uiScreen.lua)
@@ -191,9 +208,7 @@ function X2Deploy.launch(n, mode, extra)
     local mx, my = val('WORKAREAX@' .. n), val('WORKAREAY@' .. n)
     local W, H = val('WORKAREAWIDTH@' .. n), val('WORKAREAHEIGHT@' .. n)
     if W <= 0 then mx, my, W, H = val('WORKAREAX'), val('WORKAREAY'), val('WORKAREAWIDTH'), val('WORKAREAHEIGHT') end
-    -- a second row in use (Fan Monitoring: as FansRows says, below; Drives: as DrivesRows says - auto: 10 drives or more, fewer
-    -- are one row with pages so Quick Launch keeps its place; page: never; expand: 6 drives or more):
-    -- see growInto. Values are read from the files, so any skin can run a launch (Drives does, when its option changes).
+    -- Values are read from the files, so any skin can run a launch (Setup, X2ui Settings > AUTO LAYOUT).
     local texts = {}
     local function fileVal(key)
         for _, f in ipairs({ V, SKIN:ReplaceVariables('#@#UserSensorInput.inc') }) do
@@ -207,20 +222,14 @@ function X2Deploy.launch(n, mode, extra)
         end
         return ''
     end
-    local function set(fmt, k) return fileVal(string.format(fmt, k)):match('^%s*[^%s#]') ~= nil end
-    local function anySet(fmt, a, b)
-        for k = a, b do if set(fmt, k) then return true end end
-        return false
+    -- ROWS: EXTENDED (see growInto, and the panels' own growth below); a fresh layout puts every panel back to DEFAULT
+    local ROWVAR = { ['Fan Monitoring'] = { 'FansRows', 'FansH', 'Fans' }, ['Drives'] = { 'DrivesRows', 'DrivesH', 'Drives' },
+                     ['Voltage Monitoring'] = { 'VoltRows', 'VoltH', 'Voltage' } }
+    local function extended(key) local r = fileVal(key):lower(); return r == 'extended' or r == 'expand' end
+    local grow = {}
+    for _, rv in pairs(ROWVAR) do
+        if fresh then SKIN:Bang('!WriteKeyValue', 'Variables', rv[1], 'default', V) else grow[rv[3]] = extended(rv[1]) end
     end
-    local rows = fileVal('DrivesRows'):lower()
-    local count = 0
-    for k = 1, 20 do if set('Drive%dLetter', k) then count = count + 1 end end
-    local drives = (rows == 'expand' and count >= 6) or (rows ~= 'page' and rows ~= 'expand' and count >= 10)
-    -- Fan Monitoring, as FansRows says: auto - all 18 places hold a fan; page - never; expand - 10 fans or more
-    local frows = fileVal('FansRows'):lower()
-    local fans = 0
-    for k = 1, 18 do if set('FanSlot%d', k) then fans = fans + 1 end end
-    local grow = { Fans = (frows == 'expand' and fans >= 10) or (frows ~= 'page' and frows ~= 'expand' and fans >= 18), Drives = drives }
     local best, s, items, slx, sly, own, ox, oy, slw, slh = X2Deploy.plan(W, H, extra, grow)
     local w = function(k, v) SKIN:Bang('!WriteKeyValue', 'Variables', k, tostring(v), V) end
     w('Scale', string.format('%.3f', s)); w('LayoutName', best); w('LayoutMonitor', n); w('GM', 0)
@@ -239,6 +248,14 @@ function X2Deploy.launch(n, mode, extra)
         if slh ~= 508 then w(SIZEVAR[r][2], slh) end
     end
     for _, it in ipairs(items) do if it[4] then for k, v in pairs(it[4]) do w(k, v) end end end
+    -- EXTENDED panels the arrangement could not give Quick Launch's place to: two rows tall where they are
+    for _, it in ipairs(items) do
+        local rv = ROWVAR[it[1]]
+        if rv and grow[rv[3]] then
+            local h = (it[4] and it[4][rv[2]]) or DEFAULTS[rv[2]]
+            if h < 300 then w(rv[2], math.max(2 * h + 10, 300)) end
+        end
+    end
     local wanted = {}
     for _, it in ipairs(items) do wanted[it[1]] = it end
     for _, rel in ipairs(EVERY) do

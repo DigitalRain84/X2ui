@@ -1,5 +1,5 @@
 # X2ui-Update.ps1 (X2UI 4): updates the suite from the GitHub releases of UpdateRepo (Variables.inc, e.g. DigitalRain84/X2ui).
-#   -Check   prints one line for X2ui Settings: "V4.0.1 IS CURRENT", "V4.0.2 AVAILABLE", "NO UPDATE REPO SET" or "CHECK FAILED"
+#   -Check   prints one line for X2ui Settings: "V4.0.2 IS CURRENT", "V4.0.3 AVAILABLE", "NO UPDATE REPO SET" or "CHECK FAILED"
 #   -Apply   downloads the newest release and installs it over the suite, keeping your settings
 #   -Auto    -Check, then -Apply when a newer release exists (Master Control runs this when AutoUpdate=1)
 # A release is a tag like v4.0.1 with an asset named X2ui*.zip (or, failing that, GitHub's source zip). The zip holds the X2ui folder
@@ -78,8 +78,8 @@ try {
         New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
         Copy-Item -Force $_.FullName $dst
     }
+    # the skin that ran this reloads Rainmeter when it reads this line (IfMatch ^UPDATED TO -> !RefreshApp), wherever
+    # Rainmeter is installed
     "UPDATED TO V$latest"
-    $rm = @("$env:ProgramFiles\Rainmeter\Rainmeter.exe", "${env:ProgramFiles(x86)}\Rainmeter\Rainmeter.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-    if ($rm) { & $rm '!RefreshApp' }
 } catch { "UPDATE FAILED: $($_.Exception.Message)" }
 finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }

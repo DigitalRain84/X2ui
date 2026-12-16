@@ -154,7 +154,7 @@ local function crit(list, gpu)
     return out
 end
 
--- ---------------------------------------------------------------- Voltage Monitoring: 10 rails (V)
+-- ---------------------------------------------------------------- Voltage Monitoring: every rail (V), up to 40
 local function volts(list)
     local V = function(e) return e.unit == 'V' end
     -- the motherboard's monitoring chip: the group (not CPU / GPU / memory / fan controller) with the most voltages and a +12V or Vcore
@@ -186,29 +186,39 @@ local function volts(list)
     }
     local used, out, got = {}, {}, {}
     for i, k in ipairs(KINDS) do
-        if #out >= 10 then break end
+        if #out >= 40 then break end
         -- 2, 4, 8, 10 stand in for a reading the board chip does not have (CPU-reported Vcore / SoC, any +12V, memory module VDD)
         if not (i == 2 and got[1]) and not (i == 4 and got[3]) and not (i == 8 and got[7]) and not (i == 10 and got[9]) then
             local e = find(list, used, k[1], k[2])
             if e then used[e.idx] = true; out[#out + 1] = e; got[i] = true end
         end
     end
-    -- still room: the board chip's other voltages (named ones before the generic VINn inputs)
+    -- then every other rail, up to 40 (the panel's slots): the board chip's named voltages, other board-side chips
+    -- (VRM controllers, chipset, PSU, fan / pump controllers' supply), the CPU's own rails, the memory modules'; inputs with
+    -- no real name (VIN4 ...) last, from any of them. Never per-core VIDs, fan or pump voltages, or the graphics' rails
+    -- (the CPU and GPU panels show those).
+    local function rail(e)
+        return V(e) and not e.gpu and not e.igpu and not e.drive and not e.l:find('vid', 1, true)
+            and not e.l:find('fan', 1, true) and not e.l:find('pump', 1, true)
+    end
+    local GROUPS = { B, function(e) return isBoardish(e) and e.s ~= board end, function(e) return e.cpu end, function(e) return e.dimm end }
     for pass = 1, 2 do
-        for _, e in ipairs(list) do
-            if #out >= 10 then break end
-            local generic = e.l:match('^vin%d+$') ~= nil
-            if not used[e.idx] and B(e) and (pass == 2) == generic then used[e.idx] = true; out[#out + 1] = e end
+        for _, inGroup in ipairs(GROUPS) do
+            for _, e in ipairs(list) do
+                if #out >= 40 then break end
+                local generic = e.l:match('^vin%d+$') ~= nil
+                if not used[e.idx] and rail(e) and inGroup(e) and (pass == 2) == generic then used[e.idx] = true; out[#out + 1] = e end
+            end
         end
     end
     return out
 end
 
--- ---------------------------------------------------------------- Fan Monitoring: 18 fans, pumps and flow (RPM, l/h)
+-- ---------------------------------------------------------------- Fan Monitoring: every fan, pump and flow sensor (RPM, l/h), up to 36
 local function fans(list, gpu)
     local out, used = {}, {}
     local function add(e)
-        if #out >= 18 or used[e.idx] then return end
+        if #out >= 36 or used[e.idx] then return end
         for _, o in ipairs(out) do if o.l == e.l and o.value == e.value and o.s ~= e.s then return end end
         used[e.idx] = true; out[#out + 1] = e
     end
@@ -279,13 +289,14 @@ function S.detect(out, scripts, family)
     end
     if not family or family == 'volt' then
         local v = volts(list)
-        for k = 1, 10 do put('VoltSlot' .. k, v[k] and v[k].idx or '') end
+        for k = 1, 40 do put('VoltSlot' .. k, v[k] and v[k].idx or '') end
     end
     if not family or family == 'fan' then
         local f = fans(list, gpu)
-        for k = 1, 18 do put('FanSlot' .. k, f[k] and f[k].idx or '') end
+        for k = 1, 36 do put('FanSlot' .. k, f[k] and f[k].idx or '') end
     end
     if not family then
+        put('FanScan402', '1'); put('VoltScan402', '1')   -- the panels' one-time fill (X2uiDetect.lua Once) is not needed after this
         put('CPUFreqID', '')    -- X2UI 2's clock setting; CPUClockID (below) replaces it
         local capture = {}
         local proxy = {}
@@ -300,6 +311,8 @@ function S.detect(out, scripts, family)
                 local ok, res = pcall(P.Assign, t2, entries, m)
                 if ok and res then for _, x in ipairs(res) do put(x[1], x[2]) end end
             end
+            -- a fresh detection shows the discrete card (the GPU panel's dGPU / iGPU chips change it) in the current layout
+            put('GPUSource', ''); put('GPULayout402', '1'); put('GPUStash402', '1')
             -- every CPU / GPU reading the panels know, so a reading this PC lacks is cleared rather than left on an old number
             for _, id in ipairs(S.PANELKEYS) do
                 local have = false
@@ -323,7 +336,7 @@ function S.detect(out, scripts, family)
 end
 
 S.PANELKEYS = { 'CPUTempID', 'CPUTemp2ID', 'CPUTemp3ID', 'CPUStat1ID', 'CPUStat2ID', 'CPUStat3ID', 'CPUMultID', 'CPUiGPUID', 'CPUClockID',
-    'GPUTempID', 'GPUTemp2ID', 'GPUTemp3ID', 'GPULimPowerID', 'GPULimThermID', 'GPULimVoltID', 'GPULimUtilID' }
+    'GPUTempID', 'GPUTemp2ID', 'GPUTemp3ID', 'GPULimPowerID', 'GPULimThermID', 'GPULimVoltID', 'GPULimMaxVID', 'GPULimUtilID', 'GPULimSLIID' }
 for k = 1, 20 do S.PANELKEYS[#S.PANELKEYS + 1] = 'GPUStat' .. k .. 'ID' end
 S.FRAMEKEYS = { 'FrFpsID', 'FrLowID', 'FrFtID', 'FrGpuBusyID', 'FrDispID', 'FrPresID', 'FrCpuBusyID', 'FrLatID' }
 
@@ -335,8 +348,8 @@ function S.tracked()
     for _, k in ipairs(S.FRAMEKEYS) do t[#t + 1] = k end
     for _, k in ipairs({ 'CPUStat0ID', 'GPUFpsPresID', 'GPUFpsDispID' }) do t[#t + 1] = k end
     for k = 1, 13 do t[#t + 1] = 'CritTemp' .. k end
-    for k = 1, 10 do t[#t + 1] = 'VoltSlot' .. k; t[#t + 1] = 'VoltSlot' .. k .. 'BaseID' end
-    for k = 1, 18 do t[#t + 1] = 'FanSlot' .. k end
+    for k = 1, 40 do t[#t + 1] = 'VoltSlot' .. k; t[#t + 1] = 'VoltSlot' .. k .. 'BaseID' end
+    for k = 1, 36 do t[#t + 1] = 'FanSlot' .. k end
     return t
 end
 S.LISTKEYS = { 'CPUCoreVIDs', 'CPUCoreTemps' }
