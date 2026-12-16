@@ -37,16 +37,41 @@ function Merge-Variables([string]$newFile, [string]$liveFile) {
     [IO.File]::WriteAllLines($liveFile, [string[]]$out, [Text.Encoding]::Unicode)
 }
 
-$n = 0; $kept = 0
-Get-ChildItem -Path $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\\.git(\\|$)' -and $_.Name -ne 'Install-X2ui.ps1' } | ForEach-Object {
-    $rel = $_.FullName.Substring($src.Length + 1)
-    $to = Join-Path $dst $rel
-    if ($rel -eq '@Resources\Variables.inc' -and (Test-Path $to)) { Merge-Variables $_.FullName $to; $kept++; return }
-    if (($Keep -contains $rel) -and (Test-Path $to)) { $kept++; return }
+# a file is only replaced when it differs; a file Windows reports as busy (a font Rainmeter has open, a sound playing)
+# is retried and then left for next time instead of stopping the whole install
+function Copy-IfChanged([string]$from, [string]$to) {
+    if (Test-Path -LiteralPath $to) {
+        try {
+            if ((Get-Item -LiteralPath $from).Length -eq (Get-Item -LiteralPath $to).Length -and
+                (Get-FileHash -LiteralPath $from).Hash -eq (Get-FileHash -LiteralPath $to).Hash) { return $true }
+        } catch { }
+    }
     New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
-    Copy-Item -Force $_.FullName $to; $n++
+    for ($i = 0; $i -lt 3; $i++) {
+        try { Copy-Item -LiteralPath $from -Destination $to -Force -ErrorAction Stop; return $true } catch { Start-Sleep -Milliseconds 400 }
+    }
+    return $false
 }
-Write-Host "$n files copied, $kept of your files kept."
+
+$n = 0; $kept = 0; $busy = New-Object System.Collections.Generic.List[string]; $varsNew = $null
+# release zips carry the fonts as @Resources\FontPack (older updaters stop on a font Rainmeter has open); they go to @Resources\Fonts
+Get-ChildItem -Path $src -Recurse -File | Where-Object { $_.FullName -notmatch '\\\.git(\\|$)' -and $_.Name -ne 'Install-X2ui.ps1' } | Sort-Object FullName | ForEach-Object {
+    $rel = $_.FullName.Substring($src.Length + 1) -replace '^@Resources\\FontPack\\', '@Resources\Fonts\'
+    $to = Join-Path $dst $rel
+    if ($rel -eq '@Resources\Variables.inc' -and (Test-Path $to)) { $varsNew = $_.FullName; $kept++; return }
+    if (($Keep -contains $rel) -and (Test-Path $to)) { $kept++; return }
+    if (Copy-IfChanged $_.FullName $to) { $n++ } else { $busy.Add($rel) }
+}
+if ($busy.Count) {
+    # the version number only moves once every file is in, so running this again finishes the job
+    Write-Host "$($busy.Count) file(s) are in use and were not replaced:" -ForegroundColor Yellow
+    $busy | ForEach-Object { Write-Host "  $_" }
+    Write-Host 'Close Rainmeter (right-click its tray icon > Exit) and run this again.' -ForegroundColor Yellow
+    exit 1
+}
+if ($varsNew) { Merge-Variables $varsNew (Join-Path $dst '@Resources\Variables.inc') }
+$pack = Join-Path $dst '@Resources\FontPack'; if (Test-Path $pack) { Remove-Item -Recurse -Force $pack -ErrorAction SilentlyContinue }
+Write-Host "$n files copied or already current, $kept of your files kept."
 
 # ---- the two plugins X2UI needs that are not part of Rainmeter, in the build (64-bit or 32-bit) that matches Rainmeter.exe
 $rm = @("$env:ProgramFiles\Rainmeter\Rainmeter.exe", "${env:ProgramFiles(x86)}\Rainmeter\Rainmeter.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1

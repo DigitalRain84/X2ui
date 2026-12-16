@@ -41,6 +41,22 @@ function Merge-Variables([string]$newFile, [string]$liveFile) {
     [IO.File]::WriteAllLines($liveFile, [string[]]$out, [Text.Encoding]::Unicode)
 }
 
+# a file is only replaced when it differs; a file Windows reports as busy (a font Rainmeter has open, a sound playing)
+# is retried and then left for next time instead of stopping the whole install
+function Copy-IfChanged([string]$from, [string]$to) {
+    if (Test-Path -LiteralPath $to) {
+        try {
+            if ((Get-Item -LiteralPath $from).Length -eq (Get-Item -LiteralPath $to).Length -and
+                (Get-FileHash -LiteralPath $from).Hash -eq (Get-FileHash -LiteralPath $to).Hash) { return $true }
+        } catch { }
+    }
+    New-Item -ItemType Directory -Force -Path (Split-Path $to) | Out-Null
+    for ($i = 0; $i -lt 3; $i++) {
+        try { Copy-Item -LiteralPath $from -Destination $to -Force -ErrorAction Stop; return $true } catch { Start-Sleep -Milliseconds 400 }
+    }
+    return $false
+}
+
 $repo = Get-Var 'UpdateRepo'
 $current = (Get-Var 'Version'); if (-not $current) { $current = '0.0.0' }
 if (-not $repo) { 'NO UPDATE REPO SET'; exit 0 }
@@ -70,16 +86,23 @@ try {
     $src = Get-ChildItem -Path (Join-Path $tmp 'x') -Recurse -Directory -Filter '@Resources' | Select-Object -First 1
     if (-not $src) { throw 'release zip has no @Resources folder' }
     $src = $src.Parent.FullName
-    Get-ChildItem -Path $src -Recurse -File | ForEach-Object {
-        $rel_ = $_.FullName.Substring($src.Length + 1)
+    $busy = 0; $varsNew = $null
+    # release zips carry the fonts as @Resources\FontPack (older updaters stop on a font Rainmeter has open); they go to @Resources\Fonts
+    Get-ChildItem -Path $src -Recurse -File | Sort-Object FullName | ForEach-Object {
+        $rel_ = $_.FullName.Substring($src.Length + 1) -replace '^@Resources\\FontPack\\', '@Resources\Fonts\'
         $dst = Join-Path $Root $rel_
-        if ($rel_ -eq '@Resources\Variables.inc' -and (Test-Path $dst)) { Merge-Variables $_.FullName $dst; return }
+        if ($rel_ -eq '@Resources\Variables.inc' -and (Test-Path $dst)) { $varsNew = $_.FullName; return }
         if (($Keep -contains $rel_) -and (Test-Path $dst)) { return }
-        New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
-        Copy-Item -Force $_.FullName $dst
+        if (-not (Copy-IfChanged $_.FullName $dst)) { $busy++ }
     }
-    # the skin that ran this reloads Rainmeter when it reads this line (IfMatch ^UPDATED TO -> !RefreshApp), wherever
-    # Rainmeter is installed
-    "UPDATED TO V$latest"
-} catch { "UPDATE FAILED: $($_.Exception.Message)" }
+    # the version number only moves once every file is in: anything left busy is tried again at the next check
+    if ($busy) { "UPDATE PAUSED: $busy FILE(S) IN USE" }
+    else {
+        if ($varsNew) { Merge-Variables $varsNew $varsFile }
+        $pack = Join-Path $Root '@Resources\FontPack'; if (Test-Path $pack) { Remove-Item -Recurse -Force $pack -ErrorAction SilentlyContinue }
+        # the skin that ran this reloads Rainmeter when it reads this line (IfMatch ^UPDATED TO -> !RefreshApp), wherever
+        # Rainmeter is installed
+        "UPDATED TO V$latest"
+    }
+} catch { "UPDATE FAILED: $(($_.Exception.Message -split '[\r\n]')[0].TrimEnd('.').ToUpper())" }
 finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
