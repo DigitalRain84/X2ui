@@ -2,8 +2,10 @@
 # Writes Data\Now.txt every half second; runs commands from Data\Cmd.txt (play, next, prev, shuffle, repeat, seek <0-1>).
 # Exits when the skin stops touching Data\Alive.txt (closed / Rainmeter quit). One copy at a time (named mutex).
 # Album art: the cover Windows already has for the track (SMTC thumbnail; nothing is fetched from the internet) is saved as
-# Data\art_<n>.jpg (a new name per track so Rainmeter shows the new picture), the previous one is deleted, and all of them are
-# deleted when the bridge exits (skin closed, Rainmeter quit) and again when it next starts (after a crash or log-off).
+# Data\art_<n>.jpg (a new name per track so Rainmeter shows the new picture). A replaced cover is deleted 3 s later, once the skin
+# has read the new Now.txt (it reads it about once a second, but redraws up to every 50 ms with LIVE spectrum on, and a
+# picture deleted under it logs 'Unable to open' on every redraw). All of them are deleted when the bridge exits and again
+# when it next starts, each time after Now.txt has stopped naming them.
 param([Parameter(Mandatory = $true)][string]$Folder)
 $ErrorActionPreference = 'SilentlyContinue'
 $created = $false
@@ -20,6 +22,14 @@ function Await($op, [Type]$type) { $t = $asTaskGeneric.MakeGenericMethod($type).
 $mgr = Await ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager])
 $now = Join-Path $Folder 'Now.txt'; $cmd = Join-Path $Folder 'Cmd.txt'; $alive = Join-Path $Folder 'Alive.txt'; $art = ''; $artN = 0
 function ClearArt { Get-ChildItem -LiteralPath $Folder -Filter 'art*.jpg' | Remove-Item -Force }
+# covers that have been replaced, deleted once Now.txt has stopped naming them for 3 s
+$retire = New-Object System.Collections.Generic.List[object]
+function RetireArt { $cut = (Get-Date).AddSeconds(-3); foreach ($r in @($retire)) { if ($r.T -lt $cut) { Remove-Item -LiteralPath $r.F -Force; [void]$retire.Remove($r) } } }
+# a cover left by an earlier bridge may still be named in Now.txt: stop naming it, give the skin time to read that, then clear
+if (Get-ChildItem -LiteralPath $Folder -Filter 'art*.jpg') {
+    [System.IO.File]::WriteAllLines($now, [string[]]@('Track=Nothing playing', ('Stamp=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds())), (New-Object System.Text.UTF8Encoding($false)))
+    Start-Sleep -Milliseconds 2500
+}
 ClearArt
 $lastKey = ''; $artTries = 0
 $log = Join-Path $Folder 'MediaBridge.log'
@@ -86,7 +96,7 @@ while ($true) {
         $key = "$($p.Title)|$($p.Artist)"
         if ($key -ne $lastKey) {
             $lastKey = $key
-            if ($art) { Remove-Item -LiteralPath $art -Force }
+            if ($art) { $retire.Add([pscustomobject]@{ F = $art; T = (Get-Date) }) }
             $art = ''; $artTries = 0
         }
         # players such as Spotify hand Windows the cover a moment after the title, so keep trying (every half second,
@@ -108,8 +118,11 @@ while ($true) {
     } else { $o.Add('Track=Nothing playing') }
     $o.Add('Stamp=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds())
     [System.IO.File]::WriteAllLines($now, $o, (New-Object System.Text.UTF8Encoding($false)))
+    RetireArt
     Start-Sleep -Milliseconds 500
 }
-ClearArt
+# stop naming the cover first, then delete it once the skin has had time to read that
 [System.IO.File]::WriteAllLines($now, [string[]]@('Track=Nothing playing', 'Stamp=0'), (New-Object System.Text.UTF8Encoding($false)))
+Start-Sleep -Milliseconds 2500
+ClearArt
 $mutex.ReleaseMutex()
