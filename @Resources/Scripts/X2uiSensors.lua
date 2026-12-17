@@ -30,6 +30,22 @@ local function number(value)
     return tonumber(n)
 end
 
+-- the parts of a reading's identity that stay put while it runs. A Yes / No reading (NVIDIA's Performance Limit - ...)
+-- has no unit, so its value stood in for one and changed whenever the limit did; PresentMon names its sensor after the
+-- app in front ("PresentMon [wallpaper64.exe]" -> "PresentMon [game.exe]"). Neither may make a reading look like a new one.
+local function idKey(s, l, unit)
+    s = (s or ''):gsub('%s*%[[^%]]-%.exe%]%s*$', '')
+    local u = (unit or ''):lower()
+    if u == 'yes' or u == 'no' then unit = 'yes/no' end
+    return s .. '|' .. l .. '|' .. unit
+end
+-- an identity saved by an older version, in today's form
+local function normId(id)
+    local s, l, u, n = (id or ''):match('^([^|]*)|(.*)|([^|]*)|(%d+)$')
+    if not s then return id end
+    return idKey(s, l, u) .. '|' .. n
+end
+
 function S.parse(out)
     local topo, list, seen = nil, {}, {}
     for line in (out or ''):gmatch('[^\r\n]+') do
@@ -52,7 +68,7 @@ function S.parse(out)
             e.drive = e.s:match('^s%.m%.a%.r%.t%.') ~= nil or e.s:match('^drive:') ~= nil
             e.on = nonzero(e.value); e.num = number(e.value)
             -- identity: sensor | label | unit | n-th time that combination appears (some chips repeat their labels)
-            local k = e.s .. '|' .. e.l .. '|' .. e.unit
+            local k = idKey(e.s, e.l, e.unit)
             seen[k] = (seen[k] or 0) + 1
             e.id = k .. '|' .. seen[k]
             list[#list + 1] = e
@@ -370,19 +386,22 @@ function S.readSources(path)
     local f = io.open(path, 'r'); if not f then return src end
     for line in f:lines() do
         local k, n, id = line:match('^([%w_%.]+)\t(%d+)\t(.*)$')
-        if k then src[k] = { idx = tonumber(n), id = id } end
+        if k then src[k] = { idx = tonumber(n), id = normId(id) } end
     end
     f:close()
     return src
 end
 
-local function writeSources(path, vars, list, keys)
+-- lost: settings cleared because their reading left HWiNFO's list ({ key = identity }); they are kept as number 0 so the
+-- reading goes back in when it returns
+local function writeSources(path, vars, list, keys, lost)
     local byIdx = {}
     for _, e in ipairs(list) do byIdx[e.idx] = e end
     local lines = {}
     for _, k in ipairs(keys) do
         local n = tonumber(vars[k] or '')
-        if n and byIdx[n] then lines[#lines + 1] = k .. '\t' .. n .. '\t' .. byIdx[n].id end
+        if n and byIdx[n] then lines[#lines + 1] = k .. '\t' .. n .. '\t' .. byIdx[n].id
+        elseif lost and lost[k] and (vars[k] or '') == '' then lines[#lines + 1] = k .. '\t0\t' .. lost[k] end
     end
     -- per-core lists: each number on its own line (CPUCoreTemps.3 = core 3)
     for _, k in ipairs(S.LISTKEYS) do
@@ -402,22 +421,29 @@ function S.record(path, vars, list) writeSources(path, vars, list, S.tracked()) 
 
 -- the list changed: move each setting back to its reading. Returns the changes { {key, value}, ... } and saves the new places.
 --   a setting whose number still shows the remembered reading:  unchanged
---   a setting whose number now shows something else:              moved to where its reading is now (cleared if it is gone)
+--   a setting whose number now shows something else:              moved to where its reading is now (cleared if it is gone,
+--                                                                 and put back when the reading returns)
 --   a setting changed since it was remembered (a manual choice):  kept, and remembered from now on
 function S.check(path, vars, list)
     local src = S.readSources(path)
     local byIdx, byId = {}, {}
     for _, e in ipairs(list) do byIdx[e.idx] = e; byId[e.id] = e end
-    local changes = {}
+    local changes, lost = {}, {}
     local function moved(key, n)
         local r = src[key]
         if n and r and n == r.idx and (not byIdx[n] or byIdx[n].id ~= r.id) then
             local e = byId[r.id]
+            if not e then lost[key] = r.id end
             return e and tostring(e.idx) or ''
         end
     end
     for _, k in ipairs(S.tracked()) do
         local new = moved(k, tonumber(vars[k] or ''))
+        local r = src[k]
+        if not new and r and r.idx == 0 and (vars[k] or '') == '' then
+            -- cleared earlier because its reading had gone: back in if it has returned, else still waiting for it
+            if byId[r.id] then new = tostring(byId[r.id].idx) else lost[k] = r.id end
+        end
         if new then changes[#changes + 1] = { k, new }; vars[k] = new end
     end
     for _, k in ipairs(S.LISTKEYS) do
@@ -429,6 +455,6 @@ function S.check(path, vars, list)
         end
         if any then local v = table.concat(o, ','); changes[#changes + 1] = { k, v }; vars[k] = v end
     end
-    writeSources(path, vars, list, S.tracked())
+    writeSources(path, vars, list, S.tracked(), lost)
     return changes
 end
