@@ -58,7 +58,11 @@ function Copy-IfChanged([string]$from, [string]$to) {
 }
 
 $repo = Get-Var 'UpdateRepo'
-$current = (Get-Var 'Version'); if (-not $current) { $current = '0.0.0' }
+# the installed version: Version.inc (replaced by every install), else Variables.inc (installs before 4.0.5)
+$current = ''
+$verFile = Join-Path $Root '@Resources\Version.inc'
+if (Test-Path $verFile) { foreach ($l in Get-Content $verFile) { if ($l -match '^\s*Version\s*=\s*(.*)$') { $current = $Matches[1].Trim() } } }
+if (-not $current) { $current = (Get-Var 'Version') }; if (-not $current) { $current = '0.0.0' }
 if (-not $repo) { 'NO UPDATE REPO SET'; exit 0 }
 try {
     $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'X2UI-Updater'; 'Accept' = 'application/vnd.github+json' } -TimeoutSec 20

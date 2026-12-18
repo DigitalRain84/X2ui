@@ -232,7 +232,24 @@ function X2Deploy.launch(n, mode, extra, fresh)
     end
     local best, s, items, slx, sly, own, ox, oy, slw, slh = X2Deploy.plan(W, H, extra, grow)
     local w = function(k, v) SKIN:Bang('!WriteKeyValue', 'Variables', k, tostring(v), V) end
+    -- Game Mode starts from nothing: panels it hid are shown, its restore list and saved places go. Left behind, Master
+    -- Control would run Game Mode's way back when it reloads and move Master Control and the row panels (Clock first)
+    -- back to where they were before Game Mode: the old arrangement, or the old monitor
+    local restore = SKIN:ReplaceVariables('#@#GameModeRestore.txt')
+    local rf = io.open(restore, 'r')
+    if rf then
+        for line in rf:lines() do
+            local hid = line:match('^H|(.+)$')
+            if hid then SKIN:Bang('!Show', hid) end
+        end
+        rf:close()
+        os.remove(restore)
+    end
+    w('GMCover', ''); w('GMReturnX', ''); w('GMReturnY', ''); w('GMAuto', 0)
     w('Scale', string.format('%.3f', s)); w('LayoutName', best); w('LayoutMonitor', n); w('GM', 0)
+    -- a launch from Setup has nothing to announce: this version's patch notes count as seen (Notes() in X2uiLayout.lua)
+    w('NotesSeen', SKIN:GetVariable('Version') or '')
+    if fresh then w('QLRows', 'default') end
     w('SlotX', round(mx + slx)); w('SlotY', round(my + sly)); w('SlotFromLayout', 1); w('OwnColumns', table.concat(own, '|'))
     -- every slot skin without a place of its own here follows the new slot the next time it opens (X2uiLayout.lua)
     local isOwn, follow = {}, {}
