@@ -199,8 +199,13 @@ end
 -- fresh: a first setup, or X2ui Settings > AUTO LAYOUT: the arrangement exactly as designed, every panel back to ROWS: DEFAULT.
 -- Otherwise (setup run again) panels set to EXTENDED stay two rows tall: one takes Quick Launch's place where the
 -- arrangement allows (growInto), the rest just grow taller where they are; what they cover is the user's choice.
-function X2Deploy.launch(n, mode, extra, fresh)
+-- auto: X2ui Settings > AUTO LAYOUT (moves every panel and switches the user layout layer off). Otherwise (Setup's LAUNCH)
+-- panels you placed keep their place and size while the layer is on (X2uiUser.lua).
+function X2Deploy.launch(n, mode, extra, fresh, auto)
     local R = SKIN:ReplaceVariables('#ROOTCONFIG#') .. '\\Skins\\'
+    if not X2User then dofile(SKIN:MakePathAbsolute(SKIN:ReplaceVariables('#@#Scripts\\X2uiUser.lua'))) end
+    if auto then X2User.suspend() end
+    local mine = function(rel) return not auto and X2User.placed(rel) end
     local V = SKIN:ReplaceVariables('#@#Variables.inc')
     -- monitor geometry in the units skins are placed in (Rainmeter 4.5 and 5.0, X2uiScreen.lua)
     if not X2Screen then dofile(SKIN:MakePathAbsolute(SKIN:ReplaceVariables('#@#Scripts\\X2uiScreen.lua'))) end
@@ -254,7 +259,7 @@ function X2Deploy.launch(n, mode, extra, fresh)
     -- every slot skin without a place of its own here follows the new slot the next time it opens (X2uiLayout.lua)
     local isOwn, follow = {}, {}
     for _, r in ipairs(own) do isOwn[r] = true end
-    for _, r in ipairs(SLOTSKINS) do if not isOwn[r] then follow[#follow + 1] = r end end
+    for _, r in ipairs(SLOTSKINS) do if not isOwn[r] and not mine(r) then follow[#follow + 1] = r end end
     w('SlotFollow', table.concat(follow, '|'))
     -- standard sizes first; Game Mode's saved copies (k .. 'Full' / k .. 'Game') are emptied too, or its next toggle would
     -- bring the old monitor's sizes back
@@ -275,11 +280,16 @@ function X2Deploy.launch(n, mode, extra, fresh)
     end
     local wanted = {}
     for _, it in ipairs(items) do wanted[it[1]] = it end
+    -- panels you placed keep the size you gave them
+    for rel in pairs(X2User.PANELS) do if mine(rel) then X2User.applySize(rel) end end
     for _, rel in ipairs(EVERY) do
-        if not wanted[rel] then SKIN:Bang('!DeactivateConfig', R .. rel) end
+        if not wanted[rel] and not mine(rel) then SKIN:Bang('!DeactivateConfig', R .. rel) end
     end
     for _, it in ipairs(items) do
         local cfg = R .. it[1]
+        if mine(it[1]) then
+            SKIN:Bang('!ActivateConfig', cfg, it[1] .. '.ini')
+        else
         SKIN:Bang('!ActivateConfig', cfg, it[1] .. '.ini')
         -- Keep On Screen off first: the skin is still its old monitor's size when it is moved (it only shrinks on the
         -- refresh below), and with it on Windows-edge clamping shoved anything that overhung the screen to the left
@@ -287,7 +297,10 @@ function X2Deploy.launch(n, mode, extra, fresh)
         -- Snap To Edges off too: Rainmeter pulls a skin onto a neighbour's edge when it is moved or resized near one,
         -- and with Windows display scaling (Rainmeter 5.0) its reach covers X2UI's 10 px gaps
         SKIN:Bang('!SnapEdges', '0', cfg)
-        SKIN:Bang('!Move', tostring(round(mx + ox + it[2] * s)), tostring(round(my + oy + it[3] * s)), cfg)
+        local px, py = round(mx + ox + it[2] * s), round(my + oy + it[3] * s)
+        X2User.ours(it[1], px, py)
+        SKIN:Bang('!Move', tostring(px), tostring(py), cfg)
+        end
     end
     SKIN:Bang('!RefreshGroup', 'X2ui')
     if mode == 'game' then SKIN:Bang('[!Delay 1500][!CommandMeasure MeasureGameModeScript "Toggle()" "' .. R .. 'Master Control"]') end

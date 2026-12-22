@@ -13,6 +13,7 @@ try {
     $url = 'https://api.open-meteo.com/v1/forecast?latitude=' + $la.ToString('0.####', $inv) + '&longitude=' + $lo.ToString('0.####', $inv) +
            '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
            ',precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset' +
+           ',apparent_temperature_max,apparent_temperature_min,precipitation_hours,wind_direction_10m_dominant,daylight_duration' +
            '&temperature_unit=' + $Units + $(if ($Units -eq 'fahrenheit') { '&wind_speed_unit=mph&precipitation_unit=inch' } else { '&wind_speed_unit=kmh' }) +
            '&timezone=auto&forecast_days=7'
     $r = Invoke-RestMethod -Uri $url -Headers @{ 'User-Agent' = 'X2UI-Weather/4.0' } -TimeoutSec 25
@@ -26,7 +27,9 @@ try {
     for ($i = 0; $i -lt $dl.time.Count; $i++) {
         $lines.Add('Day=' + (@($dl.time[$i], $dl.weather_code[$i], (D $dl.temperature_2m_max $i '0.0'), (D $dl.temperature_2m_min $i '0.0'),
                                (D $dl.precipitation_probability_max $i ''), (D $dl.precipitation_sum $i '0.00'), (D $dl.wind_speed_10m_max $i '0'),
-                               (D $dl.wind_gusts_10m_max $i '0'), (D $dl.uv_index_max $i '0.0'), (D $dl.sunrise $i ''), (D $dl.sunset $i '')) -join '|'))
+                               (D $dl.wind_gusts_10m_max $i '0'), (D $dl.uv_index_max $i '0.0'), (D $dl.sunrise $i ''), (D $dl.sunset $i ''),
+                               (D $dl.apparent_temperature_max $i '0.0'), (D $dl.apparent_temperature_min $i '0.0'), (D $dl.precipitation_hours $i '0'),
+                               (D $dl.wind_direction_10m_dominant $i '0'), (D $dl.daylight_duration $i '0')) -join '|'))
     }
     # the place name for the card: reverse geocoding (BigDataCloud, free, no key)
     try {

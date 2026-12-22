@@ -124,14 +124,11 @@ local function isBoardish(e) return not (e.cpu or e.gpu or e.igpu or e.dimm or e
 local function crit(list, gpu)
     -- a temperature input with nothing connected reads -40, 0, 103, 127 ...: only 1 to 120 counts
     local C = function(e) return e.unit == 'C' and not e.l:find('limit', 1, true) and e.num ~= nil and e.num <= 120 and (e.num >= 1 or (e.l:find('delta', 1, true) and e.num > -20)) end
-    local dg = function(e) return C(e) and gpu ~= nil and e.gpu == gpu end
+    -- GPU temperatures never go here: the GPU panel shows them (4.0.6)
     local nogpu = function(e) return C(e) and not e.gpu and not e.igpu end
     local KINDS = {
         { 30, 95,  function(e) return C(e) and e.cpu end, { 'cpu (tctl/tdie)', 'cpu package', 'cpu die (average)', 'core max', 'cpu (tdie)', 'cpu (tctl)', '*package' } },
         { 30, 95,  nogpu, { 'cpu$', 'cpu package', 'cpu temperature', '*cpu temp' } },
-        { 30, 90,  dg, { 'gpu temperature', 'gpu temp', 'gpu core temperature', 'gpu edge temperature', '*gpu temp', '*edge' } },
-        { 30, 105, function(e) return dg(e) and not e.l:find('mem', 1, true) end, { 'gpu hot spot temperature', 'gpu hotspot temperature', '*hot spot', '*hotspot', 'gpu junction temperature' } },
-        { 30, 105, dg, { 'gpu memory junction temperature', 'gpu memory temperature', '*memory junction', '*mem junc', '*m-junc', '*vram temp', '*memory temperature', '*mem temp' } },
         { 20, 50,  nogpu, { '*coolant', '*water', '*liquid', '*loop' } },
         { 15, 40,  nogpu, { '*ambient', '*intake', '*inlet', '*room', '*case' } },
         { 15, 45,  nogpu, { '*exhaust', '*outlet' } },
@@ -161,7 +158,7 @@ local function crit(list, gpu)
     end
     for _, e in ipairs(list) do
         if #out >= 13 then break end
-        if not used[e.idx] and C(e) and not e.igpu and not e.l:match('^core%s*%d') and not e.l:match('^[pe]%-core%s*%d')
+        if not used[e.idx] and C(e) and not e.gpu and not e.igpu and not e.l:match('^core%s*%d') and not e.l:match('^[pe]%-core%s*%d')
            and not e.l:match('memory %a%d') and not e.l:match('^auxtin') and not e.l:match('^temp%d') and not e.l:find('tsi', 1, true)
            and not e.l:match('^temperature %d') and not (e.l == 'cpu' and out[1] and out[1].e.cpu) then
             take(e, 20, 95)
@@ -312,7 +309,7 @@ function S.detect(out, scripts, family)
         for k = 1, 36 do put('FanSlot' .. k, f[k] and f[k].idx or '') end
     end
     if not family then
-        put('FanScan402', '1'); put('VoltScan402', '1')   -- the panels' one-time fill (X2uiDetect.lua Once) is not needed after this
+        put('FanScan402', '1'); put('VoltScan402', '1'); put('CritNoGpu406', '1')   -- the panels' one-time fill (X2uiDetect.lua Once) is not needed after this
         put('CPUFreqID', '')    -- X2UI 2's clock setting; CPUClockID (below) replaces it
         local capture = {}
         local proxy = {}
