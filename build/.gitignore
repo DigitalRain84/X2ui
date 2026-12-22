@@ -1,0 +1,7 @@
+# build outputs
+out/
+release/
+__pycache__/
+# the builder's own values for release.py's private-data check, and local sync state: never committed
+.private
+.synced.json*

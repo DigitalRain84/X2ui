@@ -17,7 +17,13 @@ Please **don't attach `WeatherVariables.inc`**. It holds your location and your 
 
 ### Report a sensor that X2UI misreads
 
-Sensor names differ between motherboards, graphics cards and HWiNFO versions, and every report teaches X2UI's detection about another machine. If a reading is missing, wrong or in the wrong slot, open a **Bug report** and attach `UserSensorInput.inc` plus the board or card model.
+Sensor names differ between motherboards, graphics cards and HWiNFO versions, and every report teaches X2UI's detection about another machine. If a reading is missing, wrong or in the wrong slot, open a **Bug report** and attach `UserSensorInput.inc`, the board or card model, and your sensor list:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Documents\Rainmeter\Skins\X2ui\@Resources\Scripts\X2ui-SensorList.ps1" > sensors.txt
+```
+
+The script is read-only. It prints each HWiNFO Gadget reading's index, sensor, label and current value, and nothing else. Lists from real machines are added to the build's test fixtures, so detection is checked against them on every change.
 
 ### Suggest a feature
 
@@ -29,7 +35,7 @@ Pull requests are welcome, especially for fixes. Before you start anything large
 
 Good to know:
 
-- **Many skin files are generated.** Most `.ini` files are produced by X2UI's build tooling, so a pull request may be applied by hand rather than merged as it stands. You'll be credited either way.
+- **The suite is generated.** Every skin, script and include file in the repository root is written by the Python build in [`build/`](build/README.md). Make changes there, not in the generated files, and run `python check.py` in `build/` before opening the pull request; CI runs the same build, checks and tests on every push. A change made directly to a generated file may be ported to the build by hand. You'll be credited either way.
 - **Keep the file encoding.** Rainmeter `.ini`, `.inc` and `.lua` files in X2UI are saved as UTF-16 LE. Saving them as UTF-8 can break special characters.
 - **Keep it focused.** One fix or feature per pull request.
 - **Test on real Rainmeter.** X2UI supports Rainmeter 4.5 and 5.0 on Windows 10 and 11. Please say which you tested.

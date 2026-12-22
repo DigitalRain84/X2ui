@@ -1,0 +1,630 @@
+TOPO	16	32
+0	System: ASRock X670E Pro RS	Virtual Memory Committed	24,804 MB
+1	System: ASRock X670E Pro RS	Virtual Memory Available	136,257 MB
+2	System: ASRock X670E Pro RS	Swap	15.4 %
+3	System: ASRock X670E Pro RS	Physical Memory Used	19,440 MB
+4	System: ASRock X670E Pro RS	Physical Memory Available	43,621 MB
+5	System: ASRock X670E Pro RS	RAM	30.8 %
+6	System: ASRock X670E Pro RS	Page File Usage	0.0 %
+7	System: ASRock X670E Pro RS	Page File Total	98,000 MB
+8	System: ASRock X670E Pro RS	Page File Used	0 MB
+9	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 VID	1.235 V
+10	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 VID	1.235 V
+11	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 VID	1.235 V
+12	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 VID	1.235 V
+13	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 VID	1.235 V
+14	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 VID	1.235 V
+15	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 VID	1.235 V
+16	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 VID	1.230 V
+17	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 VID	1.230 V
+18	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 VID	1.230 V
+19	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 VID	1.230 V
+20	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 VID	1.245 V
+21	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 VID	1.245 V
+22	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 VID	1.245 V
+23	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 VID	1.245 V
+24	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 VID	1.245 V
+25	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 Clock (perf #12)	3,593.5 MHz
+26	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 Clock (perf #10)	3,593.5 MHz
+27	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 Clock (perf #9)	3,593.5 MHz
+28	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 Clock (perf #11)	3,593.5 MHz
+29	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 Clock (perf #8)	3,593.5 MHz
+30	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 Clock (perf #13)	3,593.5 MHz
+31	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 Clock (perf #14)	2,770.0 MHz
+32	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 Clock (perf #15)	2,770.0 MHz
+33	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 Clock (perf #3)	2,869.8 MHz
+34	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 Clock (perf #1)	5,739.6 MHz
+35	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 Clock (perf #1)	5,739.6 MHz
+36	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 Clock (perf #4)	2,869.8 MHz
+37	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 Clock (perf #2)	2,869.8 MHz
+38	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 Clock (perf #5)	2,869.8 MHz
+39	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 Clock (perf #7)	2,869.8 MHz
+40	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 Clock (perf #6)	2,869.8 MHz
+41	CPU [#0]: AMD Ryzen 9 9950X3D	Bus Clock	99.8 MHz
+42	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 T0 Effective Clock	270.1 MHz
+43	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 T1 Effective Clock	17.8 MHz
+44	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 T0 Effective Clock	8.2 MHz
+45	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 T1 Effective Clock	8.5 MHz
+46	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 T0 Effective Clock	5.6 MHz
+47	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 T1 Effective Clock	7.2 MHz
+48	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 T0 Effective Clock	19.3 MHz
+49	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 T1 Effective Clock	24.6 MHz
+50	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 T0 Effective Clock	7.5 MHz
+51	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 T1 Effective Clock	7.0 MHz
+52	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 T0 Effective Clock	4.6 MHz
+53	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 T1 Effective Clock	5.1 MHz
+54	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 T0 Effective Clock	6.0 MHz
+55	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 T1 Effective Clock	7.7 MHz
+56	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 T0 Effective Clock	4.4 MHz
+57	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 T1 Effective Clock	14.0 MHz
+58	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 T0 Effective Clock	131.1 MHz
+59	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 T1 Effective Clock	108.0 MHz
+60	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 T0 Effective Clock	1,036.1 MHz
+61	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 T1 Effective Clock	619.0 MHz
+62	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 T0 Effective Clock	883.7 MHz
+63	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 T1 Effective Clock	844.1 MHz
+64	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 T0 Effective Clock	45.2 MHz
+65	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 T1 Effective Clock	53.5 MHz
+66	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 T0 Effective Clock	267.3 MHz
+67	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 T1 Effective Clock	286.2 MHz
+68	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 T0 Effective Clock	16.4 MHz
+69	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 T1 Effective Clock	16.7 MHz
+70	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 T0 Effective Clock	18.7 MHz
+71	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 T1 Effective Clock	9.5 MHz
+72	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 T0 Effective Clock	15.0 MHz
+73	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 T1 Effective Clock	29.5 MHz
+74	CPU [#0]: AMD Ryzen 9 9950X3D	Average Effective Clock	149.9 MHz
+75	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 T0 Usage	5.7 %
+76	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 T1 Usage	0.8 %
+77	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 T0 Usage	0.0 %
+78	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 T1 Usage	0.0 %
+79	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 T0 Usage	0.6 %
+80	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 T1 Usage	0.0 %
+81	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 T0 Usage	0.0 %
+82	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 T1 Usage	0.0 %
+83	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 T0 Usage	0.0 %
+84	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 T1 Usage	0.6 %
+85	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 T0 Usage	0.6 %
+86	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 T1 Usage	0.0 %
+87	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 T0 Usage	0.0 %
+88	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 T1 Usage	0.0 %
+89	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 T0 Usage	0.0 %
+90	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 T1 Usage	0.0 %
+91	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 T0 Usage	3.1 %
+92	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 T1 Usage	1.9 %
+93	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 T0 Usage	18.2 %
+94	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 T1 Usage	10.8 %
+95	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 T0 Usage	15.0 %
+96	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 T1 Usage	14.5 %
+97	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 T0 Usage	0.8 %
+98	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 T1 Usage	2.4 %
+99	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 T0 Usage	4.6 %
+100	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 T1 Usage	4.9 %
+101	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 T0 Usage	0.1 %
+102	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 T1 Usage	1.0 %
+103	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 T0 Usage	0.0 %
+104	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 T1 Usage	0.0 %
+105	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 T0 Usage	0.0 %
+106	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 T1 Usage	0.2 %
+107	CPU [#0]: AMD Ryzen 9 9950X3D	Max CPU/Thread Usage	18.2 %
+108	CPU [#0]: AMD Ryzen 9 9950X3D	Total CPU	2.7 %
+109	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 T0 Utility	6.6 %
+110	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 T1 Utility	0.4 %
+111	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 T0 Utility	0.2 %
+112	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 T1 Utility	0.1 %
+113	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 T0 Utility	0.1 %
+114	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 T1 Utility	0.1 %
+115	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 T0 Utility	0.4 %
+116	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 T1 Utility	0.5 %
+117	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 T0 Utility	0.1 %
+118	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 T1 Utility	0.1 %
+119	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 T0 Utility	0.1 %
+120	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 T1 Utility	0.1 %
+121	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 T0 Utility	0.1 %
+122	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 T1 Utility	0.1 %
+123	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 T0 Utility	0.1 %
+124	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 T1 Utility	0.3 %
+125	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 T0 Utility	2.8 %
+126	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 T1 Utility	2.3 %
+127	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 T0 Utility	23.6 %
+128	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 T1 Utility	14.1 %
+129	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 T0 Utility	19.8 %
+130	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 T1 Utility	19.1 %
+131	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 T0 Utility	0.9 %
+132	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 T1 Utility	1.1 %
+133	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 T0 Utility	5.8 %
+134	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 T1 Utility	6.3 %
+135	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 T0 Utility	0.3 %
+136	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 T1 Utility	0.3 %
+137	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 T0 Utility	0.3 %
+138	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 T1 Utility	0.2 %
+139	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 T0 Utility	0.3 %
+140	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 T1 Utility	0.4 %
+141	CPU [#0]: AMD Ryzen 9 9950X3D	Total CPU Utility	3.4 %
+142	CPU [#0]: AMD Ryzen 9 9950X3D	Core 0 Ratio	36.0 x
+143	CPU [#0]: AMD Ryzen 9 9950X3D	Core 1 Ratio	36.0 x
+144	CPU [#0]: AMD Ryzen 9 9950X3D	Core 2 Ratio	36.0 x
+145	CPU [#0]: AMD Ryzen 9 9950X3D	Core 3 Ratio	36.0 x
+146	CPU [#0]: AMD Ryzen 9 9950X3D	Core 4 Ratio	36.0 x
+147	CPU [#0]: AMD Ryzen 9 9950X3D	Core 5 Ratio	36.0 x
+148	CPU [#0]: AMD Ryzen 9 9950X3D	Core 6 Ratio	27.8 x
+149	CPU [#0]: AMD Ryzen 9 9950X3D	Core 7 Ratio	27.8 x
+150	CPU [#0]: AMD Ryzen 9 9950X3D	Core 8 Ratio	28.8 x
+151	CPU [#0]: AMD Ryzen 9 9950X3D	Core 9 Ratio	57.5 x
+152	CPU [#0]: AMD Ryzen 9 9950X3D	Core 10 Ratio	57.5 x
+153	CPU [#0]: AMD Ryzen 9 9950X3D	Core 11 Ratio	28.8 x
+154	CPU [#0]: AMD Ryzen 9 9950X3D	Core 12 Ratio	28.8 x
+155	CPU [#0]: AMD Ryzen 9 9950X3D	Core 13 Ratio	28.8 x
+156	CPU [#0]: AMD Ryzen 9 9950X3D	Core 14 Ratio	28.8 x
+157	CPU [#0]: AMD Ryzen 9 9950X3D	Core 15 Ratio	28.8 x
+158	CPU [#0]: AMD Ryzen 9 9950X3D	Core VIDs	1.237 V
+159	CPU [#0]: AMD Ryzen 9 9950X3D	Core Clocks	3,487.5 MHz
+160	CPU [#0]: AMD Ryzen 9 9950X3D	Core Effective Clocks	149.9 MHz
+161	CPU [#0]: AMD Ryzen 9 9950X3D	Core Usage	2.7 %
+162	CPU [#0]: AMD Ryzen 9 9950X3D	Core Ratios	34.9 x
+163	CPU [#0]: AMD Ryzen 9 9950X3D	Core Utility	3.4 %
+164	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Package C6 Residency	0.0 %
+165	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 0 C0 Residency	6.6 %
+166	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 1 C0 Residency	0.4 %
+167	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 2 C0 Residency	0.3 %
+168	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 3 C0 Residency	0.6 %
+169	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 4 C0 Residency	0.3 %
+170	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 5 C0 Residency	0.2 %
+171	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 6 C0 Residency	0.3 %
+172	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 7 C0 Residency	0.4 %
+173	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 8 C0 Residency	4.8 %
+174	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 9 C0 Residency	29.5 %
+175	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 10 C0 Residency	30.0 %
+176	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 11 C0 Residency	2.2 %
+177	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 12 C0 Residency	10.2 %
+178	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 13 C0 Residency	0.9 %
+179	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 14 C0 Residency	0.6 %
+180	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 15 C0 Residency	0.9 %
+181	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 0 C1 Residency	60.5 %
+182	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 1 C1 Residency	2.2 %
+183	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 2 C1 Residency	1.9 %
+184	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 3 C1 Residency	2.1 %
+185	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 4 C1 Residency	2.1 %
+186	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 5 C1 Residency	1.8 %
+187	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 6 C1 Residency	1.7 %
+188	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 7 C1 Residency	1.7 %
+189	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 8 C1 Residency	37.9 %
+190	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 9 C1 Residency	70.1 %
+191	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 10 C1 Residency	70.0 %
+192	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 11 C1 Residency	21.4 %
+193	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 12 C1 Residency	63.2 %
+194	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 13 C1 Residency	7.2 %
+195	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 14 C1 Residency	26.2 %
+196	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 15 C1 Residency	40.0 %
+197	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 0 C6 Residency	32.9 %
+198	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 1 C6 Residency	97.4 %
+199	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 2 C6 Residency	97.8 %
+200	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 3 C6 Residency	97.3 %
+201	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 4 C6 Residency	97.6 %
+202	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 5 C6 Residency	98.0 %
+203	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 6 C6 Residency	97.9 %
+204	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 7 C6 Residency	97.8 %
+205	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 8 C6 Residency	57.3 %
+206	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 9 C6 Residency	0.4 %
+207	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 10 C6 Residency	0.0 %
+208	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 11 C6 Residency	76.4 %
+209	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 12 C6 Residency	26.6 %
+210	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 13 C6 Residency	91.9 %
+211	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 14 C6 Residency	73.2 %
+212	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core 15 C6 Residency	59.1 %
+213	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core C0 Residency	5.5 %
+214	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core C1 Residency	25.6 %
+215	CPU [#0]: AMD Ryzen 9 9950X3D: C-State Residency	Core C6 Residency	68.9 %
+216	Memory Timings	Memory Clock	2,395.7 MHz
+217	Memory Timings	Memory Clock Ratio	24.00 x
+218	Memory Timings	Tcas	40 T
+219	Memory Timings	Trcd	40 T
+220	Memory Timings	Trp	40 T
+221	Memory Timings	Tras	77 T
+222	Memory Timings	Trc	117 T
+223	Memory Timings	Trfc	708 T
+224	Memory Timings	Command Rate	1 T
+225	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU (Tctl/Tdie)	48.2 °C
+226	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU Die (average)	44.5 °C
+227	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU CCD1 (Tdie)	34.8 °C
+228	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU CCD2 (Tdie)	37.8 °C
+229	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core0 (CCD1)	31.4 °C
+230	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core1 (CCD1)	31.4 °C
+231	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core2 (CCD1)	30.3 °C
+232	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core3 (CCD1)	31.0 °C
+233	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core4 (CCD1)	30.1 °C
+234	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core5 (CCD1)	30.5 °C
+235	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core6 (CCD1)	29.9 °C
+236	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core7 (CCD1)	30.5 °C
+237	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core8 (CCD2)	31.8 °C
+238	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core9 (CCD2)	34.6 °C
+239	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core10 (CCD2)	34.7 °C
+240	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core11 (CCD2)	31.2 °C
+241	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core12 (CCD2)	31.8 °C
+242	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core13 (CCD2)	30.3 °C
+243	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core14 (CCD2)	29.8 °C
+244	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core15 (CCD2)	30.5 °C
+245	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	L3 Cache (CCD1)	31.5 °C
+246	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	L3 Cache (CCD2)	31.4 °C
+247	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU IOD Hotspot	44.5 °C
+248	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU IOD Average	41.5 °C
+249	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU VDDCR_VDD VRM (SVI3 TFN)	40.8 °C
+250	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU VDDCR_SOC VRM (SVI3 TFN)	39.3 °C
+251	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU VDD_MISC VRM (SVI3 TFN)	42.1 °C
+252	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU VDDCR_VDD Voltage (SVI3 TFN)	1.186 V
+253	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU VDDCR_SOC Voltage (SVI3 TFN)	1.015 V
+254	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU VDD_MISC Voltage (SVI3 TFN)	1.100 V
+255	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU Core Current (SVI3 TFN)	10.114 A
+256	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	SoC Current (SVI3 TFN)	9.653 A
+257	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU TDC	10.116 A
+258	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU EDC	54.000 A
+259	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	MISC Current (SVI3 TFN)	7.904 A
+260	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU Package Power	35.789 W
+261	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 0 Power	0.723 W
+262	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 1 Power	0.043 W
+263	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 2 Power	0.039 W
+264	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 3 Power	0.075 W
+265	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 4 Power	0.041 W
+266	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 5 Power	0.038 W
+267	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 6 Power	0.037 W
+268	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 7 Power	0.049 W
+269	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 8 Power	0.690 W
+270	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 9 Power	2.378 W
+271	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 10 Power	2.696 W
+272	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 11 Power	0.348 W
+273	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 12 Power	1.208 W
+274	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 13 Power	0.118 W
+275	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 14 Power	0.343 W
+276	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core 15 Power	0.484 W
+277	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU Core Power (SVI3 TFN)	12.353 W
+278	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU SoC Power (SVI3 TFN)	9.797 W
+279	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core+SoC+MISC Power (SVI3 TFN)	30.844 W
+280	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU PPT	35.884 W
+281	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Infinity Fabric Clock (FCLK)	1,796.8 MHz
+282	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Memory Controller Clock (UCLK)	2,395.7 MHz
+283	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	L3 Cache (CCD1)	4,495.0 MHz
+284	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	L3 Cache (CCD2)	5,568.4 MHz
+285	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Frequency Limit - Global	5,584.6 MHz
+286	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU PPT Limit	3.6 %
+287	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU TDC Limit	5.6 %
+288	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU EDC Limit	21.6 %
+289	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	CPU PPT FAST Limit	3.6 %
+290	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Thermal Limit	52.4 %
+291	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Thermal Throttling (HTC)	No
+292	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Thermal Throttling (PROCHOT CPU)	No
+293	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Thermal Throttling (PROCHOT EXT)	No
+294	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	DRAM Read Bandwidth	5.437 GB/s
+295	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	DRAM Write Bandwidth	2.656 GB/s
+296	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Average Active Core Count	0.9
+297	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core Temperatures	31.2 °C
+298	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	L3 Temperatures	31.5 °C
+299	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	Core Powers	0.582 W
+300	CPU [#0]: AMD Ryzen 9 9950X3D: Enhanced	L3 Clocks	5,031.7 MHz
+301	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Motherboard	36.0 °C
+302	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	CPU	48.5 °C
+303	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	MOS	28.0 °C
+304	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	AUXTIN1	24.0 °C
+305	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	AUXTIN2	19.0 °C
+306	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	AUXTIN3	5.0 °C
+307	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	AUXTIN4	23.0 °C
+308	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	CPU (PECI)	40.0 °C
+309	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	PCH TSI0	48.0 °C
+310	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	AUXTIN5	103.0 °C
+311	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Vcore	1.248 V
+312	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	+12V	12.038 V
+313	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	+3.3V (AVCC)	3.408 V
+314	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	+3.3V (3VCC)	3.312 V
+315	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	+5V	4.968 V
+316	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	+1.05_ALW	1.048 V
+317	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VIN4	0.960 V
+318	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	3VSB	3.408 V
+319	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VBAT	3.264 V
+320	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VTT	1.792 V
+321	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VDDCR_SOC	1.024 V
+322	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VDD_MISC	1.120 V
+323	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VIN2	1.016 V
+324	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	+1.8V	1.808 V
+325	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	DRAM	1.400 V
+326	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VIN9	0.808 V
+327	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VHIF	1.824 V
+328	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	VIN10	0.248 V
+329	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	CPU2	0 RPM
+330	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	CPU1	0 RPM
+331	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Chassis4	0 RPM
+332	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Chassis1	0 RPM
+333	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Chassis2	0 RPM
+334	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	AUXFANIN3	0 RPM
+335	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Chassis3	0 RPM
+336	ASRock X670E Pro RS (Nuvoton NCT6796D-S)	Chassis Intrusion	No
+337	ASRock X670E Pro RS (AMD Chipset)	Chipset 1 (xHCI)	55.6 °C
+338	ASRock X670E Pro RS (AMD Chipset)	Chipset 2 (xHCI)	50.1 °C
+339	ASRock X670E Pro RS (Intersil ISL69269)	Power Stage Max	41.0 °C
+340	ASRock X670E Pro RS (Intersil ISL69269)	PWM Controller	39.0 °C
+341	ASRock X670E Pro RS (Intersil ISL69269)	VR VOUT	1.289 V
+342	ASRock X670E Pro RS (Intersil ISL69269)	VR VIN	12.060 V
+343	ASRock X670E Pro RS (Intersil ISL69269)	Current (IOUT)	26.800 A
+344	ASRock X670E Pro RS (Intersil ISL69269)	Current (IIN)	2.130 A
+345	ASRock X670E Pro RS (Intersil ISL69269)	Power (POUT)	24.000 W
+346	ASRock X670E Pro RS (Intersil ISL69269)	Power (Input)	32.000 W
+347	ASRock X670E Pro RS (Intersil ISL69269)	VRM Efficiency	75.0 %
+348	ASRock X670E Pro RS (Intersil ISL69269)	Power Stage Max	43.0 °C
+349	ASRock X670E Pro RS (Intersil ISL69269)	PWM Controller	38.0 °C
+350	ASRock X670E Pro RS (Intersil ISL69269)	VR VOUT	1.099 V
+351	ASRock X670E Pro RS (Intersil ISL69269)	VR VIN	12.030 V
+352	ASRock X670E Pro RS (Intersil ISL69269)	Current (IOUT)	7.900 A
+353	ASRock X670E Pro RS (Intersil ISL69269)	Current (IIN)	0.950 A
+354	ASRock X670E Pro RS (Intersil ISL69269)	Power (POUT)	9.000 W
+355	ASRock X670E Pro RS (Intersil ISL69269)	Power (Input)	11.000 W
+356	ASRock X670E Pro RS (Intersil ISL69269)	VRM Efficiency	81.8 %
+357	ASRock X670E Pro RS (Intersil ISL69269)	Power Stage Max	40.0 °C
+358	ASRock X670E Pro RS (Intersil ISL69269)	PWM Controller	39.0 °C
+359	ASRock X670E Pro RS (Intersil ISL69269)	VR VOUT	1.014 V
+360	ASRock X670E Pro RS (Intersil ISL69269)	VR VIN	12.030 V
+361	ASRock X670E Pro RS (Intersil ISL69269)	Current (IOUT)	9.600 A
+362	ASRock X670E Pro RS (Intersil ISL69269)	Current (IIN)	1.090 A
+363	ASRock X670E Pro RS (Intersil ISL69269)	Power (POUT)	11.000 W
+364	ASRock X670E Pro RS (Intersil ISL69269)	Power (Input)	15.000 W
+365	ASRock X670E Pro RS (Intersil ISL69269)	VRM Efficiency	73.3 %
+366	ASRock X670E Pro RS (Intersil ISL69269)	PWM Controller	38.0 °C
+367	ASRock X670E Pro RS (Intersil ISL69269)	VR VIN	12.030 V
+368	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	SPD Hub Temperature	35.8 °C
+369	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	VDD (SWA) Voltage	1.395 V
+370	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	VDDQ (SWB) Voltage	1.395 V
+371	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	VPP (SWC) Voltage	1.800 V
+372	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	1.8V VOUT Voltage	1.800 V
+373	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	1.0V VOUT Voltage	1.005 V
+374	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	VIN Voltage	4.970 V
+375	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	Total Power	2.250 W
+376	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	PMIC High Temperature	No
+377	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	PMIC Over Voltage	No
+378	DDR5 DIMM [#1]: G.Skill F5-6000J3040G32G (P0 CHANNEL A/DIMM 1)	PMIC Under Voltage	No
+379	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	SPD Hub Temperature	34.5 °C
+380	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	VDD (SWA) Voltage	1.395 V
+381	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	VDDQ (SWB) Voltage	1.395 V
+382	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	VPP (SWC) Voltage	1.800 V
+383	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	1.8V VOUT Voltage	1.800 V
+384	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	1.0V VOUT Voltage	1.005 V
+385	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	VIN Voltage	4.970 V
+386	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	Total Power	2.000 W
+387	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	PMIC High Temperature	No
+388	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	PMIC Over Voltage	No
+389	DDR5 DIMM [#3]: G.Skill F5-6000J3040G32G (P0 CHANNEL B/DIMM 1)	PMIC Under Voltage	No
+390	S.M.A.R.T.: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Drive Temperature	33 °C
+391	S.M.A.R.T.: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Drive Failure	No
+392	S.M.A.R.T.: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Drive Warning	No
+393	S.M.A.R.T.: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Total Host Writes	70,955 GB
+394	S.M.A.R.T.: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Total Host Reads	208,640 GB
+395	S.M.A.R.T.: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Drive Temperature	35 °C
+396	S.M.A.R.T.: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Drive Remaining Life	88.0 %
+397	S.M.A.R.T.: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Drive Failure	No
+398	S.M.A.R.T.: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Drive Warning	No
+399	S.M.A.R.T.: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Total Host Writes	34,074 GB
+400	S.M.A.R.T.: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Total Host Reads	33,996 GB
+401	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Drive Temperature	41 °C
+402	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Drive Remaining Life	100.0 %
+403	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Drive Available Spare	100.0 %
+404	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Drive Failure	No
+405	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Drive Warning	No
+406	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Total Host Writes	23,537 GB
+407	S.M.A.R.T.: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Total Host Reads	20,869 GB
+408	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Drive Temperature	42 °C
+409	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Drive Remaining Life	92.0 %
+410	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Drive Available Spare	100.0 %
+411	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Drive Failure	No
+412	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Drive Warning	No
+413	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Total Host Writes	138,028 GB
+414	S.M.A.R.T.: PCIe SSD (190620200000440) [C:]	Total Host Reads	119,467 GB
+415	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Read Activity	0.0 %
+416	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Write Activity	0.0 %
+417	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Total Activity	0.0 %
+418	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Read Rate	0.000 MB/s
+419	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Write Rate	0.000 MB/s
+420	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Read Total	850 MB
+421	Drive: WDC  WUH721414ALE6L4 (Z2JKYHUT) [D:, E:, H:]	Write Total	21 MB
+422	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Read Activity	0.0 %
+423	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Write Activity	0.0 %
+424	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Total Activity	0.0 %
+425	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Read Rate	0.000 MB/s
+426	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Write Rate	0.000 MB/s
+427	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Read Total	798 MB
+428	Drive: Crucial_CT525MX300SSD1 (170615BA822D) [G:]	Write Total	21 MB
+429	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Read Activity	0.0 %
+430	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Write Activity	0.0 %
+431	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Total Activity	0.0 %
+432	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Read Rate	0.000 MB/s
+433	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Write Rate	0.000 MB/s
+434	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Read Total	2,738 MB
+435	Drive: WD_BLACK SN850X 4000GB (25314J801285) [S:]	Write Total	1,295 MB
+436	Drive: PCIe SSD (190620200000440) [C:]	Read Activity	0.0 %
+437	Drive: PCIe SSD (190620200000440) [C:]	Write Activity	0.0 %
+438	Drive: PCIe SSD (190620200000440) [C:]	Total Activity	0.0 %
+439	Drive: PCIe SSD (190620200000440) [C:]	Read Rate	0.000 MB/s
+440	Drive: PCIe SSD (190620200000440) [C:]	Write Rate	0.230 MB/s
+441	Drive: PCIe SSD (190620200000440) [C:]	Read Total	20,146 MB
+442	Drive: PCIe SSD (190620200000440) [C:]	Write Total	34,927 MB
+443	iGPU [#1]: AMD Radeon	GPU Temperature	42.8 °C
+444	iGPU [#1]: AMD Radeon	GPU Core Voltage (VDDCR_GFX)	0.752 V
+445	iGPU [#1]: AMD Radeon	GPU Core Power (VDDCR_GFX)	38.000 W
+446	iGPU [#1]: AMD Radeon	GPU Clock	600.0 MHz
+447	iGPU [#1]: AMD Radeon	GPU Clock (Effective)	193.7 MHz
+448	iGPU [#1]: AMD Radeon	GPU Memory Clock	2,400.0 MHz
+449	iGPU [#1]: AMD Radeon	GPU SoC Clock	1,200.0 MHz
+450	iGPU [#1]: AMD Radeon	GPU VCN Clock	400.0 MHz
+451	iGPU [#1]: AMD Radeon	GPU Utilization	0.0 %
+452	iGPU [#1]: AMD Radeon	GPU D3D Usage	11.1 %
+453	iGPU [#1]: AMD Radeon	GPU Video Decode 0 Usage	0.0 %
+454	iGPU [#1]: AMD Radeon	GPU Video Decode 1 Usage	15.0 %
+455	iGPU [#1]: AMD Radeon	GPU Computing (Compute 0) Usage	0.0 %
+456	iGPU [#1]: AMD Radeon	GPU Computing (Compute 1) Usage	0.0 %
+457	iGPU [#1]: AMD Radeon	GPU Computing (High Priority Compute) Usage	0.0 %
+458	iGPU [#1]: AMD Radeon	GPU D3D Memory Dedicated	737 MB
+459	iGPU [#1]: AMD Radeon	GPU D3D Memory Dynamic	2,811 MB
+460	iGPU [#1]: AMD Radeon	PCIe Link Speed	16.0 GT/s
+461	iGPU [#1]: AMD Radeon	GPU Memory Usage	904 MB
+462	iGPU [#1]: AMD Radeon	Throttle Reason - Power	No
+463	iGPU [#1]: AMD Radeon	Throttle Reason - Thermal	No
+464	iGPU [#1]: AMD Radeon	Throttle Reason - Current	No
+465	iGPU [#1]: AMD Radeon	GPU D3D Utilizations	3.0 %
+466	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Temp	38.3 °C
+467	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU M-Junc	48.0 °C
+468	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Hotspot	45.6 °C
+469	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory A0 Temperature	36 °C
+470	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory A1 Temperature	40 °C
+471	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory B0 Temperature	42 °C
+472	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory B1 Temperature	40 °C
+473	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory C0 Temperature	40 °C
+474	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory C1 Temperature	44 °C
+475	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory D0 Temperature	38 °C
+476	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory D1 Temperature	42 °C
+477	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Thermal Limit	84.0 °C
+478	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Core Voltage	0.940 V
+479	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Misc1 Input Voltage	11.956 V
+480	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU PCIe +12V Input Voltage	12.007 V
+481	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	12VHPWR	11.934 V
+482	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU FBVDDQ Input Voltage	11.955 V
+483	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Fan 1	1,000 RPM
+484	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Fan 2	1,001 RPM
+485	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Power	52.361 W
+486	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Core (NVVDD)	29.142 W
+487	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Misc1 Input Power	15.483 W
+488	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU PCIe +12V Input Power	12.572 W
+489	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	12VHPWR	40.980 W
+490	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU FBVDDQ Input Power	20.647 W
+491	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Misc0 Input Power (sum)	12.586 W
+492	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Input PP Source Power (sum)	24.424 W
+493	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Core (NVVDD) Output Power	24.909 W
+494	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Core (NVVDD) Output Power	22.299 W
+495	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Power Limit (rated)	320.000 W
+496	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Power Limit (max)	352.000 W
+497	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Clock	2,505.0 MHz
+498	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory Clock	1,425.2 MHz
+499	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Video Clock	2,025.0 MHz
+500	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Effective Clock	2,669.6 MHz
+501	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Crossbar Clock	2,145.0 MHz
+502	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU System Domain Clock	2,055.0 MHz
+503	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Clock (measured)	2,503.7 MHz
+504	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory Clock (measured)	1,424.1 MHz
+505	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Crossbar Clock (measured)	2,145.5 MHz
+506	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Core Load	21.0 %
+507	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory Controller Load	3.0 %
+508	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Video Engine Load	2.0 %
+509	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Bus Load	8.0 %
+510	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	VRAM Usage	16.6 %
+511	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU D3D Usage	5.3 %
+512	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Video Decode 0 Usage	1.9 %
+513	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Video Encode 0 Usage	0.0 %
+514	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Video Encode 1 Usage	0.0 %
+515	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU VR Usage	0.0 %
+516	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Fan1	30 %
+517	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Fan2	30 %
+518	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Performance Limit - Power	No
+519	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Performance Limit - Thermal	No
+520	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Performance Limit - Reliability Voltage	No
+521	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Performance Limit - Max Operating Voltage	No
+522	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Performance Limit - Utilization	Yes
+523	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Performance Limit - SLI GPUBoost Sync	No
+524	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Total GPU Power [% of TDP]	16.8 %
+525	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Total GPU Power (normalized) [% of TDP]	19.0 %
+526	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Receiver Errors	0
+527	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Replay Count	0
+528	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Replay Rollover Count	0
+529	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Bad DLLP Count	0
+530	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Bad TLP Count	0
+531	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	LCRC Error Count	0
+532	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	NAKs Sent Count	0
+533	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	NAKs Received Count	0
+534	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Recovery Count	6
+535	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Correctable Error Count	0
+536	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Non-Fatal Error Count	0
+537	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Fatal Error Count	0
+538	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	Unsupported Request Count	0
+539	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 0 Errors	0
+540	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 1 Errors	0
+541	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 2 Errors	0
+542	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 3 Errors	0
+543	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 4 Errors	0
+544	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 5 Errors	0
+545	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 6 Errors	0
+546	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 7 Errors	0
+547	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 8 Errors	0
+548	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 9 Errors	0
+549	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 10 Errors	0
+550	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 11 Errors	0
+551	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 12 Errors	0
+552	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 13 Errors	0
+553	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 14 Errors	0
+554	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Lane 15 Errors	0
+555	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory Available	13,664 MB
+556	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory Allocated	2,712 MB
+557	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU D3D Memory Dedicated	2,392 MB
+558	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU D3D Memory Dynamic	241 MB
+559	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCIe Link Speed	16.0 GT/s
+560	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Rail Voltages	11.963 V
+561	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Rail Powers	22.560 W
+562	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Performance Limiters	Yes
+563	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU D3D Usages	1.4 %
+564	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	PCI Express Error Counters	0
+565	dGPU [#0]: NVIDIA GeForce RTX 4080: ASUS TUF RTX 4080 GAMING	GPU Memory Chip Temperatures	40 °C
+566	Aqua Computer Octo	Coolant	24.6 °C
+567	Aqua Computer Octo	Intake Ambient	27.7 °C
+568	Aqua Computer Octo	Exhaust Ambient	29.0 °C
+569	Aqua Computer Octo	Delta	4.4 °C
+570	Aqua Computer Octo	Soft. Temperature 2	45.7 °C
+571	Aqua Computer Octo	Soft. Temperature 3	1.4 °C
+572	Aqua Computer Octo	Ambient Room	75.4 °F
+573	Aqua Computer Octo	Fan Voltage 1	12.020 V
+574	Aqua Computer Octo	Fan Voltage 2	12.020 V
+575	Aqua Computer Octo	Fan Voltage 3	12.020 V
+576	Aqua Computer Octo	Fan Voltage 4	12.020 V
+577	Aqua Computer Octo	Fan Voltage 5	12.020 V
+578	Aqua Computer Octo	Fan Voltage 6	12.020 V
+579	Aqua Computer Octo	Fan Voltage 7	11.980 V
+580	Aqua Computer Octo	Fan Voltage 8	12.020 V
+581	Aqua Computer Octo	AIO 1	1,183 RPM
+582	Aqua Computer Octo	AIO 2	1,174 RPM
+583	Aqua Computer Octo	Intake 1	1,294 RPM
+584	Aqua Computer Octo	Intake 2	1,246 RPM
+585	Aqua Computer Octo	Intake 3	1,251 RPM
+586	Aqua Computer Octo	Exhaust	1,067 RPM
+587	Aqua Computer Octo	Pump	2,831 RPM
+588	Aqua Computer Octo	VRM	2,537 RPM
+589	Aqua Computer Octo	Fan Power 1	0.300 W
+590	Aqua Computer Octo	Fan Power 2	0.200 W
+591	Aqua Computer Octo	Fan Power 3	0.260 W
+592	Aqua Computer Octo	Fan Power 4	0.210 W
+593	Aqua Computer Octo	Fan Power 5	0.210 W
+594	Aqua Computer Octo	Fan Power 6	0.160 W
+595	Aqua Computer Octo	Fan Power 7	5.220 W
+596	Aqua Computer Octo	Flow	0.000 l/h
+597	PresentMon [wallpaper64.exe]	Framerate Presented (avg)	30.0 FPS
+598	PresentMon [wallpaper64.exe]	Framerate Presented (99%)	30.9 FPS
+599	PresentMon [wallpaper64.exe]	Framerate Presented (1%)	29.3 FPS
+600	PresentMon [wallpaper64.exe]	Framerate Presented (0.1%)	29.3 FPS
+601	PresentMon [wallpaper64.exe]	Framerate Presented (1% low)	29.3 FPS
+602	PresentMon [wallpaper64.exe]	Framerate Presented (0.1% low)	29.3 FPS
+603	PresentMon [wallpaper64.exe]	Framerate Displayed (avg)	29.8 FPS
+604	PresentMon [wallpaper64.exe]	Framerate Displayed (99%)	60.1 FPS
+605	PresentMon [wallpaper64.exe]	Framerate Displayed (1%)	18.2 FPS
+606	PresentMon [wallpaper64.exe]	Framerate Displayed (0.1%)	17.7 FPS
+607	PresentMon [wallpaper64.exe]	Framerate Displayed (1% low)	17.6 FPS
+608	PresentMon [wallpaper64.exe]	Framerate Displayed (0.1% low)	17.6 FPS
+609	PresentMon [wallpaper64.exe]	Frame Time Presented (avg)	33.39 ms
+610	PresentMon [wallpaper64.exe]	Frame Time Presented (99%)	34.07 ms
+611	PresentMon [wallpaper64.exe]	Frame Time Presented (1%)	32.34 ms
+612	PresentMon [wallpaper64.exe]	Frame Time Presented (0.1%)	32.29 ms
+613	PresentMon [wallpaper64.exe]	Frame Time Displayed (1% high)	34.07 ms
+614	PresentMon [wallpaper64.exe]	Frame Time Displayed (0.1% high)	34.07 ms
+615	PresentMon [wallpaper64.exe]	GPU Busy (avg)	3.12 ms
+616	PresentMon [wallpaper64.exe]	GPU Wait (avg)	9.42 ms
+617	PresentMon [wallpaper64.exe]	CPU Busy (avg)	33.35 ms
+618	PresentMon [wallpaper64.exe]	CPU Wait (avg)	0.04 ms
+619	PresentMon [wallpaper64.exe]	Animation Error (avg)	7.90 ms
+620	Network: MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card - Wi-Fi	Total DL	0 MB
+621	Network: MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card - Wi-Fi	Total UP	0 MB
+622	Network: MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card - Wi-Fi	Current DL rate	0.0 KB/s
+623	Network: MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card - Wi-Fi	Current UP rate	0.0 KB/s
+624	Network: RealTek Semiconductor RTL8125 Gaming 2.5GbE Family Ethernet Controller - Ethernet	Total DL	7,003 MB
+625	Network: RealTek Semiconductor RTL8125 Gaming 2.5GbE Family Ethernet Controller - Ethernet	Total UP	403 MB
+626	Network: RealTek Semiconductor RTL8125 Gaming 2.5GbE Family Ethernet Controller - Ethernet	Current DL rate	0.1 KB/s
+627	Network: RealTek Semiconductor RTL8125 Gaming 2.5GbE Family Ethernet Controller - Ethernet	Current UP rate	0.0 KB/s
+628	Windows Hardware Errors (WHEA)	Total Errors	0

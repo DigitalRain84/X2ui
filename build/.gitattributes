@@ -1,0 +1,3 @@
+# Keep the build's text files LF on every checkout (Windows included): some build steps match exact text with \n.
+# text=auto leaves binary files (fonts, sounds, plugins, UTF-16 files) untouched.
+* text=auto eol=lf

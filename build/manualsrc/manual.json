@@ -1,0 +1,1558 @@
+[
+ {
+  "id": "about",
+  "part": "Using X2UI",
+  "t1": "ABOUT",
+  "t2": "THIS MANUAL",
+  "blocks": [
+   [
+    "p",
+    "X2UI is a Rainmeter suite that turns a spare monitor, or the edge of an ultrawide, into a telemetry deck. It reads your sensors from HWiNFO and draws everything itself, so every panel scales cleanly and can be resized by hand."
+   ],
+   [
+    "p",
+    "Part 1 covers every option and control you can reach, panel by panel. Part 2 explains how the suite works underneath: how it finds your sensors, lays itself out, raises alerts and keeps itself up to date."
+   ],
+   [
+    "p",
+    "This manual is built into the suite: open it from the `MANUAL` button in Module Bay. Scroll to read, or click a section in CONTENTS to go straight to it."
+   ],
+   [
+    "h3",
+    "WHAT YOU NEED"
+   ],
+   [
+    "row",
+    "Windows | 10 or 11"
+   ],
+   [
+    "row",
+    "Rainmeter | 4.5 or later; 5.0 works"
+   ],
+   [
+    "row",
+    "HWiNFO64 | Running, with Settings > HWiNFO Gadget > Enable reporting to Gadget turned on, and the sensors you want ticked under Report value in Gadget. Sensors-only mode is fine."
+   ],
+   [
+    "row",
+    "Plugins | FrostedGlass and AppVolume. The .rmskin installs both; Setup adds them if they are missing."
+   ],
+   [
+    "row",
+    "Optional | A free CARTO key for the radar map · LM Studio or Ollama for Local AI · HWiNFO 8 or later with PresentMon turned on for Frames"
+   ],
+   [
+    "h3",
+    "CONVENTIONS"
+   ],
+   [
+    "li",
+    "**Gear menu** means the settings overlay a panel opens from the gear icon in its header."
+   ],
+   [
+    "li",
+    "**Lit** means a chip or button drawn in its active colours. It marks the current choice."
+   ],
+   [
+    "li",
+    "Labels in this manual such as `AUTO-DETECT` are written as they appear on screen."
+   ],
+   [
+    "li",
+    "Paths such as `@Resources\\Variables.inc` are inside the X2ui folder in your Rainmeter Skins folder. You never need to open them; they are named so you know where your settings live."
+   ]
+  ]
+ },
+ {
+  "id": "setup",
+  "part": "Using X2UI",
+  "t1": "INSTALL",
+  "t2": "AND SETUP",
+  "blocks": [
+   [
+    "p",
+    "Install from the release, then Setup's five steps configure everything. No text file is ever edited by hand."
+   ],
+   [
+    "h3",
+    "INSTALLING"
+   ],
+   [
+    "li",
+    "**.rmskin (easiest).** Double-click `X2ui-<version>.rmskin`. Rainmeter installs the suite and both plugins, then opens Setup."
+   ],
+   [
+    "li",
+    "**Zip.** Extract `X2ui-<version>.zip`, right-click `X2ui\\Install-X2ui.ps1` and choose Run with PowerShell. It copies X2UI into your Skins folder and opens Setup. Running it again upgrades in place and keeps your settings."
+   ],
+   [
+    "p",
+    "When Setup opens, every other X2UI skin closes; skins that are not X2UI's are left alone. Setup sizes itself to fit your primary screen: 1.25× by default, smaller where the screen needs it."
+   ],
+   [
+    "h3",
+    "THE FIVE STEPS"
+   ],
+   [
+    "p",
+    "The step strip across the top marks finished steps OK. `BACK` and `CONTINUE` move between steps; on step 5, `CONTINUE` becomes `LAUNCH X2UI`. If Setup is closed part-way, it reopens on the step you were on."
+   ],
+   [
+    "li",
+    "**System check.** Four checks: Rainmeter version (4.5 or later), HWiNFO64 running, HWiNFO Gadget output, and how many sensor readings are visible. `RECHECK` runs them again after you fix something. Setup installs FrostedGlass and AppVolume if they are missing. This step also holds **Language and units**: English, °F or °C, and a 12 H or 24 H clock. English is the only language so far."
+   ],
+   [
+    "li",
+    "**Layout.** WHAT TO LOAD: `FULL SUITE` (every panel), `GAME MODE` (start in Game Mode's trimmed layout) or `PICK SKINS` (Master Control only; Rainmeter's Manage window opens so you can load the rest yourself). WHICH MONITOR draws your monitors to scale; click one. FIT shows the monitor's real resolution and the arrangement X2UI will use (WIDE, COLUMNS, COMPACT or MINIMAL) with its scale. \"Some panels left off\" means the screen is too small for the full set."
+   ],
+   [
+    "li",
+    "**Sensors.** On a fresh install Setup auto-detects once by itself (HWiNFO must be running). Eight rows show what it matched: CPU, GPU, critical temperatures (of 13), fans, voltages, drives, network and frames (PresentMon). Fans and voltages take every one it finds. `AUTO-DETECT AGAIN` reruns it. Any single reading can be changed later from that panel's gear menu."
+   ],
+   [
+    "li",
+    "**Apps.** OPEN LINKS WITH: `YOUR DEFAULT BROWSER`, or `CHOOSE ANOTHER` to pick a browser's program file. QUICK LAUNCH: click the app tiles you want, from the 36 built-in apps, in the order you want them; each picked tile shows its position. Module Bay is one of them and is picked by default. Quick Launch shows nine buttons to a row (six on screens narrower than 1400 px); picks past the first row go on to the next. Click a picked tile again to remove it."
+   ],
+   [
+    "li",
+    "**Finish.** Pick a theme: Legacy, Patina, Graphite or Phosphor. SUMMARY lists what will load, the monitor and scale, the sensor count, apps and units. RADAR MAP takes your free CARTO key. `LAUNCH X2UI` works out every position for the chosen monitor and loads the skins."
+   ],
+   [
+    "p",
+    "Setup can be run again at any time from X2ui Settings or Quick Launch's gear menu. Running it again keeps your choices, such as panels you have made two rows tall. A first setup lays every panel out exactly as designed."
+   ],
+   [
+    "h3",
+    "RADAR MAP KEY"
+   ],
+   [
+    "p",
+    "The rain radar is drawn on CARTO's dark basemap, which needs a free key; without one, the tiles are stamped \"API key required\". `GET A FREE KEY` opens CARTO's key page (no approval wait). Paste the key into CARTO MAP KEY here or on Weather's settings page. Forecasts (Open-Meteo) and radar frames (RainViewer) need no key."
+   ]
+  ]
+ },
+ {
+  "id": "shared",
+  "part": "Using X2UI",
+  "t1": "CONTROLS",
+  "t2": "EVERY PANEL SHARES",
+  "blocks": [
+   [
+    "p",
+    "Every panel uses the same header, the same gear menu pattern and the same resize mode, so learning one panel teaches the rest."
+   ],
+   [
+    "h3",
+    "HEADER ICONS"
+   ],
+   [
+    "p",
+    "The icons sit at the right end of each panel's header. Hover any icon for its tooltip."
+   ],
+   [
+    "row",
+    "Resize | Opens resize mode for this panel."
+   ],
+   [
+    "row",
+    "Send to back (−) | Slot panels only (Weather, News, Process Monitoring, Calendar, Clock, Music, History). Shown beside resize while the panel sits on top of another open X2UI panel; click it to put the panel beneath the ones it overlaps. The next hover brings it to the front again."
+   ],
+   [
+    "row",
+    "Gear | Opens the panel's settings: a gear menu, or a settings page for Weather."
+   ],
+   [
+    "row",
+    "Close | Unloads the panel. Master Control, Module Bay or Rainmeter can bring it back."
+   ],
+   [
+    "row",
+    "Panel icons | Some panels add their own: Critical Monitoring has session peaks and sensor history; Clock and Calendar link to each other; Weather has its map controls along the bottom."
+   ],
+   [
+    "p",
+    "Master Control has no close icon; its only header icon is resize, in the top right corner."
+   ],
+   [
+    "h3",
+    "GEAR MENUS"
+   ],
+   [
+    "p",
+    "A gear menu covers the panel with a title (`<PANEL> SETTINGS`), an X to close it, and a column of buttons. A button that shows a value, such as `ROWS: DEFAULT`, steps to its next choice each time you click it. Calendar, Clock, History, Music, News, Process Monitoring and Session Info have no gear; everything they offer is on the panel itself."
+   ],
+   [
+    "p",
+    "Items most gear menus share:"
+   ],
+   [
+    "li",
+    "**AUTO-DETECT** runs the same sensor matching Setup uses, for this panel only. It replaces the panel's current picks. On CPU and GPU, `SCANNING SENSORS` shows in the header while it works; if a reading could not be found, `EDIT SENSOR IDS` opens so you can fill it in."
+   ],
+   [
+    "li",
+    "**EDIT SENSOR IDS** opens a page listing every HWiNFO reading the panel uses. Each slot shows what it is for, its HWiNFO Gadget index in a box, and the HWiNFO label for that index. Click a box and type a new index (blank leaves the slot empty); the label updates straight away so you can see what you picked. `SAVE` writes every slot and refreshes the panel; `CANCEL` keeps the old numbers. Long lists have a button under `CANCEL` that steps through the pages. On GPU Monitoring the page edits whichever graphics (dGPU or iGPU) is on screen."
+   ],
+   [
+    "li",
+    "**REORDER** (Drives, Fans, Voltage) shows left and right arrows on every item. Move them, then press `DONE`. Your order is kept, including when new items appear."
+   ],
+   [
+    "h3",
+    "RESIZE MODE"
+   ],
+   [
+    "p",
+    "Resize mode dims the panel's monitor and draws the panel's outline."
+   ],
+   [
+    "li",
+    "Click an edge to select it, then click anywhere on screen to move that edge there. Clicking outside the panel without selecting first moves the nearest edge to the click."
+   ],
+   [
+    "li",
+    "Or use the width and height numbers in the middle: `−` and `+` change them in 10 px steps, scrolling changes them too, and clicking a number lets you type it."
+   ],
+   [
+    "li",
+    "`COMPLETE` saves. `CANCEL` or a right-click leaves without saving."
+   ],
+   [
+    "p",
+    "The contents redraw to fit, because nothing is a stretched picture. CPU and GPU keep their shape; resizing them changes their zoom. Each panel remembers one size for the normal layout and a separate one for Game Mode."
+   ],
+   [
+    "h3",
+    "ROWS AND THE ROW CHIP"
+   ],
+   [
+    "p",
+    "Fan Monitoring, Voltage Monitoring and Drive Monitoring show every sensor they find. Their gear menus have `ROWS`: `DEFAULT` makes the panel one row tall, `EXTENDED` two. Only that panel changes size and nothing else moves, so extend as many as you like, wherever they are."
+   ],
+   [
+    "p",
+    "When there are more sensors than fit, a small chip appears in the header: `ROW 1`, `ROW 2` and so on. Click it for the next, or scroll on it to go either way. On an extended panel each step shows the next two rows. Most number boxes take a click to type and a scroll to change."
+   ],
+   [
+    "h3",
+    "WHERE PANELS SIT"
+   ],
+   [
+    "p",
+    "Every panel loads On desktop, beneath ordinary windows, so a program that starts is never hidden behind a panel. Opening a panel, or resting the pointer on its button in Master Control, brings it to the front."
+   ],
+   [
+    "p",
+    "Panels are locked in place by default, so a stray click-and-drag cannot move one. To drag a panel by hand, unlock it with its padlock in Module Bay; resize mode and the layout move panels whether they are locked or not. Module Bay, Patch Notes and this manual are never locked: they open centred and can always be dragged."
+   ],
+   [
+    "p",
+    "**Your layout.** X2UI keeps track of every panel you move or resize, including onto another monitor. Those panels stay where you put them through refreshes, restarts, Master Control moving and Setup's LAUNCH. `AUTO LAYOUT` (X2ui Settings) is the only thing that moves them; `RESTORE USER LAYOUT` puts them back afterwards, at their sizes, and opens any that are closed."
+   ]
+  ]
+ },
+ {
+  "id": "mc",
+  "part": "Using X2UI",
+  "t1": "MASTER",
+  "t2": "CONTROL",
+  "blocks": [
+   [
+    "p",
+    "Master Control is the hub: the time, the date, buttons for the slot panels, Game Mode, and power controls. It stays loaded in every layout."
+   ],
+   [
+    "row",
+    "Clock line | Day, time and AM/PM (12-hour clock), under a faint rule."
+   ],
+   [
+    "row",
+    "Top row | Music, Process Monitoring, Clock, Calendar. Click opens or closes that panel. Rest the pointer on a button for 0.7 s and its open panel comes to the front."
+   ],
+   [
+    "row",
+    "Triangle, left bar | News. Click opens or closes it; hover brings it forward."
+   ],
+   [
+    "row",
+    "Triangle, top bar | Game Mode on or off. Its hover label says which way the click will switch it."
+   ],
+   [
+    "row",
+    "Triangle, right bar | Weather. Click opens or closes it; hover brings it forward."
+   ],
+   [
+    "row",
+    "Date | The date in two tones. Click opens Calendar."
+   ],
+   [
+    "row",
+    "Bottom row | Log out (click). Reboot and shut down (double-click; Windows waits 10 s, and a right-click on either cancels). X2ui Settings (click opens or closes it)."
+   ],
+   [
+    "row",
+    "Resize icon | Top right. Master Control has its own sizes for the normal layout and Game Mode."
+   ],
+   [
+    "p",
+    "Hovering a triangle bar lights it, shows its icon in the triangle's centre and its name under it."
+   ],
+   [
+    "p",
+    "**Right-click menu.** Master Control's Rainmeter menu adds X2ui Settings, Quick Launch (open or close it; useful when Fans or Drives have taken its place), Resize Master Control, and Open Variables.inc."
+   ],
+   [
+    "p",
+    "**Popups.** Master Control also rings alarms and shows calendar reminders, as a popup over itself. An alarm loops its sound until you press `SNOOZE <n> MIN` or `DISMISS`; a reminder chimes once and offers `SNOOZE 10 MIN`."
+   ]
+  ]
+ },
+ {
+  "id": "cpu",
+  "part": "Using X2UI",
+  "t1": "CPU",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "CPU Monitoring shows total load, RAM and swap, four readouts with graphs, every core and thread, and a strip under the cores."
+   ],
+   [
+    "li",
+    "**Cyclotrons.** Total CPU load in the large ring, RAM and swap in the small ones. Each shows its session maximum."
+   ],
+   [
+    "li",
+    "**Readouts.** Four tiles (load, clock, power and core voltage by default), each with its own graph. Change which reading each shows with `EDIT SENSOR IDS`."
+   ],
+   [
+    "li",
+    "**Core grid.** Every core with its two threads (T0 and T1) as numbers and bars, up to 64 cores, with the core and thread count above."
+   ],
+   [
+    "li",
+    "**Strip under the cores.** Chosen with the header chips: `CORE VID` (each core's voltage), `CORE TEMP` (each core's temperature) or `THREAD PLOT` (load history of every thread, two per core)."
+   ],
+   [
+    "li",
+    "**Header.** The processor's name from HWiNFO in a chip, then status chips: `MULTIPLIER` and `iGPU` (active or inactive)."
+   ],
+   [
+    "p",
+    "Gear menu: `AUTO-DETECT SENSORS`, `CYCLOTRON MOTION` (on: the ring markers orbit faster as load rises; off: they stand still), `EDIT SENSOR IDS`."
+   ]
+  ]
+ },
+ {
+  "id": "gpu",
+  "part": "Using X2UI",
+  "t1": "GPU",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "GPU Monitoring shows load, VRAM use and hot spot, eight readout tiles and twelve graph modules, for your graphics card or your integrated graphics."
+   ],
+   [
+    "li",
+    "**Cyclotrons.** Core load in the large ring; VRAM use and hot spot in the small ones, each with its session maximum."
+   ],
+   [
+    "li",
+    "**Tiles.** Eight readings, voltage over power: core, memory, power connector and the whole card."
+   ],
+   [
+    "li",
+    "**Modules.** Twelve readings ranked by usefulness, each with a value, its session peak and a graph: temperatures, clocks, loads, video engines, PCIe and more, with no repeats and no fans (Fan Monitoring shows those). Every slot that can be filled is; which reading fills each is set with `EDIT SENSOR IDS`."
+   ],
+   [
+    "li",
+    "**dGPU and iGPU chips.** Switch between your graphics card and your integrated graphics. Each keeps its own readings, so switching is instant and your changes stay. With only integrated graphics, iGPU is shown."
+   ],
+   [
+    "li",
+    "**Header chips.** `FRAME GEN` (ON when the displayed frame rate is well above the presented one; lit whenever there is a frame-rate reading) and `LIMIT`, what is holding the card back: UTILIZATION or SLI in the normal chip colours, POWER, THERMAL, RELIABILITY or MAX VOLTAGE as a warning in the theme's colour. NONE stays unlit."
+   ],
+   [
+    "p",
+    "Gear menu: `AUTO-DETECT SENSORS`, `CYCLOTRON MOTION`, `EDIT SENSOR IDS`."
+   ]
+  ]
+ },
+ {
+  "id": "crit",
+  "part": "Using X2UI",
+  "t1": "CRITICAL",
+  "t2": "TEMP MONITORING",
+  "blocks": [
+   [
+    "p",
+    "Critical Monitoring watches up to 13 temperatures with per-sensor limits and alerts. GPU temperatures are not included; GPU Monitoring shows them."
+   ],
+   [
+    "p",
+    "Each row shows the sensor's temperature, its name and a segmented bar against its range. The arrow at the right end shows the trend: up or down when the reading is more than 0.25° away from its average over the last 10 readings (about 20 s), level otherwise. Hover a row for its limits and session peak."
+   ],
+   [
+    "p",
+    "**Header icons.** Session peaks shows each sensor's peak since load. Sensor history opens the History panel."
+   ],
+   [
+    "p",
+    "**Gear menu:** `AUTO-DETECT`, `ALERTS`, `EDIT SENSOR IDS`."
+   ],
+   [
+    "h3",
+    "ALERT SETTINGS"
+   ],
+   [
+    "p",
+    "One row per sensor:"
+   ],
+   [
+    "li",
+    "▲ ▼ move the sensor up or down the list."
+   ],
+   [
+    "li",
+    "MIN and MAX: click to type, scroll to change."
+   ],
+   [
+    "li",
+    "The bell turns that sensor's alert on or off."
+   ],
+   [
+    "p",
+    "Footer: `ALL ON` and `ALL OFF` set every alert, `ALERT SOUND` opens the sound picker, and `SAVE & EXIT` saves and returns to the panel."
+   ],
+   [
+    "p",
+    "The sound picker lists the alert sounds, with the current one under `IN USE`. Click a sound to hear it and make it the alert sound (it saves at once). Scroll the list, or page with `PREV` and `NEXT`; `DONE` returns."
+   ],
+   [
+    "h3",
+    "WHEN AN ALERT FIRES"
+   ],
+   [
+    "p",
+    "A reading above its max for three updates in a row (about 6 s) opens the alert popup over Critical Monitoring. It shows a card for each reading out of range: the value that set it off and how far it went. The sound loops until you press `MUTE`, `DISMISS ALL`, or every reading is back in range. `ALERT SETTINGS` jumps to the page above. Voltage Monitoring uses the same popup."
+   ]
+  ]
+ },
+ {
+  "id": "voltage",
+  "part": "Using X2UI",
+  "t1": "VOLTAGE",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "Voltage Monitoring shows every rail it finds, up to 40, in rows of ten, with a bar each, and flags any that leave their range."
+   ],
+   [
+    "p",
+    "Ranges are inferred from each rail's name, so most boards need no setup:"
+   ],
+   [
+    "row",
+    "ATX | +12 V, +5 V, +3.3 V and standby rails | Nominal taken from the name, ±5 %, centred deviation bar"
+   ],
+   [
+    "row",
+    "LOAD | Vcore, SoC, GPU core | 0.6 V up to 1.5 V or the session peak, normal fill bar"
+   ],
+   [
+    "row",
+    "AUTO | Anything else | The first reading ±5 %, centred deviation bar"
+   ],
+   [
+    "p",
+    "Hover a rail for its range type and limits. Rails with no real name (VIN4, IN3, Voltage #2) are shown but never raise an alert, whatever their range."
+   ],
+   [
+    "p",
+    "**Gear menu:**"
+   ],
+   [
+    "li",
+    "`RANGES: AUTO / MANUAL`. MANUAL uses your own minimum and maximum for every rail."
+   ],
+   [
+    "li",
+    "`EDIT RANGES` opens the ranges page."
+   ],
+   [
+    "li",
+    "`REORDER`."
+   ],
+   [
+    "li",
+    "`ROWS: DEFAULT / EXTENDED`."
+   ],
+   [
+    "li",
+    "`ALERTS: ON / OFF`. With alerts on, a rail outside its range for three updates opens the alert popup."
+   ],
+   [
+    "li",
+    "`EDIT SENSOR IDS`."
+   ],
+   [
+    "li",
+    "`AUTO-DETECT`."
+   ],
+   [
+    "p",
+    "The ranges page shows each rail's tag (LOAD, ATX, AUTO or SET) with NOM, MIN and MAX. Click a value to override it; the rail's tag becomes SET. Click a SET tag to go back to the automatic range. `DONE` saves. The page shows the rails on the row the panel is showing, so pick the row with the ROW chip first."
+   ]
+  ]
+ },
+ {
+  "id": "fans",
+  "part": "Using X2UI",
+  "t1": "FAN",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "Fan Monitoring shows every fan, pump and flow sensor it finds, up to 36, in rows of nine."
+   ],
+   [
+    "li",
+    "Stopped fans turn grey."
+   ],
+   [
+    "li",
+    "A sensor with \"pump\" in its name is drawn as a pump: a casing with an outlet and a smaller impeller inside."
+   ],
+   [
+    "li",
+    "Rows past what the panel shows are reached with the ROW chip."
+   ],
+   [
+    "p",
+    "**Gear menu:**"
+   ],
+   [
+    "li",
+    "`AUTO-DETECT FANS`."
+   ],
+   [
+    "li",
+    "`REORDER`."
+   ],
+   [
+    "li",
+    "`ROWS: DEFAULT / EXTENDED`. One row tall or two."
+   ],
+   [
+    "li",
+    "`ANIMATION: ON / OFF`. Turns the blades of running fans and pumps slowly (2° every 100 ms). Off, the panel updates every 2 s like the rest."
+   ],
+   [
+    "li",
+    "`EDIT SENSOR IDS`."
+   ]
+  ]
+ },
+ {
+  "id": "drives",
+  "part": "Using X2UI",
+  "t1": "DRIVE",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "Drive Monitoring shows every drive, up to 30, in rows of five: letter, label, type, used and free space, and health. USB sticks, SD cards and network drives are included."
+   ],
+   [
+    "li",
+    "Drives are found at load and every five minutes. New drives join the end of your order."
+   ],
+   [
+    "li",
+    "Type (NVMe, SATA SSD, SSD, HDD, USB, SD card or network) is read from Windows, each with its own picture."
+   ],
+   [
+    "li",
+    "**Health chips** above each drive: `LIFE nn%` (amber under 50 %, red under 20 %), `WARNING` and `FAILURE` (lit when set). Hover LIFE to see where it came from: HWiNFO's S.M.A.R.T. readings first, Windows disk health otherwise. Health is checked at load and every 30 minutes."
+   ],
+   [
+    "p",
+    "**Gear menu:**"
+   ],
+   [
+    "li",
+    "`REORDER`."
+   ],
+   [
+    "li",
+    "`ROWS: DEFAULT / EXTENDED`. One row tall or two."
+   ],
+   [
+    "li",
+    "`CHECK HEALTH` runs the health check now."
+   ],
+   [
+    "li",
+    "`DETECT DRIVES` looks for drives now."
+   ]
+  ]
+ },
+ {
+  "id": "frames",
+  "part": "Using X2UI",
+  "t1": "FRAMES",
+  "t2": "",
+  "blocks": [
+   [
+    "p",
+    "Frames shows the running game's frame rate and frame times, from HWiNFO's PresentMon readings (HWiNFO 8 or later, with PresentMon turned on in its settings)."
+   ],
+   [
+    "p",
+    "Eight readouts: FPS, 1 % low, frame time, GPU busy, displayed and presented frame rates, CPU busy and latency. A frame-rate graph covers the last 7 minutes, with its peak. The header names the game."
+   ],
+   [
+    "p",
+    "Gear menu: `AUTO-DETECT`, `SHOW LOCAL AI INSTEAD` (Frames and Local AI share a place in the layout), `EDIT SENSOR IDS`."
+   ]
+  ]
+ },
+ {
+  "id": "ai",
+  "part": "Using X2UI",
+  "t1": "LOCAL",
+  "t2": "AI",
+  "blocks": [
+   [
+    "p",
+    "Local AI shows a local model server at a glance: LM Studio (port 1234) or Ollama (port 11434)."
+   ],
+   [
+    "p",
+    "The header names the loaded model, and shows whether the server is on and which one it is. Readouts: generation and prompt speed (tokens per second), time to first token, context used, model VRAM, tokens today, requests today and queue. A tokens-per-second graph covers the last 15 minutes, with its peak. A reading the server does not report shows `--`."
+   ],
+   [
+    "p",
+    "Gear menu: `SHOW FRAMES INSTEAD`."
+   ]
+  ]
+ },
+ {
+  "id": "network",
+  "part": "Using X2UI",
+  "t1": "NETWORK",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "Network Monitoring shows download and upload for the best adapter, with peaks, addresses and ping."
+   ],
+   [
+    "li",
+    "Down and up speeds, each with a graph and, under it, the peak and the data received or sent since the panel loaded (SESSION)."
+   ],
+   [
+    "li",
+    "Adapter type and state, net mask, LAN IP, DNS, and ping (narrow panels) or the default gateway (wide panels). The header names the adapter and its link speed; on a narrow panel the name is shortened to fit, and the full name is in its tooltip."
+   ],
+   [
+    "li",
+    "**LATENCY** (panels 800 or more wide): the current ping, graphed like DOWN and UP, with jitter and packet loss over the last 150 pings (5 minutes) under it. `TIMEOUT` shows while the ping host does not answer."
+   ],
+   [
+    "li",
+    "The graphs sit on a faint grid of square cells, hidden wherever a graph fills its cell."
+   ],
+   [
+    "li",
+    "**WAN IP** is masked; click it to show or hide it."
+   ],
+   [
+    "p",
+    "**Gear menu:**"
+   ],
+   [
+    "li",
+    "`UNITS: BITS / BYTES`."
+   ],
+   [
+    "li",
+    "`GRAPH`: switches the graph between its short and long span (2 or 8 minutes at the standard width; the label shows the span)."
+   ],
+   [
+    "li",
+    "`PING HOST`: click to type an address (1.1.1.1 by default)."
+   ]
+  ]
+ },
+ {
+  "id": "process",
+  "part": "Using X2UI",
+  "t1": "PROCESS",
+  "t2": "MONITORING",
+  "blocks": [
+   [
+    "p",
+    "Process Monitoring lists the ten busiest processes."
+   ],
+   [
+    "p",
+    "Click a column heading to sort by it: CPU, MEM, IO or GPU. CPU is counted across all logical processors, as in Task Manager, and processes with the same name are added together. The footer counts processes, threads and handles. Readings refresh every 2 s while the panel is open; nothing runs when it is closed."
+   ]
+  ]
+ },
+ {
+  "id": "info",
+  "part": "Using X2UI",
+  "t1": "SESSION",
+  "t2": "INFO",
+  "blocks": [
+   [
+    "p",
+    "Session Info is one strip of who, what and where, in two rows of five: user, uptime, Windows edition, build and update revision, Rainmeter version; host, memory, motherboard, BIOS revision and GPU driver. The X2UI mark and version sit beside them."
+   ]
+  ]
+ },
+ {
+  "id": "history",
+  "part": "Using X2UI",
+  "t1": "SENSOR",
+  "t2": "HISTORY",
+  "blocks": [
+   [
+    "p",
+    "Sensor History plots the temperatures Critical Monitoring logs."
+   ],
+   [
+    "li",
+    "◀ and ▶ step through the sensors."
+   ],
+   [
+    "li",
+    "`1 H` and `24 H` choose the span."
+   ],
+   [
+    "li",
+    "MIN, AVG and MAX for the span sit under the plot."
+   ],
+   [
+    "li",
+    "`EXPORT` opens the folder of CSV files."
+   ],
+   [
+    "p",
+    "Critical Monitoring logs every sensor once a minute to `@Resources\\History\\YYYY-MM-DD.csv`. Files are kept for 30 days."
+   ]
+  ]
+ },
+ {
+  "id": "clock",
+  "part": "Using X2UI",
+  "t1": "CLOCK",
+  "t2": "AND ALARMS",
+  "blocks": [
+   [
+    "p",
+    "Clock is an analogue face whose seconds light the minute ticks, with a chip showing your next alarm."
+   ],
+   [
+    "p",
+    "The bell icon, or the next-alarm chip, opens the alarm page. The calendar icon opens Calendar. Clock updates every second, the one panel allowed to."
+   ],
+   [
+    "h3",
+    "ALARM PAGE"
+   ],
+   [
+    "li",
+    "SELECT A DAY: click a weekday."
+   ],
+   [
+    "li",
+    "Each day has seven alarms. Click the hour or minutes to type, pick AM or PM, and switch the alarm ON or OFF."
+   ],
+   [
+    "li",
+    "ALARM SOUND: the play button previews the sound (right-click stops it); `BROWSE` picks any .wav file."
+   ],
+   [
+    "li",
+    "SNOOZE: `−` and `+` set the snooze length in minutes."
+   ],
+   [
+    "li",
+    "`SAVE` returns to the clock face."
+   ],
+   [
+    "p",
+    "Alarms save as you change them and ring through Master Control."
+   ]
+  ]
+ },
+ {
+  "id": "calendar",
+  "part": "Using X2UI",
+  "t1": "CALENDAR",
+  "t2": "",
+  "blocks": [
+   [
+    "p",
+    "Calendar shows the month with holidays, your events and subscribed calendars."
+   ],
+   [
+    "li",
+    "`TODAY` returns to the current month. `PREV` and `NEXT` (the arrows) change month."
+   ],
+   [
+    "li",
+    "Click a day to open it: its events, and a form to add one."
+   ],
+   [
+    "li",
+    "`EVENTS` lists all of yours."
+   ],
+   [
+    "p",
+    "**Adding an event.** Type what it is, and a time (`15:00`, `3:00 PM` or `3pm`; empty means all day). Choose `ONCE`, `WEEKLY`, `MONTHLY` or `YEARLY`, then `ADD`. Click one of your events to change it (`CANCEL EDIT` backs out). `DELETE` (twice) removes it."
+   ],
+   [
+    "p",
+    "**Subscriptions.** On `EVENTS`, `SUBSCRIPTIONS` adds a calendar by its ICS / iCal web address. Google Calendar: Settings > your calendar > Secret address in iCal format. Outlook: Publish calendar > ICS link. Subscriptions refresh twice a day, or now with `REFRESH NOW`."
+   ],
+   [
+    "p",
+    "**Reminders.** Timed events pop up over Master Control before they start (60 minutes by default)."
+   ]
+  ]
+ },
+ {
+  "id": "weather",
+  "part": "Using X2UI",
+  "t1": "WEATHER",
+  "t2": "AND RADAR",
+  "blocks": [
+   [
+    "p",
+    "Weather shows an animated rain radar on a dark map, with a forecast card on top."
+   ],
+   [
+    "p",
+    "**Forecast card.** Place name, current temperature and conditions, today's high, low and chance of rain, and six days ahead. The X folds the card into a small chip with the temperature and an icon for the current weather; click the chip to show the card again. Rest the pointer on a forecast day for 0.7 s to open its day card, the same size as the forecast card, beside it: the date, high and low, conditions, feels-like high and low, chance, amount and hours of rain, wind direction, speed and gusts, UV index, sunrise, sunset and daylight."
+   ],
+   [
+    "p",
+    "**Map controls.**"
+   ],
+   [
+    "li",
+    "Arrows pan the map."
+   ],
+   [
+    "li",
+    "Refresh radar fetches new frames."
+   ],
+   [
+    "li",
+    "Centre returns to your location."
+   ],
+   [
+    "li",
+    "`−` and `+` zoom, with the zoom level between them."
+   ],
+   [
+    "li",
+    "Radar colours steps through RainViewer's colour schemes."
+   ],
+   [
+    "li",
+    "The radar's time is shown bottom right."
+   ],
+   [
+    "p",
+    "The attribution line credits OpenStreetMap and CARTO."
+   ],
+   [
+    "h3",
+    "WEATHER SETTINGS"
+   ],
+   [
+    "p",
+    "The gear opens the settings page."
+   ],
+   [
+    "li",
+    "**Location.** SOURCE: `MY IP ADDRESS` (automatic) or `COORDINATES`. With coordinates, type LAT / LONG and a PLACE NAME. A status line confirms what was found."
+   ],
+   [
+    "li",
+    "**Units.** TEMPERATURE `°F` or `°C`."
+   ],
+   [
+    "li",
+    "**Radar.** OPACITY `−` / `+`; CARTO MAP KEY with `GET A FREE KEY`; DEFAULT ZOOM."
+   ],
+   [
+    "li",
+    "`DONE` saves and returns to the map."
+   ],
+   [
+    "p",
+    "Forecasts come from Open-Meteo and radar frames from RainViewer; neither needs a key."
+   ]
+  ]
+ },
+ {
+  "id": "news",
+  "part": "Using X2UI",
+  "t1": "NEWS",
+  "t2": "HEADLINES",
+  "blocks": [
+   [
+    "p",
+    "News shows headlines with pictures from RSS: a lead story and a scrolling list."
+   ],
+   [
+    "li",
+    "Scroll the list; click a story to open it in your browser. Stories you have opened are dimmed."
+   ],
+   [
+    "li",
+    "Source buttons along the top switch feeds: Reuters, AP, NPR and The Guardian by default."
+   ],
+   [
+    "li",
+    "Refresh fetches now. Feeds otherwise refresh every 15 minutes; UPDATED shows when."
+   ]
+  ]
+ },
+ {
+  "id": "music",
+  "part": "Using X2UI",
+  "t1": "MUSIC",
+  "t2": "",
+  "blocks": [
+   [
+    "p",
+    "Music shows what is playing in any app that uses Windows media controls: Spotify, browsers, foobar2000, Windows Media Player and others."
+   ],
+   [
+    "li",
+    "Track, artist and album art, with the track clock."
+   ],
+   [
+    "li",
+    "Controls: previous, play or pause, next, shuffle and repeat."
+   ],
+   [
+    "li",
+    "Volume is the system volume, shown as a number: click or scroll the bar; the speaker icon mutes."
+   ],
+   [
+    "li",
+    "**Spectrum.** Your audio output as bars. `LIVE: OFF` by default; turned on, it redraws 20 times a second, so leave it off when you don't need it."
+   ]
+  ]
+ },
+ {
+  "id": "ql",
+  "part": "Using X2UI",
+  "t1": "QUICK",
+  "t2": "LAUNCH",
+  "blocks": [
+   [
+    "p",
+    "Quick Launch holds up to 36 app buttons, nine to a row (six on screens narrower than 1400 px). Hover a button for its name."
+   ],
+   [
+    "li",
+    "**Rows.** When there are more buttons than one row, a chip in the header (`ROW 1`, `ROW 2` and so on) steps to the next row; scroll on it to go either way. Gear menu > `ROWS`: `DEFAULT` keeps the panel one row tall, `EXTENDED` makes it two rows tall and shows two rows at a time."
+   ],
+   [
+    "li",
+    "**Module Bay** is one of the built-in buttons. In Game Mode it is left out and the buttons after it move up."
+   ],
+   [
+    "p",
+    "Gear menu: `EDIT APPS` (opens the Quick Launch apps page in X2ui Settings), `ROWS: DEFAULT / EXTENDED` and `RUN SETUP`."
+   ]
+  ]
+ },
+ {
+  "id": "bay",
+  "part": "Using X2UI",
+  "t1": "MODULE",
+  "t2": "BAY",
+  "blocks": [
+   [
+    "p",
+    "Module Bay lists every X2UI panel in one window, centred on the suite's monitor and above every other window. Open it from its Quick Launch button; it is not available in Game Mode."
+   ],
+   [
+    "p",
+    "The panels are grouped as TELEMETRY (sensor panels), SLOT PANELS (they dock beside Master Control) and CONTROL (suite tools). The header counts how many are loaded, and its chip shows `ALL LOCKED` or how many panels can be dragged."
+   ],
+   [
+    "li",
+    "**Load or unload.** Click a panel's cell. A loaded panel is lit, shows `ON` and its current size; an unloaded one shows `OFF`. Slot panels open in their place beside Master Control. Master Control itself always stays loaded."
+   ],
+   [
+    "li",
+    "**Padlock.** The padlock in each cell's corner locks the panel in place (the default) or lets it be dragged. The change applies at once, and is kept when the panel loads again."
+   ],
+   [
+    "li",
+    "**Footer.** `MANUAL` opens this manual. `LOCK ALL` locks every panel again, `LOAD ALL` loads every panel, and `DONE` closes Module Bay."
+   ]
+  ]
+ },
+ {
+  "id": "settings",
+  "part": "Using X2UI",
+  "t1": "X2UI",
+  "t2": "SETTINGS",
+  "blocks": [
+   [
+    "p",
+    "X2ui Settings holds the theme, background, suite options, updates and every colour. Open it from Master Control's gear button."
+   ],
+   [
+    "h3",
+    "THEME AND BACKGROUND"
+   ],
+   [
+    "li",
+    "**THEME.** Legacy, Patina, Graphite or Phosphor. The line under them says whether you are on the theme's defaults or your own changes."
+   ],
+   [
+    "li",
+    "**BACKGROUND EFFECT.** NONE, BACKDROP, TRANSLUCENT, ACRYLIC, BLUR, MICA, MICA ALT or MICA ACRYLIC (Windows backdrop effects from the FrostedGlass plugin)."
+   ],
+   [
+    "li",
+    "**BACKGROUND.** OPACITY (0 to 255; scroll the bar or type) and COLOUR (type R,G,B). Each theme keeps its own background colour."
+   ],
+   [
+    "h3",
+    "SUITE"
+   ],
+   [
+    "li",
+    "**RAINMETER VOLUME.** ◀ and ▶ set Rainmeter's own volume in the Windows mixer: alerts, alarms and chimes."
+   ],
+   [
+    "li",
+    "**SCALE.** `−` and `+` change the size of the whole suite in 0.05 steps. 1.00 is designed for a 1440 px tall screen."
+   ],
+   [
+    "li",
+    "**LAYOUT.** `RUN SETUP` opens Setup."
+   ],
+   [
+    "li",
+    "**AUTO LAYOUT.** Puts every panel back where X2UI's layout for your screen has it, at its standard size, with ROWS back to DEFAULT. Your own layout is kept for `RESTORE USER LAYOUT`."
+   ],
+   [
+    "li",
+    "**RESTORE USER LAYOUT.** Puts every panel you moved or resized back where you put it, on the same monitor and at its size, and opens any that are closed."
+   ],
+   [
+    "li",
+    "**GAME MODE LAYOUT.** `STACKED` or `ULTRAWIDE ROW`."
+   ],
+   [
+    "li",
+    "**AUTO GAME MODE.** On or off, and `EDIT LIST`."
+   ],
+   [
+    "li",
+    "**UPDATES.** The installed version and its status, `AUTO UPDATE: ON / OFF`, and `CHECK NOW`."
+   ],
+   [
+    "h3",
+    "GAME LIST"
+   ],
+   [
+    "p",
+    "Auto Game Mode starts when one of these programs is running. Games installed through Steam, Epic, GOG, EA, Ubisoft or Xbox are found without being listed."
+   ],
+   [
+    "li",
+    "`YOUR LIST` shows the programs you have added, with their count. Each is `GAME` (starts Game Mode) or `NEVER` (never counts as a game); click to switch. `REMOVE` (click twice) takes one off."
+   ],
+   [
+    "li",
+    "`RUNNING NOW` lists programs with a window open: click one to add it."
+   ],
+   [
+    "li",
+    "Or type a file name such as `eldenring.exe` in the box and press `ADD`."
+   ],
+   [
+    "li",
+    "`DONE` returns to X2ui Settings."
+   ],
+   [
+    "h3",
+    "QUICK LAUNCH APPS"
+   ],
+   [
+    "p",
+    "BUTTONS sets how many buttons Quick Launch has: 6, 9, 18, 27 or 36. The list shows nine at a time with ICON, NAME and OPENS; the `BUTTONS 1–9 ▸` button steps to the next nine. Click a button's icon to choose from the 36 built-in apps (each shows its icon, name and what it opens); `KEEP IT AS IT IS` leaves the button unchanged. Type its NAME (shown on hover) and what it OPENS: a program, file, folder, web address or link such as `steam:` or `spotify:`. The picker button browses for a program or file."
+   ],
+   [
+    "h3",
+    "COLOURS"
+   ],
+   [
+    "p",
+    "COLOURS lists every theme colour, grouped by where it is used. Scroll the list, click a value to type a new R,G,B, and hover a name to see its variable. Changed colours are marked as your own. `RESET TO DEFAULTS` clears your changes for the current theme."
+   ]
+  ]
+ },
+ {
+  "id": "gamemode",
+  "part": "Using X2UI",
+  "t1": "GAME",
+  "t2": "MODE",
+  "blocks": [
+   [
+    "p",
+    "Game Mode trims the deck to Master Control and a few panels while you play, then puts everything back."
+   ],
+   [
+    "li",
+    "**Turning it on.** Click the triangle's top bar, or let Auto Game Mode do it when a game starts."
+   ],
+   [
+    "li",
+    "**The layout.** Master Control sits in the middle of its monitor, with panels on either side. ULTRAWIDE ROW puts Clock, Calendar, Master Control, News and Weather in one row where the screen is wide enough. STACKED uses News, Master Control and Weather. Quick Launch is centred below when there is room. Narrower screens drop panels from the ends."
+   ],
+   [
+    "li",
+    "**Everything else** is hidden rather than unloaded, so switching back is instant."
+   ],
+   [
+    "li",
+    "**Quick Launch** leaves out its Module Bay button; Module Bay, if open, is hidden with the other panels."
+   ],
+   [
+    "li",
+    "**Sizes.** Each panel keeps a separate Game Mode size; resize it while in Game Mode."
+   ],
+   [
+    "li",
+    "**Auto Game Mode** checks every 15 s. If you switch Game Mode off while a game runs, it stays off until that game closes."
+   ]
+  ]
+ },
+ {
+  "id": "updates",
+  "part": "Using X2UI",
+  "t1": "UPDATES",
+  "t2": "",
+  "blocks": [
+   [
+    "p",
+    "X2UI updates itself from its GitHub releases. In X2ui Settings > UPDATES, `CHECK NOW` looks for a newer release. With `AUTO UPDATE` on, Master Control checks at start-up and every 12 hours and installs newer releases itself."
+   ],
+   [
+    "p",
+    "After an update, the Patch Notes window opens once, centred on the suite's monitor and above every other window, listing what changed. Scroll to read it; `CLOSE` removes it until the next update brings new notes."
+   ],
+   [
+    "p",
+    "Your own files are never replaced: sensor picks, alarms, events, colours, keys and location. `Variables.inc` keeps your values and only gains new keys."
+   ]
+  ]
+ },
+ {
+  "id": "files",
+  "part": "Using X2UI",
+  "t1": "YOUR",
+  "t2": "FILES",
+  "blocks": [
+   [
+    "p",
+    "You never need to open these, but this is where X2UI keeps what you set."
+   ],
+   [
+    "row",
+    "`@Resources\\Variables.inc` | Suite options, panel sizes for both layouts, theme, scale, drives, Game Mode state, panel drag locks, the version whose patch notes you have seen"
+   ],
+   [
+    "row",
+    "`@Resources\\UserLayout.inc` | Your layout: where X2UI placed each panel, and the panels you moved or resized (position and size), for RESTORE USER LAYOUT"
+   ],
+   [
+    "row",
+    "`@Resources\\UserSensorInput.inc` | Every HWiNFO index, alert limits and on/off, fan names, manual voltage ranges"
+   ],
+   [
+    "row",
+    "`@Resources\\SensorSources.txt` | What each sensor setting points at, by name (see Part 2)"
+   ],
+   [
+    "row",
+    "`@Resources\\WeatherVariables.inc` | Location, units and your CARTO key"
+   ],
+   [
+    "row",
+    "`@Resources\\Alarms.inc` | Alarms, alarm sound and snooze length"
+   ],
+   [
+    "row",
+    "`@Resources\\Calendar\\Events.txt` and `Subscriptions.txt` | Your events and ICS subscriptions"
+   ],
+   [
+    "row",
+    "`@Resources\\GameList.txt` | Auto Game Mode's list"
+   ],
+   [
+    "row",
+    "`@Resources\\Themes\\Custom<n>.inc` | Your colour changes for theme n"
+   ],
+   [
+    "row",
+    "`@Resources\\History\\*.csv` | Temperature history, 30 days"
+   ],
+   [
+    "row",
+    "`Skins\\Quick Launch\\Apps.inc` | Quick Launch buttons"
+   ],
+   [
+    "row",
+    "`Skins\\News\\Feeds.inc` | News sources"
+   ]
+  ]
+ },
+ {
+  "id": "trouble",
+  "part": "Using X2UI",
+  "t1": "TROUBLESHOOTING",
+  "t2": "",
+  "blocks": [
+   [
+    "row",
+    "Panels show `--` or zero | HWiNFO is not running, or Gadget reporting is off. Turn on Settings > HWiNFO Gadget > Enable reporting to Gadget, tick the sensors, then use AUTO-DETECT in the panel's gear menu."
+   ],
+   [
+    "row",
+    "A reading shows the wrong sensor | Gear menu > `EDIT SENSOR IDS`: type the right index; the label underneath confirms it."
+   ],
+   [
+    "row",
+    "Frames is empty | Needs HWiNFO 8 or later with PresentMon turned on, and a game running."
+   ],
+   [
+    "row",
+    "GPU FPS PRESENTED or FPS DISPLAYED is empty | These come from PresentMon, which reports only while an application is presenting frames. They fill in by themselves when it reports again; or run `AUTO-DETECT SENSORS` from GPU Monitoring's gear menu with a game in front."
+   ],
+   [
+    "row",
+    "Local AI says the server is off | Start LM Studio's server (port 1234) or Ollama (port 11434)."
+   ],
+   [
+    "row",
+    "Radar map says \"API key required\" | Paste a free CARTO key in Weather settings."
+   ],
+   [
+    "row",
+    "A drive shows LIFE -- | Neither HWiNFO nor Windows reports wear for that drive. Gear menu > `CHECK HEALTH` tries again."
+   ],
+   [
+    "row",
+    "Layout looks wrong after changing monitors | Run Setup again: `LAUNCH` rebuilds every position for the chosen monitor. To undo your own moves and sizes on the same monitor, use X2ui Settings > `AUTO LAYOUT`."
+   ],
+   [
+    "row",
+    "An alert sound won't stop | `MUTE` or `DISMISS ALL` on the alert popup; raise the limit in `ALERTS` if it is a false alarm."
+   ]
+  ]
+ },
+ {
+  "id": "design",
+  "part": "How X2UI works",
+  "t1": "DESIGN",
+  "t2": "LANGUAGE",
+  "blocks": [
+   [
+    "p",
+    "X2UI 4 is a rebuild of X2ui. It grew out of X2ui 1.0 to 2.2 and three years of work since, rebuilt as one suite with one design language. The rules every panel follows:"
+   ],
+   [
+    "li",
+    "**Everything is drawn.** Rings, bars, graphs, icons, chips and frames are Rainmeter shapes and text, computed from numbers. There are no baked images, so every panel is sharp at any scale and can be resized freely."
+   ],
+   [
+    "li",
+    "**One header.** Title in two tones (the first word in the theme's title colour, the rest in its header colour), letter-spaced, with icons right-aligned at one size and spacing."
+   ],
+   [
+    "li",
+    "**Chips and boxes.** Choices are chips: lit for the active one, dim for the rest. Inputs open exactly over the box they edit."
+   ],
+   [
+    "li",
+    "**Everything inside its frame.** Controls stay within the panel's bounds at every size."
+   ],
+   [
+    "li",
+    "**Four themes and a User layer.** Each theme is a set of named colours. Your changes sit in a separate layer on top, so the built-in themes are never edited and a reset is always clean."
+   ],
+   [
+    "li",
+    "**One font.** Oxanium, shipped with the suite under the SIL Open Font License."
+   ]
+  ]
+ },
+ {
+  "id": "sensors",
+  "part": "How X2UI works",
+  "t1": "SENSORS:",
+  "t2": "FINDING AND KEEPING THEM",
+  "blocks": [
+   [
+    "p",
+    "X2UI reads HWiNFO through its Gadget interface. HWiNFO publishes each reading you tick as a numbered entry: a sensor name, a label, a value and a unit. A panel setting is simply one of those numbers."
+   ],
+   [
+    "h3",
+    "AUTO-DETECT"
+   ],
+   [
+    "p",
+    "Setup and every panel's `AUTO-DETECT` use one detector, so they always agree. It reads HWiNFO's whole list and matches readings by their units and names:"
+   ],
+   [
+    "li",
+    "**Critical Monitoring** takes temperatures (°C): CPU, GPU, coolant, board, VRM, drives and so on."
+   ],
+   [
+    "li",
+    "**Voltage Monitoring** takes readings in volts: Vcore, the ATX rails and VBAT first, then every other rail from the board chip, VRM controllers, chipset, CPU and memory modules, with unnamed inputs last. Per-core VIDs, fan and pump voltages and graphics card rails are left to their own panels."
+   ],
+   [
+    "li",
+    "**Fan Monitoring** takes RPM and flow (l/h), turning fans first."
+   ],
+   [
+    "li",
+    "**CPU, GPU and Frames** use their own panel rules for which reading goes where. The GPU panel detects your graphics card and your integrated graphics into separate sets."
+   ],
+   [
+    "h3",
+    "KEEPING SENSORS ON THE RIGHT READING"
+   ],
+   [
+    "p",
+    "HWiNFO numbers its readings by position, and those numbers move when its list changes: a sensor turned on or off, a new drive, a driver update. A plain number would then point at the wrong reading."
+   ],
+   [
+    "p",
+    "So X2UI also records which reading each setting points at, by sensor name, label, unit and which match it was, in `SensorSources.txt`. A few seconds after loading and every 10 minutes, Master Control checks every setting against its reading. If the numbers have moved, it moves each setting back onto its reading."
+   ],
+   [
+    "p",
+    "The identity leaves out what changes while a reading runs. A Yes / No reading, such as the GPU's performance limits, has no unit, so its value is not used in its place; PresentMon's sensor name, which carries the application in front (`PresentMon [game.exe]`), is matched without it."
+   ],
+   [
+    "p",
+    "A reading that leaves HWiNFO's list for a while (PresentMon reports nothing while no application is presenting frames) is not forgotten. Its setting is emptied, so no other reading appears in its place, and is filled again when the reading returns, at whatever number it returns at."
+   ],
+   [
+    "p",
+    "The CPU and GPU panels also check their own readings, by sensor and label, about every 10 seconds. When one has moved, a background scan, at most once a minute, finds where it went. A number changed in `EDIT SENSOR IDS` or by `AUTO-DETECT SENSORS` is taken as the new choice, and a slot emptied there stays empty."
+   ]
+  ]
+ },
+ {
+  "id": "layouts",
+  "part": "How X2UI works",
+  "t1": "LAYOUTS",
+  "t2": "AND THE DEPLOYER",
+  "blocks": [
+   [
+    "p",
+    "X2UI does not ship fixed layouts per resolution. When you press `LAUNCH`, the deployer works one out for the screen you chose."
+   ],
+   [
+    "li",
+    "**Arrangements.** It knows a few arrangements of the panels: WIDE (with zero to three spare columns of slot panels to its right; three is the 32:9 layout), COLUMNS, and smaller COMPACT and MINIMAL sets for small screens."
+   ],
+   [
+    "li",
+    "**Fit.** Each big arrangement is scaled to fit the work area. Of those that reach a scale of 0.65, the one that covers most of the screen wins. Below 0.65, text gets too small, so the richest small arrangement that fits at 0.65 is used instead, dropping the least important panels."
+   ],
+   [
+    "li",
+    "**Stretch.** The winner is stretched at its seam to fill the screen edge to edge: panels crossing the seam grow, panels past it move over. No gaps are left."
+   ],
+   [
+    "li",
+    "**Second rows.** A first setup puts every panel on ROWS: DEFAULT. When Setup runs again, panels set to EXTENDED stay two rows tall: one takes Quick Launch's place where the arrangement allows (Fans first, then Drives, then Voltage), and the rest grow where they are. X2ui Settings > AUTO LAYOUT goes back to the arrangement as designed."
+   ],
+   [
+    "li",
+    "**Standard sizes first.** `LAUNCH` puts every panel back to its standard size before applying the arrangement, so sizes dragged for another monitor never carry over. Panels you moved or resized yourself are the exception: `LAUNCH` keeps their place and size, and only `AUTO LAYOUT` moves them."
+   ],
+   [
+    "p",
+    "The slot panels (News, Weather, Clock, Calendar, Process Monitoring, Music) dock beside Master Control, and hovering their buttons brings them to the front. Every panel loads On desktop, so new windows always open above the deck; Module Bay, Patch Notes and this manual are the exceptions and stay above everything while they are open."
+   ],
+   [
+    "p",
+    "**Your layout.** X2UI writes down every position it gives a panel (AUTO LAYOUT, LAUNCH, docking beside Master Control, Game Mode). Every 3 seconds Master Control compares each open panel's position with that note; a panel somewhere X2UI did not put it was moved by you, and its position (with its monitor) and size are recorded in `UserLayout.inc`. Resize mode records the panel it resized. While your layout is on, X2UI never moves those panels; `AUTO LAYOUT` switches it off, and `RESTORE USER LAYOUT` or moving a panel switches it on again."
+   ]
+  ]
+ },
+ {
+  "id": "alerts",
+  "part": "How X2UI works",
+  "t1": "ALERTS,",
+  "t2": "ALARMS AND POPUPS",
+  "blocks": [
+   [
+    "p",
+    "Popups never open their own windows elsewhere on screen: alerts appear over Critical Monitoring, and alarms and reminders over Master Control."
+   ],
+   [
+    "li",
+    "**Critical alerts.** A temperature above its max, or a named rail outside its range, for three updates in a row (about 6 s). Requiring three in a row filters out momentary spikes; rails with no real name never alarm. The alert sound loops until it is muted, dismissed or every reading is back in range."
+   ],
+   [
+    "li",
+    "**Alarms** loop the alarm sound until snoozed or dismissed."
+   ],
+   [
+    "li",
+    "**Reminders** chime once."
+   ],
+   [
+    "li",
+    "Rainmeter's own volume (X2ui Settings) controls all of these without touching your system volume."
+   ]
+  ]
+ },
+ {
+  "id": "rates",
+  "part": "How X2UI works",
+  "t1": "UPDATE",
+  "t2": "RATES",
+  "blocks": [
+   [
+    "p",
+    "X2UI updates every 2 seconds, which is HWiNFO's own rate; faster would only redraw the same numbers. The exceptions are deliberate:"
+   ],
+   [
+    "row",
+    "Clock | 1 s | The second hand"
+   ],
+   [
+    "row",
+    "Music | 1 s; 50 ms with LIVE spectrum on | Track clock; the spectrum is opt-in"
+   ],
+   [
+    "row",
+    "Fan Monitoring | 100 ms with ANIMATION on | Blade animation is opt-in"
+   ],
+   [
+    "p",
+    "Helper scripts run only while their panel is open: Process Monitoring's counters, Music's media bridge and Local AI's server checks. Slow data refreshes on its own schedule: drives every 5 minutes, drive health every 30, news every 15, calendar subscriptions twice a day."
+   ]
+  ]
+ },
+ {
+  "id": "updater",
+  "part": "How X2UI works",
+  "t1": "UPDATER",
+  "t2": "AND YOUR DATA",
+  "blocks": [
+   [
+    "p",
+    "The updater compares the installed version with the latest GitHub release. It installs the new files and leaves yours alone: sensor picks, alarms, events, colours, keys and location are never replaced, and `Variables.inc` is merged so your values stay and only new keys are added."
+   ],
+   [
+    "p",
+    "Releases are checked before they are built. Private values (keys, location, personal paths) are tested for and never shipped."
+   ]
+  ]
+ },
+ {
+  "id": "unique",
+  "part": "How X2UI works",
+  "t1": "WHAT",
+  "t2": "MAKES X2UI DIFFERENT",
+  "blocks": [
+   [
+    "li",
+    "**No Notepad.** Every option, sensor pick, alarm, event, colour and app is set from inside the panels. The files exist, but you never need to open them."
+   ],
+   [
+    "li",
+    "**Self-arranging.** One install fills anything from 1280 × 800 to 32:9, and re-plans itself for a new monitor."
+   ],
+   [
+    "li",
+    "**Every sensor.** Fans, rails and drives are shown in full, not trimmed to a fixed count."
+   ],
+   [
+    "li",
+    "**Sensor identity tracking.** Picks survive HWiNFO renumbering its list."
+   ],
+   [
+    "li",
+    "**Resizable everything.** Any panel can be resized by edge or by number, with separate sizes for Game Mode."
+   ],
+   [
+    "li",
+    "**Game Mode that restores instantly.** Panels are hidden, not unloaded."
+   ],
+   [
+    "li",
+    "**Inferred voltage ranges.** Rails are judged by what their names say they are."
+   ],
+   [
+    "li",
+    "**Drive health** from S.M.A.R.T. or Windows, with life, warning and failure at a glance."
+   ],
+   [
+    "li",
+    "**Light on the system.** 2-second updates, opt-in animation, and helpers that only run while their panel is open."
+   ]
+  ]
+ },
+ {
+  "id": "credits",
+  "part": "How X2UI works",
+  "t1": "CREDITS",
+  "t2": "",
+  "blocks": [
+   [
+    "row",
+    "Weather data | Open-Meteo (CC BY 4.0)"
+   ],
+   [
+    "row",
+    "Radar frames | RainViewer"
+   ],
+   [
+    "row",
+    "Map tiles | CARTO; map data © OpenStreetMap contributors"
+   ],
+   [
+    "row",
+    "Font | Oxanium, SIL Open Font License 1.1"
+   ],
+   [
+    "row",
+    "Plugins | FrostedGlass (theAzack9, khanhas, Meti0X7CB, KazukiGames82) and AppVolume (khanhas), GNU GPL v3, shipped unchanged"
+   ],
+   [
+    "row",
+    "Licence | MIT; third-party parts keep their own licences"
+   ]
+  ]
+ }
+]

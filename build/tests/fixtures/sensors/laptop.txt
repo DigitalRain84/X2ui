@@ -1,0 +1,33 @@
+TOPO	12	16
+0	CPU [#0]: Intel Core i7-1260P	Core VIDs	0.900 V
+1	CPU [#0]: Intel Core i7-1260P	Core Clocks	1,200.0 MHz
+2	CPU [#0]: Intel Core i7-1260P	Core Ratios	12.0 x
+3	CPU [#0]: Intel Core i7-1260P: DTS	Core Max	55 °C
+4	CPU [#0]: Intel Core i7-1260P: DTS	P-core 0	52 °C
+5	CPU [#0]: Intel Core i7-1260P: DTS	P-core 1	52 °C
+6	CPU [#0]: Intel Core i7-1260P: DTS	P-core 2	52 °C
+7	CPU [#0]: Intel Core i7-1260P: DTS	P-core 3	52 °C
+8	CPU [#0]: Intel Core i7-1260P: DTS	E-core 4	50 °C
+9	CPU [#0]: Intel Core i7-1260P: DTS	E-core 5	50 °C
+10	CPU [#0]: Intel Core i7-1260P: DTS	E-core 6	50 °C
+11	CPU [#0]: Intel Core i7-1260P: DTS	E-core 7	50 °C
+12	CPU [#0]: Intel Core i7-1260P: DTS	E-core 8	50 °C
+13	CPU [#0]: Intel Core i7-1260P: DTS	E-core 9	50 °C
+14	CPU [#0]: Intel Core i7-1260P: DTS	E-core 10	50 °C
+15	CPU [#0]: Intel Core i7-1260P: DTS	E-core 11	50 °C
+16	CPU [#0]: Intel Core i7-1260P: Enhanced	CPU Package	56 °C
+17	CPU [#0]: Intel Core i7-1260P: Enhanced	CPU IA Cores	55 °C
+18	CPU [#0]: Intel Core i7-1260P: Enhanced	CPU GT Cores (Graphics)	48 °C
+19	CPU [#0]: Intel Core i7-1260P: Enhanced	CPU Package Power	8.0 W
+20	GPU [#0]: Intel Iris Xe Graphics	GPU Temperature	48 °C
+21	GPU [#0]: Intel Iris Xe Graphics	GPU Clock	300 MHz
+22	GPU [#0]: Intel Iris Xe Graphics	GPU D3D Usage	5.0 %
+23	Dell Inc. XPS 13 9320 (Dell EC)	CPU	55 °C
+24	Dell Inc. XPS 13 9320 (Dell EC)	Ambient	38 °C
+25	Dell Inc. XPS 13 9320 (Dell EC)	SODIMM	40 °C
+26	Dell Inc. XPS 13 9320 (Dell EC)	Other	45 °C
+27	Dell Inc. XPS 13 9320 (Dell EC)	CPU Fan	0 RPM
+28	Dell Inc. XPS 13 9320 (Dell EC)	Video Fan	0 RPM
+29	S.M.A.R.T.: Micron 2400 NVMe 512GB [C:]	Drive Temperature	41 °C
+30	Battery: BYD DELL	Battery Voltage	8.520 V
+31	Battery: BYD DELL	Charge Level	80.0 %

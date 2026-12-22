@@ -1,0 +1,25 @@
+name: Build and check
+
+on:
+  push:
+    branches: [main]
+    paths: ['build/**', '.github/workflows/build.yml']
+  pull_request:
+    paths: ['build/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pillow
+        run: pip install Pillow
+      - name: Lua 5.4 library
+        run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
+      - name: Build and run every check and test
+        working-directory: build
+        run: python check.py

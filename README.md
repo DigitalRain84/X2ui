@@ -106,6 +106,13 @@ overwritten; `Variables.inc` is merged, preserving existing values and adding on
 Four read-only base themes (Legacy, Patina, Graphite, Phosphor) live in `@Resources/Themes`. User colour changes are
 written to an override layer, which **Reset to Defaults** discards.
 
+## Building from source
+
+The suite in this repository is generated. Every skin, script and include file is written by the Python build in
+[`build/`](build/README.md): `python build.py` writes the suite, `python check.py` builds it and runs the static checks,
+a smoke test of every script measure and the unit tests, and `python release.py` packages a release. CI runs `check.py`
+on every push that changes the build.
+
 ## Credits
 
 - Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0)

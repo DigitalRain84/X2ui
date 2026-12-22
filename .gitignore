@@ -1,2 +1,6 @@
 # release packages: upload these to the GitHub release, never commit them
 dist/
+# build outputs (see build/.gitignore)
+build/out/
+build/release/
+__pycache__/
