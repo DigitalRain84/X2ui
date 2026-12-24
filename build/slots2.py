@@ -13,7 +13,7 @@ CW, CH, GX, GY, GAP = (551 - 24) / 7, 60, 20, 114, 4
 # ================================================================================ CALENDAR
 def calendar():
     ini = Ini('X2UI Calendar\nMonth view with holidays, your events and ICS subscriptions.\n'
-              '  Click a day: its events, and a form to add one (title, time, once / weekly / monthly / yearly). Click one of\n'
+              '  Click a day: its events, and a form to add one (title, time, once / weekly / biweekly / monthly / yearly). Click one of\n'
               '  your events to change it; DELETE (twice) removes it. EVENTS lists all of yours. Everything is saved to\n'
               '  @Resources\\Calendar\\Events.txt by the skin; you never need to open it. EVENTS > SUBSCRIPTIONS adds ICS calendars.\n'
               '  Timed events remind you (popup over Master Control) ReminderLead minutes before.\n'
@@ -44,9 +44,12 @@ def calendar():
     ini.sec('MeterMonth', 'Meter=String', 'MeterStyle=sTitle', 'Text=#MonthName# #YearText#', f'X={S(446)}', f'Y={S(61)}', 'StringAlign=CenterCenter',
             f'FontSize={ui.pt(16)}', 'InlinePattern2=^\\S+', 'InlineSetting2=Color | #TitleColor#', 'InlinePattern3=\\d+$', 'InlineSetting3=Color | #TertiaryColor#',
             'MouseScrollUpAction=[!CommandMeasure MeasureCal "Prev()"]', 'MouseScrollDownAction=[!CommandMeasure MeasureCal "Next()"]')
+    # weekday names: they follow CalWeekStart (1 = Sunday ... 7 = Saturday); clicking one starts the week on it
     for i, d in enumerate(['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']):
-        ini.sec(f'MeterDow{i}', 'Meter=String', 'MeterStyle=sLabel', f'Text={d}', f'X={S(GX + i * (CW + GAP) + CW / 2)}', f'Y={S(92)}', 'StringAlign=CenterCenter',
-                f'FontSize={ui.pt(11)}')
+        ini.sec(f'MeterDow{i}', 'Meter=String', 'MeterStyle=sLabel', f'Text=[#Dow{i}]', f'X={S(GX + i * (CW + GAP) + CW / 2)}', f'Y={S(92)}', 'StringAlign=CenterCenter',
+                f'FontSize={ui.pt(11)}', 'SolidColor=0,0,0,1', f'Padding={S(10)},{S(4)},{S(10)},{S(4)}', 'DynamicVariables=1', f'ToolTipText=[#DowTip{i}]',
+                f'LeftMouseUpAction=[!CommandMeasure MeasureCal "WeekStart({i})"]')
+        v += [f'Dow{i}={d}', f'DowTip{i}=']
     ui.rule(ini, 'MeterDowRule', 20, 103.5, 551)
     for c in range(42):
         r, k = divmod(c, 7)
@@ -57,11 +60,17 @@ def calendar():
                 f'LeftMouseUpAction=[!CommandMeasure MeasureCal "OpenDay({c})"]', comment=f'---------- day cell {c}' if c == 0 else None)
         ini.sec(f'Day{c}', 'Meter=String', 'MeterStyle=sValue', f'Text=[#CD{c}]', f'X={S(x + 8)}', f'Y={S(y + 5)}', f'FontSize={ui.pt(15)}',
                 f'FontColor=[#CC{c}]')
+        # two entries: the first right under the day number, the second below it (the rest: +N and the tooltip)
+        ini.sec(f'TagA{c}', 'Meter=Shape', f'X={S(x + 6)}', f'Y={S(y + 27)}', f'Shape=Line 0,0,0,{S(11)} | StrokeWidth {S(2)} | Stroke Color #BarZone2#',
+                'DynamicVariables=1', f'Group=TagA{c}', 'Hidden=1')
+        ini.sec(f'EvA{c}', 'Meter=String', 'MeterStyle=sLabel', f'Text=[#CEA{c}]', f'X={S(x + 12)}', f'Y={S(y + 32.5)}', 'StringAlign=LeftCenter',
+                f'FontSize={ui.pt(9)}', f'FontColor=[#CECA{c}]', f'W={S(CW - 16)}', f'H={S(13)}', 'ClipString=1', f'Group=TagA{c}', 'Hidden=1')
         ini.sec(f'Tag{c}', 'Meter=Shape', f'X={S(x + 6)}', f'Y={S(y + 42)}', f'Shape=Line 0,0,0,{S(11)} | StrokeWidth {S(2)} | Stroke Color #BarZone2#',
                 'DynamicVariables=1', f'Group=Tag{c}', 'Hidden=1')
         ini.sec(f'Ev{c}', 'Meter=String', 'MeterStyle=sLabel', f'Text=[#CE{c}]', f'X={S(x + 12)}', f'Y={S(y + 47.5)}', 'StringAlign=LeftCenter',
                 f'FontSize={ui.pt(9)}', f'FontColor=[#CEC{c}]', f'W={S(CW - 16)}', f'H={S(13)}', 'ClipString=1', f'Group=Tag{c}', 'Hidden=1')
-        v += [f'CF{c}=0,0,0,1', f'CB{c}=#BoxColor#', f'CD{c}=', f'CC{c}=#ValueColor#', f'CE{c}=', f'CEC{c}=#TertiaryColor#', f'CT{c}=']
+        v += [f'CF{c}=0,0,0,1', f'CB{c}=#BoxColor#', f'CD{c}=', f'CC{c}=#ValueColor#', f'CE{c}=', f'CEC{c}=#TertiaryColor#', f'CT{c}=', f'CEA{c}=',
+              f'CECA{c}=#TertiaryColor#']
     day_page(ini, v)
     add_vars(ini, v)
     ini.write('Skins/Calendar/Calendar.ini')
@@ -73,7 +82,8 @@ def calendar():
                ';   2026-12-31|NYE                one day, all day\n'
                ';   yearly 12-24|Eve             every year\n'
                ';   monthly 18|Payday            every month on that day\n'
-               ';   weekly Fri|Pizza             every week on that day\n')
+               ';   weekly Fri|Pizza             every week on that day\n'
+               ';   biweekly 2026-12-26|Payday   every other week, counted from that date\n')
     write_text('@Resources/Calendar/Subscriptions.txt', '; ICS calendar URLs (one per line), e.g. a Google Calendar "secret address in iCal format".\n')
 
 
@@ -125,7 +135,7 @@ def day_page(ini, v):
     ini.sec('DPFormHead', 'Meter=String', 'MeterStyle=sLabel', 'Text=#DPFormHead#', f'X={S(20)}', f'Y={S(325)}', 'StringAlign=LeftCenter', f'FontSize={ui.pt(11)}',
             'DynamicVariables=1', gf, f'Hidden={form}')
     for name, x, y, w, var, ph, cmd in (('Title', 20, 338, 551, 'DPFTitle', 'CLICK TO TYPE WHAT IT IS', 'SetTitle'),
-                                        ('Time', 20, 390, 130, 'DPFTime', 'ALL DAY', 'SetTime')):
+                                        ('Time', 20, 390, 100, 'DPFTime', 'ALL DAY', 'SetTime')):
         ini.sec(f'DP{name}Box', 'Meter=Shape', f'X={S(x)}', f'Y={S(y)}',
                 f'Shape=Rectangle {S(.5)},{S(.5)},{S(w - 1)},{S(33)},{S(4)} | Fill Color 0,0,0,1 | StrokeWidth {S(1)} | Stroke Color #BoxColor#',
                 'DynamicVariables=1', gf, f'Hidden={form}', f'LeftMouseUpAction=[!CommandMeasure MeasureIn{name} "ExecuteBatch 1"]',
@@ -136,8 +146,8 @@ def day_page(ini, v):
                 f'FontSize={ui.pt(13)}', f'DefaultValue=[#{var}]', 'InputLimit=120' if name == 'Title' else 'InputLimit=8', 'DynamicVariables=1', 'UpdateDivider=-1',
                 f'X2Box=DP{name}Box', f'Command1=[!CommandMeasure MeasureCal "{cmd}([[$UserInput$]])"]')
         v += [f'{var}=', f'{var}Shown={ph}', f'{var}Col=#DimColor#']
-    x = 166
-    for k in ('ONCE', 'WEEKLY', 'MONTHLY', 'YEARLY'):
+    x = 136
+    for k in ('ONCE', 'WEEKLY', 'BIWEEKLY', 'MONTHLY', 'YEARLY'):
         w = ui.chip_w(k)
         ini.sec(f'DPRep{k}', 'Meter=Shape', f'X={S(x)}', f'Y={S(392)}', f'Shape=Rectangle 0,0,{S(w)},{S(30)},{S(3)} | Fill Color [#DPRep{k}Fill] | StrokeWidth 0',
                 'DynamicVariables=1', gf, f'Hidden={form}', f'LeftMouseUpAction=[!CommandMeasure MeasureCal "SetRepeat(\'{k.lower()}\')"]',
@@ -146,7 +156,7 @@ def day_page(ini, v):
                 f'FontSize={ui.pt(12)}', 'FontWeight=600', f'FontColor=[#DPRep{k}Col]', f'InlineSetting=CharacterSpacing | {S(0.75)} | {S(0.75)}',
                 'DynamicVariables=1', gf, f'Hidden={form}')
         v += [f'DPRep{k}Fill=#ChipOffFill#', f'DPRep{k}Col=#ChipOffText#', f'DPRep{k}Tip=']
-        x += w + 8
+        x += w + 6
     ini.sec('DPMsg', 'Meter=String', 'MeterStyle=sLabel', 'Text=#DPMsg#', f'X={S(20)}', f'Y={S(461)}', 'StringAlign=LeftCenter', f'FontSize={ui.pt(11)}',
             f'W={S(300)}', f'H={S(15)}', 'ClipString=1', 'DynamicVariables=1', gf, f'Hidden={form}')
     _, a = ui.button(ini, 'DPCancel', 0, 446, 'CANCEL EDIT', '[!CommandMeasure MeasureCal "ClearForm()"]', lit=False, group='DayPage',
@@ -204,6 +214,13 @@ end
 local function trim(s) return ((s or ''):gsub('^%s+', ''):gsub('%s+$', '')) end   -- one value (gsub also returns a count)
 
 local function daysIn(y, m) return os.date('*t', os.time({ year = y, month = m + 1, day = 0, hour = 12 })).day end
+-- a day number that counts whole days (biweekly entries: every 14 days from their first date). From the date alone: a clock
+-- time shifts by an hour with daylight saving, and near UTC (UK, Portugal, New Zealand) that moved half the year by a day
+local function dayNo(y, m, d)
+    if m <= 2 then y, m = y - 1, m + 12 end
+    return 365 * y + math.floor(y / 4) - math.floor(y / 100) + math.floor(y / 400) + math.floor((153 * (m - 3) + 2) / 5) + d
+end
+local function weekStart() local n = tonumber(SKIN:GetVariable('CalWeekStart', '1')) or 1; return (n >= 1 and n <= 7) and math.floor(n) or 1 end
 local function wday(y, m, d) return os.date('*t', os.time({ year = y, month = m, day = d, hour = 12 })).wday end
 
 -- nth weekday (w: 1=Sun) of a month; n = -1 for the last
@@ -255,6 +272,11 @@ local function addLine(raw)
     if ym then add({ kind = 'yearly', m = tonumber(ym), d = tonumber(yd), time = yt }) return end
     local md, mt = spec:match('^monthly%s+(%d%d?)%s*(%d?%d?:?%d?%d?)$')
     if md then add({ kind = 'monthly', d = tonumber(md), time = mt }) return end
+    local by, bm, bd, bt = spec:match('^biweekly%s+(%d%d%d%d)%-(%d%d)%-(%d%d)%s*(%d?%d?:?%d?%d?)$')
+    if by then
+        by, bm, bd = tonumber(by), tonumber(bm), tonumber(bd)
+        add({ kind = 'biweekly', y = by, m = bm, d = bd, wd = wday(by, bm, bd), n = dayNo(by, bm, bd), time = bt }) return
+    end
     local wd, wt = spec:match('^weekly%s+(%a%a%a)%a*%s*(%d?%d?:?%d?%d?)$')
     if wd and WD[wd:lower()] then add({ kind = 'weekly', wd = WD[wd:lower()], time = wt }) end
 end
@@ -269,6 +291,7 @@ local function loadIcs(path)
         local ds = ev:match('\nDTSTART[^:]*:(%d+T?%d*Z?)')
         local sum = ev:match('\nSUMMARY[^:]*:([^\r\n]*)') or ''
         local freq = ev:match('\nRRULE:[^\r\n]*FREQ=(%u+)')
+        local interval = tonumber(ev:match('\nRRULE:[^\r\n]*INTERVAL=(%d+)') or '1')
         if ds then
             local y, m, d = ds:match('^(%d%d%d%d)(%d%d)(%d%d)')
             local hh, mm = ds:match('T(%d%d)(%d%d)')
@@ -277,6 +300,8 @@ local function loadIcs(path)
             local tm = hh and (hh .. ':' .. mm) or ''
             if freq == 'YEARLY' then events[#events + 1] = { kind = 'yearly', m = m, d = d, title = sum, time = tm, src = 'ics' }
             elseif freq == 'MONTHLY' then events[#events + 1] = { kind = 'monthly', d = d, title = sum, time = tm, src = 'ics' }
+            elseif freq == 'WEEKLY' and interval == 2 then
+                events[#events + 1] = { kind = 'biweekly', y = y, m = m, d = d, wd = wday(y, m, d), n = dayNo(y, m, d), title = sum, time = tm, src = 'ics' }
             elseif freq == 'WEEKLY' then events[#events + 1] = { kind = 'weekly', wd = wday(y, m, d), title = sum, time = tm, src = 'ics' }
             else events[#events + 1] = { kind = 'once', y = y, m = m, d = d, title = sum, time = tm, src = 'ics' } end
         end
@@ -302,7 +327,8 @@ local function on(y, m, d)
     local mine = {}
     for _, e in ipairs(events) do
         if (e.kind == 'once' and e.y == y and e.m == m and e.d == d) or (e.kind == 'yearly' and e.m == m and e.d == d)
-            or (e.kind == 'monthly' and e.d == d) or (e.kind == 'weekly' and e.wd == w) then
+            or (e.kind == 'monthly' and e.d == d) or (e.kind == 'weekly' and e.wd == w)
+            or (e.kind == 'biweekly' and e.wd == w and dayNo(y, m, d) >= e.n and (dayNo(y, m, d) - e.n) % 14 == 0) then
             mine[#mine + 1] = e
         end
     end
@@ -320,7 +346,15 @@ function Show()
     set('TodayFill', current and '#ChipOffFill#' or '#ChipOnFill#')
     set('BtnTodayFill', current and '#ChipOffFill#' or '#ChipOnFill#')
     set('TodayText', current and '#ChipOffText#' or '#ChipOnText#')
-    local start = wday(Y, M, 1)
+    local ws = weekStart()
+    local NAMES = { 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT' }
+    for i = 0, 6 do
+        local k = (ws - 1 + i) % 7 + 1
+        set('Dow' .. i, NAMES[k])
+        local full = ({ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' })[k]
+        set('DowTip' .. i, i == 0 and ('Weeks start on ' .. full) or ('Click to start weeks on ' .. full))
+    end
+    local start = (wday(Y, M, 1) - ws) % 7 + 1      -- the cell (1-based) the 1st falls in
     local dim = daysIn(Y, M)
     local py, pm = Y, M - 1; if pm < 1 then pm, py = 12, Y - 1 end
     local pdim = daysIn(py, pm)
@@ -339,16 +373,24 @@ function Show()
         set('CF' .. c, today and '#TitleColor#,30' or (inMonth and '#BoxColor#,30' or '#BoxColor#,12'))
         set('CB' .. c, today and '#TitleColor#' or '#BoxColor#,60')
         local list = on(y, m, d)
+        -- the first entry right under the day number, the second below it; more than two: +N on the second, all in the tooltip
         if #list > 0 and inMonth then
-            local more = (#list > 1) and (' +' .. (#list - 1)) or ''
-            set('CE' .. c, list[1].title:upper() .. more)
-            set('CEC' .. c, list[1].holiday and '#TertiaryColor#' or '#HeaderColor#')
+            set('CEA' .. c, list[1].title:upper())
+            set('CECA' .. c, list[1].holiday and '#TertiaryColor#' or '#HeaderColor#')
+            SKIN:Bang('!ShowMeterGroup', 'TagA' .. c)
+            if #list > 1 then
+                local more = (#list > 2) and (' +' .. (#list - 2)) or ''
+                set('CE' .. c, list[2].title:upper() .. more)
+                set('CEC' .. c, list[2].holiday and '#TertiaryColor#' or '#HeaderColor#')
+                SKIN:Bang('!ShowMeterGroup', 'Tag' .. c)
+            else
+                SKIN:Bang('!HideMeterGroup', 'Tag' .. c)
+            end
             local tips = {}
             for _, e in ipairs(list) do tips[#tips + 1] = e.title end
             set('CT' .. c, table.concat(tips, '#CRLF#'))
-            SKIN:Bang('!ShowMeterGroup', 'Tag' .. c)
         else
-            set('CT' .. c, ''); SKIN:Bang('!HideMeterGroup', 'Tag' .. c)
+            set('CT' .. c, ''); SKIN:Bang('!HideMeterGroup', 'TagA' .. c); SKIN:Bang('!HideMeterGroup', 'Tag' .. c)
         end
     end
     SKIN:Bang('!UpdateMeter', '*'); SKIN:Bang('!Redraw')
@@ -365,6 +407,14 @@ function Update()
     local now = os.date('*t')
     if now.day ~= lastDay then lastDay = now.day; Show() end
     return 0
+end
+
+-- clicking a weekday name starts the week on that day (saved as CalWeekStart in Variables.inc)
+function WeekStart(i)
+    local k = (weekStart() - 1 + (tonumber(i) or 0)) % 7 + 1
+    SKIN:Bang('!SetVariable', 'CalWeekStart', k)
+    SKIN:Bang('!WriteKeyValue', 'Variables', 'CalWeekStart', k, SKIN:ReplaceVariables('#@#Variables.inc'))
+    Show()
 end
 
 function Prev() M = M - 1; if M < 1 then M, Y = 12, Y - 1 end; Show() end
@@ -414,6 +464,7 @@ end
 
 local function repeatText(e)
     if e.kind == 'weekly' then return 'EVERY ' .. FULLD[e.wd]
+    elseif e.kind == 'biweekly' then return 'EVERY OTHER ' .. FULLD[e.wd] .. ' FROM ' .. MONTHS[e.m]:sub(1, 3) .. ' ' .. e.d .. ', ' .. e.y
     elseif e.kind == 'monthly' then return 'MONTHLY ON THE ' .. e.d
     elseif e.kind == 'yearly' then return 'EVERY ' .. FULLM[e.m]:upper() .. ' ' .. e.d end
     return ''
@@ -427,8 +478,9 @@ local function drawForm()
     set('DPFTime', form.time); set('DPFTimeShown', fmtTime(form.time)); set('DPFTimeCol', form.time ~= '' and '#ValueColor#' or '#DimColor#')
     local w = wday(page.y, page.m, page.d)
     local tips = { once = 'Only on ' .. FULLM[page.m] .. ' ' .. page.d .. ', ' .. page.y, weekly = 'Every ' .. FULLD[w]:sub(1, 1) .. FULLD[w]:sub(2):lower(),
+                   biweekly = 'Every other ' .. FULLD[w]:sub(1, 1) .. FULLD[w]:sub(2):lower() .. ', counted from this day',
                    monthly = 'On the ' .. page.d .. ' of every month', yearly = 'Every ' .. FULLM[page.m] .. ' ' .. page.d }
-    for _, k in ipairs({ 'once', 'weekly', 'monthly', 'yearly' }) do
+    for _, k in ipairs({ 'once', 'weekly', 'biweekly', 'monthly', 'yearly' }) do
         local on = form.rep == k
         set('DPRep' .. k:upper() .. 'Fill', on and '#ChipOnFill#' or '#ChipOffFill#')
         set('DPRep' .. k:upper() .. 'Col', on and '#ChipOnText#' or '#ChipOffText#')
@@ -501,7 +553,8 @@ local function buildList()
                 if key:sub(1, 10) >= today then up[#up + 1] = row else past[#past + 1] = row end
             else
                 rep[#rep + 1] = { key = e.kind .. (e.time or ''), ev = e, title = e.title, tip = repeatText(e) .. ((e.time ~= '') and (', ' .. fmtTime(e.time)) or ''),
-                                  when = (e.kind == 'weekly' and ('EVERY ' .. WDN[e.wd]:upper())) or (e.kind == 'monthly' and ('MONTHLY ' .. e.d))
+                                  when = (e.kind == 'weekly' and ('EVERY ' .. WDN[e.wd]:upper())) or (e.kind == 'biweekly' and ('EVERY OTHER ' .. WDN[e.wd]:upper()))
+                                         or (e.kind == 'monthly' and ('MONTHLY ' .. e.d))
                                          or (MONTHS[e.m]:sub(1, 3) .. ' ' .. e.d .. ' YEARLY') }
             end
         end
@@ -672,6 +725,10 @@ function Save()
     local t = (form.time ~= '') and (' ' .. form.time) or ''
     local spec
     if form.rep == 'weekly' then spec = 'weekly ' .. WDN[wday(page.y, page.m, page.d)] .. t
+    elseif form.rep == 'biweekly' then
+        -- counted from the date it was first set; a new one (or a change to biweekly) from this day
+        local a = (form.edit and form.edit.kind == 'biweekly') and form.edit or { y = page.y, m = page.m, d = page.d }
+        spec = string.format('biweekly %04d-%02d-%02d', a.y, a.m, a.d) .. t
     elseif form.rep == 'monthly' then spec = 'monthly ' .. page.d .. t
     elseif form.rep == 'yearly' then spec = string.format('yearly %02d-%02d', page.m, page.d) .. t
     else spec = string.format('%04d-%02d-%02d', page.y, page.m, page.d) .. t end

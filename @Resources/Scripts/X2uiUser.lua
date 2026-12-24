@@ -12,6 +12,10 @@ local function init()
     VARFILE = SKIN:ReplaceVariables('#@#Variables.inc')
     SETTINGSFILE = SKIN:ReplaceVariables('#SETTINGSPATH#Rainmeter.ini')
     ROOT = SKIN:ReplaceVariables('#ROOTCONFIG#') .. '\\Skins\\'
+    -- !WriteKeyValue never creates a file (Rainmeter logs "File not found" and writes nothing), and no release ships
+    -- UserLayout.inc, so it is made here on first use (4.0.6 never made it, so nothing was ever recorded)
+    local f = io.open(FILE, 'rb')
+    if f then f:close() else f = io.open(FILE, 'wb'); if f then f:write('[Variables]\r\n'); f:close() end end
 end
 
 local function readText(p)

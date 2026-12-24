@@ -69,9 +69,12 @@ def style_sizes(svar):
 FRAME = {'MeterFrame', 'MeasureFrostedGlass'}
 
 
-def fit(rel, wvar, hvar, w0, h0, top=0):
+def fit(rel, wvar, hvar, w0, h0, top=0, stretch=None):
     """contents below `top` (design px; the header stays where it is) scale by ZS and sit centred in wvar x hvar.
-    Meters marked X2Pin=left / right (title, header icons) keep their size; right ones follow the right edge."""
+    Meters marked X2Pin=left / right (title, header icons) keep their size; right ones follow the right edge.
+    stretch=N: the panel fills its size instead (History). ZS then only sizes the text and controls: it grows with the smaller
+    ratio, and shrinks only when the width does or fewer than N design px of height are left below the header. SpareW / SpareH
+    hold the width and height left over, in design px, for the skin's own formulas to hand out."""
     styles = style_sizes('ZScale')
     lines = load(rel)
     starts = [i for i, l in enumerate(lines) if re.match(r'^\[(.+)\]\s*$', l)] + [len(lines)]
@@ -85,8 +88,11 @@ def fit(rel, wvar, hvar, w0, h0, top=0):
             out += [lines[a]] + body + ['']; continue
         if name == 'Variables':
             body += [f'; fit to {wvar} x {hvar}: what is below the header scales by ZS (the smaller ratio to the designed {w0} x {h0}) and sits centred',
-                     f'ZS=(Max(Min(#{wvar}#/{w0},(#{hvar}#-{top})/{h0 - top}),0.3))', 'ZScale=(#Scale#*#ZS#)',
-                     f'OX=((#{wvar}#-{w0}*#ZS#)/2)', f'OY=({top}-{top}*#ZS#+((#{hvar}#-{top})-{h0 - top}*#ZS#)/2)',
+                     *([f'ZS=(Max(Min(#{wvar}#/{w0},(#{hvar}#-{top})/{h0 - top}),0.3))', 'ZScale=(#Scale#*#ZS#)',
+                        f'OX=((#{wvar}#-{w0}*#ZS#)/2)', f'OY=({top}-{top}*#ZS#+((#{hvar}#-{top})-{h0 - top}*#ZS#)/2)'] if not stretch else
+                       [f'ZS=(Max(Max(Min(#{wvar}#/{w0},(#{hvar}#-{top})/{h0 - top}),Min(1,Min(#{wvar}#/{w0},(#{hvar}#-{top})/{stretch}))),0.3))',
+                        'ZScale=(#Scale#*#ZS#)', 'OX=0', f'OY=({top}-{top}*#ZS#)',
+                        f'SpareW=(#{wvar}#/#ZS#-{w0})', f'SpareH=((#{hvar}#-{top})/#ZS#-{h0 - top})']),
                      'CResize=#ControlColor#', 'CClose=#ControlColor#']
             out += [lines[a]] + body + ['']; continue
         if name in FRAME or name.endswith('PageBack'):   # the background (and a page's backing, e.g. Clock's alarm page) takes the whole size
@@ -129,6 +135,7 @@ def fit(rel, wvar, hvar, w0, h0, top=0):
 # slot panels (591 x 508) that scale to fit: header pinned, the rest scales below it
 FIT_SLOTS = {'Clock': ('ClockW', 'ClockH'), 'Calendar': ('CalW', 'CalH'), 'News': ('NewsW', 'NewsH'), 'Music': ('MusicW', 'MusicH'),
              'Process Monitoring': ('ProcW', 'ProcH'), 'History': ('HistW', 'HistH')}
+STRETCH = {'History': 240}      # these fill their size instead (see fit)
 
 
 NEXT_TO_GEAR = ['MeterAdapter', 'MeterChips', 'MeterChip1Text', 'MeterChip2Text', 'BtnOrderDone', 'BtnOrderDoneText', 'IconPeaks', 'IconHistory']
@@ -184,6 +191,6 @@ def add_resize_icons():
 def build_fit():
     add_resize_icons()
     for d, (wv, hv) in FIT_SLOTS.items():
-        fit(f'Skins/{d}/{d}.ini', wv, hv, 591, 508, top=42)
+        fit(f'Skins/{d}/{d}.ini', wv, hv, 591, 508, top=42, stretch=STRETCH.get(d))
     fit('Skins/Master Control/Master Control.ini', 'MCW', 'MCH', 389, 508)
     fit('Skins/Master Control/Alarm/Alarm.ini', 'MCW', 'MCH', 389, 508)

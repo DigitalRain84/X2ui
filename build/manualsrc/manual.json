@@ -79,7 +79,7 @@
    ],
    [
     "li",
-    "**.rmskin (easiest).** Double-click `X2ui-<version>.rmskin`. Rainmeter installs the suite and both plugins, then opens Setup."
+    "**.rmskin (easiest).** Double-click `X2ui-<version>.rmskin`. Rainmeter installs the suite and both plugins, then opens Setup. Over an older X2UI, Rainmeter keeps the old copy in `Skins\\@Backup` and Setup brings your own files back from it."
    ],
    [
     "li",
@@ -726,6 +726,10 @@
     "Sensor History plots the temperatures Critical Monitoring logs."
    ],
    [
+    "p",
+    "Resize it to any width and height: the graph takes the space."
+   ],
+   [
     "li",
     "◀ and ▶ step through the sensors."
    ],
@@ -735,7 +739,7 @@
    ],
    [
     "li",
-    "MIN, AVG and MAX for the span sit under the plot."
+    "MIN, AVG and MAX for the span sit under the plot. The scale always covers the lowest and highest reading, including readings below zero. Sensor dropouts are left out of the graph and the figures: rows where every sensor reads 0, and dips of up to 3 minutes far below the sensor's normal range. The CSV files keep them."
    ],
    [
     "li",
@@ -799,11 +803,11 @@
   "blocks": [
    [
     "p",
-    "Calendar shows the month with holidays, your events and subscribed calendars."
+    "Calendar shows the month with holidays, your events and subscribed calendars. Each day shows its first two entries, the first right under the day number; with more, the second ends in +N, and the tooltip lists them all."
    ],
    [
     "li",
-    "`TODAY` returns to the current month. `PREV` and `NEXT` (the arrows) change month."
+    "`TODAY` returns to the current month. `PREV` and `NEXT` (the arrows) change month. Click a weekday name to start the week on that day (Saturday, for example); the choice is kept."
    ],
    [
     "li",
@@ -815,7 +819,7 @@
    ],
    [
     "p",
-    "**Adding an event.** Type what it is, and a time (`15:00`, `3:00 PM` or `3pm`; empty means all day). Choose `ONCE`, `WEEKLY`, `MONTHLY` or `YEARLY`, then `ADD`. Click one of your events to change it (`CANCEL EDIT` backs out). `DELETE` (twice) removes it."
+    "**Adding an event.** Type what it is, and a time (`15:00`, `3:00 PM` or `3pm`; empty means all day). Choose `ONCE`, `WEEKLY`, `BIWEEKLY`, `MONTHLY` or `YEARLY`, then `ADD`. `BIWEEKLY` repeats every other week, counted from the day you add it on, such as a paycheck every two weeks. Click one of your events to change it (`CANCEL EDIT` backs out). `DELETE` (twice) removes it."
    ],
    [
     "p",
@@ -839,7 +843,11 @@
    ],
    [
     "p",
-    "**Forecast card.** Place name, current temperature and conditions, today's high, low and chance of rain, and six days ahead. The X folds the card into a small chip with the temperature and an icon for the current weather; click the chip to show the card again. Rest the pointer on a forecast day for 0.7 s to open its day card, the same size as the forecast card, beside it: the date, high and low, conditions, feels-like high and low, chance, amount and hours of rain, wind direction, speed and gusts, UV index, sunrise, sunset and daylight."
+    "**Forecast card.** Place name, current temperature and conditions, today's high, low and chance of rain, and six days ahead. The X folds the card into a small chip with the temperature and an icon for the current weather; click the chip to show the card again. Rest the pointer on a forecast day for 0.7 s to open its day card, the same size as the forecast card, beside it: the date, high and low, conditions, feels-like high and low, precipitation (chance, amount and hours), wind direction, speed and gusts, UV index, sunrise, sunset and daylight. Rest it on the current-conditions icon to open the same card with the weather now: temperature, conditions and cloud cover, feels-like, humidity and dew point, precipitation in the last 15 minutes, wind and gusts, pressure, visibility and UV index."
+   ],
+   [
+    "p",
+    "**Wind dial.** Lower left on the map. The wide pointer points the way the wind is blowing (away from the direction it comes from). The dial is translucent, so the map shows through it. Its colour is WindColor in X2ui Settings > COLOURS, under Bars and graphs. The ring lights clockwise with a gradient for the wind speed, starting just before the pointer, with a small dot at each end of the lit arc; a full ring is 60 mph or 100 km/h. The tooltip gives the reading, such as \"Wind from the NW (330°) at 24 mph, gusts 31 mph\"."
    ],
    [
     "p",
@@ -855,7 +863,7 @@
    ],
    [
     "li",
-    "Centre returns to your location."
+    "Centre returns to your location, shown on the map by a marker in the theme's second primary colour."
    ],
    [
     "li",
@@ -864,6 +872,10 @@
    [
     "li",
     "Radar colours steps through RainViewer's colour schemes."
+   ],
+   [
+    "li",
+    "The wind button, beside it, shows or hides the wind dial; the choice is kept."
    ],
    [
     "li",
@@ -1108,6 +1120,14 @@
    [
     "p",
     "COLOURS lists every theme colour, grouped by where it is used. Scroll the list, click a value to type a new R,G,B, and hover a name to see its variable. Changed colours are marked as your own. `RESET TO DEFAULTS` clears your changes for the current theme."
+   ],
+   [
+    "h3",
+    "REPORT ISSUE"
+   ],
+   [
+    "p",
+    "`REPORT ISSUE` opens a new GitHub issue in your browser with your setup already filled in: the versions of X2UI, Rainmeter, HWiNFO and Windows, your CPU and GPU, screens and scaling, X2UI's layout settings, the open panels with their size and position, and the names of the sensors in use. Describe the problem, add a screenshot and submit it. Nothing is sent before that, and you can remove any line first. Your location, keys, feeds, calendar, apps, file paths and user name are not included."
    ]
   ]
  },
@@ -1163,7 +1183,7 @@
    ],
    [
     "p",
-    "Your own files are never replaced: sensor picks, alarms, events, colours, keys and location. `Variables.inc` keeps your values and only gains new keys."
+    "Your own files are never replaced: sensor picks, alarms, events, colours, keys, location, history and your layout. `Variables.inc` keeps your values and only gains new keys. If a file is in use, the status reads UPDATE PAUSED and the next check finishes the update."
    ]
   ]
  },
@@ -1224,6 +1244,10 @@
    [
     "row",
     "`Skins\\News\\Feeds.inc` | News sources"
+   ],
+   [
+    "row",
+    "`Skins\\@Backup\\X2ui` | The copy Rainmeter keeps when you install a .rmskin over X2UI. Setup brings your files back from it once"
    ]
   ]
  },
@@ -1268,6 +1292,10 @@
    [
     "row",
     "An alert sound won't stop | `MUTE` or `DISMISS ALL` on the alert popup; raise the limit in `ALERTS` if it is a false alarm."
+   ],
+   [
+    "row",
+    "Something else is wrong | X2ui Settings > `REPORT ISSUE` opens a GitHub issue with your setup filled in."
    ]
   ]
  },
@@ -1471,7 +1499,7 @@
   "blocks": [
    [
     "p",
-    "The updater compares the installed version with the latest GitHub release. It installs the new files and leaves yours alone: sensor picks, alarms, events, colours, keys and location are never replaced, and `Variables.inc` is merged so your values stay and only new keys are added."
+    "The updater compares the installed version with the latest GitHub release. It installs the new files and leaves yours alone: sensor picks, alarms, events, colours, keys and location are never replaced, and `Variables.inc` is merged so your values stay and only new keys are added. The version number moves last, once every file is in, so an update that finds a file in use is finished by the next check. The zip installer runs the same code. A .rmskin replaces the whole folder and keeps the old one in `Skins\\@Backup`, so Setup runs that code once more to bring your files back."
    ],
    [
     "p",

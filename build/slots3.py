@@ -618,9 +618,13 @@ WX = {
     'fog': '<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"></path><path d="M16 17H7M17 21H9"></path>',
 }
 LOCATE = '<circle cx="12" cy="12" r="7"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path><circle cx="12" cy="12" r="1.5"></circle>'
+WIND = '<path d="M17.7 7.7A2.5 2.5 0 1 1 19.5 12H2"></path><path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path><path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>'
 PALETTE = '<circle cx="13.5" cy="6.5" r="1"></circle><circle cx="17.5" cy="10.5" r="1"></circle><circle cx="8.5" cy="7.5" r="1"></circle><circle cx="6.5" cy="12.5" r="1"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"></path>'
 DROP = '<path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"></path>'
 MX, MY, MW, MH = 18, 42, 555, 452
+# wind dial geometry (base pixels): canvas, backing disc, tick ring, segment ring (inner, outer), hub, pointer and marker radii
+WIND_DIAL = {'box': 146, 'tick': 52, 'ring': (38.6, 50), 'hub': 9.9, 'halo': 11.8, 'wedge': (38.6, 67, 42), 'sections': 50,
+             'lead': 30}   # lead: degrees the lit arc starts before the pointer (the reference has the pointer near its start)
 
 
 def wx_icon_set(ini, prefix, x, y, size, group_extra=''):
@@ -641,7 +645,7 @@ def weather():
            ('Down', 'M0,1 L10,1 L5,9 Z', 0, 1, 1, 2)]
     skin_head(ini, 'Weather', W, H,
               extra_vars=['@Include5=#@#WeatherVariables.inc', '@Include6=#CURRENTPATH#RainViewer\\RainViewerSettings.inc', 'WeatherCity=',
-                          '@Include7=#CURRENTPATH#RainViewer\\IPLocation.inc', *icon_vars(['Gear', 'Resize', 'Min', 'Refresh', 'Locate', 'Palette']),
+                          '@Include7=#CURRENTPATH#RainViewer\\IPLocation.inc', *icon_vars(['Gear', 'Resize', 'Min', 'Refresh', 'Locate', 'Palette', 'Wind']),
                           *[f'CPan{p[0]}=#ControlColor#' for p in pan], 'CZoomOut=#ControlColor#', 'CZoomIn=#ControlColor#',
                           'RadarMapTint=#ControlColor#', 'RadarRoadAlpha=70', 'White=255,255,255', 'CurrentMapColor=255,255,255',
                           'RVCanvasW=1536', 'RVCanvasH=1536', f'RVViewportW=({MW - 2}*#Scale#)', f'RVViewportH=({MH - 2}*#Scale#)',
@@ -651,8 +655,11 @@ def weather():
                           'RVGreyscale=1', 'RVTint=#RadarMapTint#', 'RVRadarAlpha=209', 'RVZoomLabel=Z7.00', f'RVForecastPanelX=(({MW - 265})*#Scale#)',
                           'Deg=°', 'WxTemp=--', 'WxHi=--', 'WxLo=--', 'WxPop=--', 'WxCity=LOCAL', 'Card=1',
                           *[f'D{i}Name=' for i in range(6)], *[f'D{i}Hi=' for i in range(6)], *[f'D{i}Lo=' for i in range(6)],
-                          'HoverDay=0', 'HCTitle=', 'HCCond=', 'HCTemp=', 'HCRain=', 'HCWind=', 'HCUV=', 'HCFeel=', 'HCRise=', 'HCSet=', 'HCDay='])
-    vars_first(ini, ['; panel size (Resize mode writes WxW / WxH to Variables.inc; these are the defaults)', 'WxW=591', 'WxH=508'])
+                          'HoverDay=0', 'HCTitle=', 'HCCond=', 'HCTemp=', 'HCRain=', 'HCWind=', 'HCUV=', 'HCFeel=', 'HCRise=', 'HCSet=', 'HCDay=', *[f'HCL{j}=' for j in range(7)],
+                          *[f'WSec{k}=0,0 | LineTo 0,0' for k in range(WIND_DIAL['sections'])], *[f'WSecA{k}=0' for k in range(WIND_DIAL['sections'])],
+                          'WindRGB=130,209,222', 'WindDot=#AccentColor#', 'WWedge=0,0 | LineTo 0,0', 'WGx=0', 'WGy=0', 'WSx=0', 'WSy=0', 'WindTip='])
+    vars_first(ini, ['; panel size (Resize mode writes WxW / WxH to Variables.inc; these are the defaults)', 'WxW=591', 'WxH=508',
+                     '; wind dial shown (its map button writes it to WeatherVariables.inc)', 'WindVisible=1'])
     frame(ini, WE, HE)
     # ----- radar (from X2ui 3, unchanged apart from position and colours)
     ini.sec('RVController', 'Measure=Script', 'ScriptFile=#CURRENTPATH#RainViewer\\RainViewer.lua', 'DynamicVariables=1', 'UpdateDivider=-1',
@@ -698,7 +705,7 @@ def weather():
                  'DisplayRadar': ['ImageAlpha=#RVRadarAlpha#', 'Greyscale=#RVGreyscale#', 'ImageTint=#RVTint#'],
                  'RVRoadOverlay': ['Greyscale=1', 'ImageTint=#RadarMapTint#', 'ImageAlpha=#RadarRoadAlpha#'],
                  'RVLabels': ['Greyscale=1', 'ImageTint=#White#'],
-                 'RVUserLocation': ['Greyscale=1', 'ImageTint=#RadarMapTint#', 'ImageAlpha=255']}[name]
+                 'RVUserLocation': ['Greyscale=1', 'ImageTint=#ThemePrimary2#', 'ImageAlpha=255']}[name]   # the marker is a white PNG: it takes the theme's second primary
         ini.sec(name, 'Group=RadarMap', 'Meter=Image', f'ImageName=#CURRENTPATH#RainViewer\\Generated\\#RVBuffer#\\{img}', 'ImageCrop=#RVCropX#,#RVCropY#,#RVCropW#,#RVCropH#',
                 'X=#BaseX#', 'Y=#BaseY#', 'W=#RVViewportW#', 'H=#RVViewportH#', 'PreserveAspectRatio=0', 'AntiAlias=1', *extra, 'DynamicVariables=1')
     ini.sec('RVInteraction', 'Meter=Shape', 'Shape=Rectangle 0,0,#RVViewportW#,#RVViewportH# | Fill Color 0,0,0,1 | StrokeWidth 0', 'X=#BaseX#', 'Y=#BaseY#',
@@ -741,6 +748,10 @@ def weather():
     sh, pa = icon_shapes(PALETTE, 7, 6, 16, '#CPalette#', sw=1.6, name='IPal')
     mbtn('RVPaletteButton', x, by, 30, 'CPalette', '[!CommandMeasure RVController "CyclePalette()"]', 'Radar colours',
          [f'Shape{i + 2}={s}' for i, s in enumerate(sh)] + [f'{a}={b}' for a, b in pa.items()])
+    x += 35
+    sh, pa = icon_shapes(WIND, 7, 6, 16, '#CWind#', sw=1.6, name='IWind')
+    mbtn('RVWindButton', x, by, 30, 'CWind', '[!CommandMeasure MeasureWx "ToggleWind()"]', 'Show or hide the wind dial',
+         [f'Shape{i + 2}={s}' for i, s in enumerate(sh)] + [f'{a}={b}' for a, b in pa.items()])
     ini.sec('MeterRadarTimestamp', 'Group=MapControls', 'Meter=String', 'MeterStyle=sText', 'Text=#RVTime0#', f'X={S(MX + MW - 12)}', f'Y={S(by + 14)}',
             'StringAlign=RightCenter', f'FontSize={ui.pt(12)}', 'SolidColor=#PanelColor#,220', 'Padding=(10*#Scale#),(6*#Scale#),(10*#Scale#),(6*#Scale#)',
             f'InlineSetting=CharacterSpacing | {S(1)} | {S(1)}', 'InlinePattern2=(AM|PM)$', 'InlineSetting2=Color | #UnitColor#', 'DynamicVariables=1')
@@ -752,6 +763,37 @@ def weather():
     ini.sec('RVStatus', 'Meter=String', 'MeterStyle=sLabel', 'StringAlign=Center', f'FontSize={ui.pt(11)}', f'X={S(MX + MW / 2)}', f'Y={S(MY + 12)}',
             'Text=#RVStatusText#', 'FontColor=#ControlActive#', 'SolidColor=#PanelColor#,220', 'Padding=(6*#Scale#),(3*#Scale#),(6*#Scale#),(3*#Scale#)',
             'DynamicVariables=1', 'Hidden=1')
+    # ----- wind dial, lower left above the map buttons (after the user's reference): one continuous ring whose lit arc is a
+    # gradient in sections, lit clockwise for the wind speed from just before the pointer, with amber dots at both ends; a wide
+    # translucent pointer that overlaps the ring and points the way the wind is blowing (away from where it comes from); a dot
+    # ring; a hub. Everything is translucent, so the map shows through; the opacities are measured from the reference.
+    # WeatherView.lua sets the ring sections (path and opacity), the pointer and the two dots. The reading is in the tooltip.
+    WD = WIND_DIAL
+    wx0, wy0 = MX + 12, by - 10 - WD['box']
+    cx, cy = WD['box'] / 2, WD['box'] / 2
+    import math as _m
+    def pt(r, deg): return cx + r * _m.sin(_m.radians(deg)), cy - r * _m.cos(_m.radians(deg))
+    sh, opts = [], []
+    # backdrop: a rounded square in the forecast card's own fill, border and corners (CardBack)
+    sh.append(f'Rectangle {S(.5)},{S(.5)},{S(WD["box"] - 1)},{S(WD["box"] - 1)},{S(4)} | Fill Color #PanelColor#,225 | StrokeWidth {S(1)} | Stroke Color #BoxColor#')
+    for k in range(24):                                   # dot ring
+        x, y = pt(WD['tick'], k * 15)
+        sh.append(f'Ellipse {S(x)},{S(y)},{S(0.7)} | Fill Color [#WindRGB],75 | StrokeWidth 0')
+    r1, r2 = WD['ring']
+    # the ring: up to 25 lit and 25 dark sections of 15 degrees, each with its own opacity (the gradient along the ring)
+    for k in range(WD['sections']):
+        opts.append(f'WSecP{k}=[#WSec{k}]')
+        sh.append(f'Path WSecP{k} | Fill Color [#WindRGB],[#WSecA{k}] | StrokeWidth 0')
+    sh.append(f'Ellipse {S(cx)},{S(cy)},{S(r2 - 0.5)} | Fill Color 0,0,0,0 | StrokeWidth {S(0.8)} | Stroke Color [#WindRGB],60')   # rim
+    sh.append('Path WWedgeP | Fill Color [#WindRGB],161 | StrokeWidth 0')     # the pointer lies over the ring and brightens it
+    sh.append(f'Ellipse {S(cx)},{S(cy)},{S(WD["halo"])} | Fill Color [#WindRGB],14 | StrokeWidth 0')
+    sh.append(f'Ellipse {S(cx)},{S(cy)},{S(WD["hub"])} | Fill Color [#WindRGB],28 | StrokeWidth 0')
+    sh.append(f'Ellipse {S(cx)},{S(cy)},{S(0.9)} | Fill Color [#WindDot] | StrokeWidth 0')
+    sh.append(f'Ellipse [#WSx],[#WSy],{S(0.75)} | Fill Color [#WindDot],130 | StrokeWidth 0')
+    sh.append(f'Ellipse [#WGx],[#WGy],{S(0.75)} | Fill Color [#WindDot],130 | StrokeWidth 0')
+    ini.sec('WindDial', 'Meter=Shape', f'X={S(wx0)}', f'Y={S(wy0)}', *[f'Shape{"" if i == 0 else i + 1}={x}' for i, x in enumerate(sh)], *opts,
+            'WWedgeP=[#WWedge]', 'DynamicVariables=1', 'UpdateDivider=-1', 'Group=WindDial', 'Hidden=1', 'ToolTipText=[#WindTip]',
+            comment='wind dial: the pointer shows where the wind is blowing to; the lit arc is the speed')
     # ----- forecast card (minimise to a small chip)
     px, pw = MX + MW - 12 - 252, 252
     py, ph = MY + (MH - 326) / 2, 326
@@ -771,6 +813,7 @@ def weather():
     # current-conditions icon: centred on the temperature's digits (they sit at about py + 63) and over the rain-chance
     # group below it (drop + %, about px + 156 to px + 220), so it belongs to that column instead of hanging off the edge
     wx_icon_set(ini, 'Now', px + 188 - 24, py + 39, 48)
+    NOWHOVER = (px + 188 - 24, py + 39)   # its hover area goes in after the day hovers (same timer, HoverDay -1)
     ini.sec('CardStats', 'Meter=String', 'MeterStyle=sText', 'Text=▲ #WxHi#°   ▼ #WxLo#°', f'X={S(px + 14)}', f'Y={S(py + 115)}', f'FontSize={ui.pt(15.5)}',
             'InlinePattern2=▼.*$', 'InlineSetting2=Color | #UnitColor#', 'InlinePattern3=[▲▼]', f'InlineSetting3=Size | {ui.pt(9)}', *g, 'Hidden=(1-#ForecastVisible#)')
     icon(ini, 'CardDrop', DROP, px + 156, py + 117, 15, '#HeaderColor#', extra=[*g, 'Hidden=(1-#ForecastVisible#)'])
@@ -800,6 +843,11 @@ def weather():
                 *g, 'Hidden=(1-#ForecastVisible#)',
                 f'MouseOverAction=[!SetVariable HoverDay {i}][!CommandMeasure MeasureDayHover "Stop 1"][!CommandMeasure MeasureDayHover "Execute 1"]',
                 'MouseLeaveAction=[!CommandMeasure MeasureDayHover "Stop 1"][!CommandMeasure MeasureWx "HideDay()"]')
+    ini.sec('NowHover', 'Meter=Shape', f'X={S(NOWHOVER[0])}', f'Y={S(NOWHOVER[1])}', f'Shape=Rectangle 0,0,{S(48)},{S(48)} | Fill Color 0,0,0,1 | StrokeWidth 0',
+            *g, 'Hidden=(1-#ForecastVisible#)',
+            'MouseOverAction=[!SetVariable HoverDay -1][!CommandMeasure MeasureDayHover "Stop 1"][!CommandMeasure MeasureDayHover "Execute 1"]',
+            'MouseLeaveAction=[!CommandMeasure MeasureDayHover "Stop 1"][!CommandMeasure MeasureWx "HideDay()"]',
+            comment='resting on the current-conditions icon opens the same card with the current details')
     # the day card: the forecast card's size, to its left (inside the map; on a narrow panel it slides over the forecast card)
     HW, HH = pw, ph
     hx, hy = E(f'Max({MX + 8},{E._n(px - 8 - HW)})'), py
@@ -808,7 +856,7 @@ def weather():
             f'Shape=Rectangle {S(.5)},{S(.5)},{S(HW - 1)},{S(HH - 1)},{S(4)} | Fill Color #PanelColor#,240 | StrokeWidth {S(1)} | Stroke Color #BoxColor#',
             'DynamicVariables=1', *dg, comment='---------- day card (hover a day): the forecast card\'s size')
     ini.sec('DayCardTitle', 'Meter=String', 'MeterStyle=sTitle', 'Text=#HCTitle#', f'X={S(hx + 14)}', f'Y={S(hy + 24)}', 'StringAlign=LeftCenter',
-            f'FontSize={ui.pt(13)}', 'FontWeight=400', 'InlinePattern2=\\s\\S+\\s\\S+$', 'InlineSetting2=Color | #UnitColor#', *dg)
+            f'FontSize={ui.pt(13)}', 'FontWeight=400', 'InlinePattern2=  .*$', 'InlineSetting2=Color | #UnitColor#', *dg)
     ini.sec('DayCardTemp', 'Meter=String', 'MeterStyle=sValue', 'Text=#HCTemp#', f'X={S(hx + 14)}', f'Y={S(hy + 48)}', f'FontSize={ui.pt(30)}',
             'InlinePattern2=▼.*$', 'InlineSetting2=Color | #UnitColor#', 'InlinePattern3=[▲▼]', f'InlineSetting3=Size | {ui.pt(12)}', *dg)
     wx_icon_set(ini, 'HDay', hx + HW - 14 - 52, hy + 42, 52)
@@ -816,14 +864,14 @@ def weather():
             f'FontSize={ui.pt(14)}', 'FontColor=#HeaderColor#', f'W={S(HW - 28)}', f'H={S(20)}', 'ClipString=1', *dg)
     ini.sec('DayCardRule', 'Meter=Shape', f'X={S(hx + 14)}', f'Y={S(hy + 132)}', f'Shape=Line 0,0,{S(HW - 28)},0 | StrokeWidth {S(1)} | Stroke Color #RuleColor#',
             'DynamicVariables=1', *dg)
-    rows = (('FEELS LIKE', 'HCFeel'), ('RAIN', 'HCRain'), ('WIND', 'HCWind'), ('UV INDEX', 'HCUV'), ('SUNRISE', 'HCRise'), ('SUNSET', 'HCSet'),
+    rows = (('FEELS LIKE', 'HCFeel'), ('PRECIP', 'HCRain'), ('WIND', 'HCWind'), ('UV INDEX', 'HCUV'), ('SUNRISE', 'HCRise'), ('SUNSET', 'HCSet'),
             ('DAYLIGHT', 'HCDay'))
     for j, (lab, var) in enumerate(rows):
         y = hy + 152 + j * 25
-        ini.sec(f'DayCardL{j}', 'Meter=String', 'MeterStyle=sLabel', f'Text={lab}', f'X={S(hx + 14)}', f'Y={S(y)}', 'StringAlign=LeftCenter',
+        ini.sec(f'DayCardL{j}', 'Meter=String', 'MeterStyle=sLabel', f'Text=#HCL{j}#', 'DynamicVariables=1', f'X={S(hx + 14)}', f'Y={S(y)}', 'StringAlign=LeftCenter',
                 f'FontSize={ui.pt(10.5)}', *dg)
         ini.sec(f'DayCardV{j}', 'Meter=String', 'MeterStyle=sText', f'Text=#{var}#', f'X={S(hx + HW - 14)}', f'Y={S(y)}', 'StringAlign=RightCenter',
-                f'FontSize={ui.pt(13)}', 'FontColor=#ValueColor#', f'W={S(HW - 28 - 86)}', f'H={S(20)}', 'ClipString=1', *dg,
+                f'FontSize={ui.pt(13)}', 'FontColor=#ValueColor#', f'W={S(HW - 28 - 64)}', f'H={S(20)}', 'ClipString=1', *dg,
                 *(['InlinePattern2=▼.*$', 'InlineSetting2=Color | #UnitColor#'] if j == 0 else []))
     # minimised chip
     # minimised chip: the temperature, then the current-conditions icon (MiniDay group; WeatherView shows the right one)
@@ -838,7 +886,9 @@ def weather():
         icon(ini, f'Mini{k}', svg, MX + MW - 12 - 20 - 34, MY + 12 + 35 - 17, 34, '#BarZone3#', sw=1.6,
              extra=[f'Group=Mini | Mini{k}', 'Hidden=1', 'ToolTipText=Show forecast', f'LeftMouseUpAction={show}'])
     ini.write('Skins/Weather/Weather.ini')
-    write_text('@Resources/Scripts/WeatherView.lua', WX_LUA)
+    wd = WIND_DIAL
+    write_text('@Resources/Scripts/WeatherView.lua', WX_LUA.replace('@WDC@', str(wd['box'] / 2)).replace('@WDW@', ', '.join(map(str, wd['wedge'])))
+               .replace('@WDR@', ', '.join(map(str, wd['ring']))).replace('@WDL@', str(wd['lead'])).replace('@WDS@', str(wd['sections'])))
     write_text('@Resources/Scripts/WeatherFetch.ps1', WXFETCH_PS1)
     # radar files, as they were
     src = f'{SRC}/RainViewer'
@@ -906,7 +956,7 @@ def weather():
 
 
 WXFETCH_PS1 = r"""# WeatherFetch.ps1 (X2UI 4): Open-Meteo forecast (no API key) -> a small text file for WeatherView.lua.
-#   Temp, Code, IsDay, Units=<rain>|<wind>  then  Day=date|code|max|min|rain%|rain amount|wind|gusts|uv|sunrise|sunset
+#   Temp, Code, IsDay, Units=<rain>|<wind>, Now=<current details>, VisUnit  then  Day=date|code|max|min|rain%|rain amount|wind|gusts|uv|sunrise|sunset
 #   for today and the next six days.  On failure: Error=<reason>
 param([string]$Lat, [string]$Long, [string]$Units = 'fahrenheit', [Parameter(Mandatory = $true)][string]$Out)
 $ErrorActionPreference = 'Stop'
@@ -918,7 +968,8 @@ try {
     $la = [double]::Parse($Lat.Trim(), $inv); $lo = [double]::Parse($Long.Trim(), $inv)
     if ($Units -notin @('fahrenheit', 'celsius')) { $Units = 'fahrenheit' }
     $url = 'https://api.open-meteo.com/v1/forecast?latitude=' + $la.ToString('0.####', $inv) + '&longitude=' + $lo.ToString('0.####', $inv) +
-           '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+           '&current=temperature_2m,weather_code,is_day,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,cloud_cover' +
+           ',pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
            ',precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset' +
            ',apparent_temperature_max,apparent_temperature_min,precipitation_hours,wind_direction_10m_dominant,daylight_duration' +
            '&temperature_unit=' + $Units + $(if ($Units -eq 'fahrenheit') { '&wind_speed_unit=mph&precipitation_unit=inch' } else { '&wind_speed_unit=kmh' }) +
@@ -928,6 +979,14 @@ try {
     $lines.Add('Code=' + $r.current.weather_code)
     $lines.Add('IsDay=' + $r.current.is_day)
     $lines.Add('Units=' + $(if ($Units -eq 'fahrenheit') { 'in|mph' } else { 'mm|km/h' }))
+    # current details for the current-conditions card: feels|humidity|dew point|precip|cloud|pressure hPa|wind|dir|gusts|visibility|uv|time|interval
+    # (interval: how many seconds the precipitation covers, 900 from Open-Meteo)
+    $c = $r.current
+    function C($v, $fmt) { if ($null -eq $v) { return '' }; return ([double]$v).ToString($fmt, $inv) }
+    $lines.Add('Now=' + (@((C $c.apparent_temperature '0.0'), (C $c.relative_humidity_2m '0'), (C $c.dew_point_2m '0.0'), (C $c.precipitation '0.00'),
+                           (C $c.cloud_cover '0'), (C $c.pressure_msl '0.0'), (C $c.wind_speed_10m '0'), (C $c.wind_direction_10m '0'),
+                           (C $c.wind_gusts_10m '0'), (C $c.visibility '0'), (C $c.uv_index '0.0'), [string]$c.time, (C $c.interval '0')) -join '|'))
+    $lines.Add('VisUnit=' + [string]$r.current_units.visibility)
     # a reading the service leaves out stays blank
     function D($arr, $i, $fmt) { if ($null -eq $arr -or $i -ge @($arr).Count -or $null -eq $arr[$i]) { return '' }; if ($fmt) { return ([double]$arr[$i]).ToString($fmt, $inv) }; return [string]$arr[$i] }
     $dl = $r.daily
@@ -1019,8 +1078,11 @@ function Parse()
     set('WxTemp', r(d.Temp))
     showIcon('Now', kind(d.Code, d.IsDay == '1'))
     showIcon('Mini', kind(d.Code, d.IsDay == '1'))
+    NOW = { temp = d.Temp, code = d.Code, day = d.IsDay == '1', vis = d.VisUnit or '', f = {} }
+    for x in ((d.Now or '') .. '|'):gmatch('([^|]*)|') do NOW.f[#NOW.f + 1] = x end
     local ru, wu = (d.Units or ''):match('^([^|]*)|(.*)$')
     UNITS = { rain = ru or '', wind = wu or '' }
+    WindDial()
     -- Day lines: date|code|hi|lo|pop|rain amount|wind|gusts|uv|sunrise|sunset ; the first is today
     for j, line in ipairs(days) do
         local f = {}
@@ -1044,7 +1106,7 @@ end
 
 -- ---- day hover card: the forecast for one of the six days, shown after the pointer rests on it for 700 ms
 -- (MeasureDayHover, an ActionTimer). INFO[i] holds that day's fields from Forecast.txt.
-INFO, UNITS = {}, { rain = '', wind = '' }
+INFO, UNITS, NOW = {}, { rain = '', wind = '' }, nil
 local CODES = { [0] = 'CLEAR', [1] = 'MAINLY CLEAR', [2] = 'PARTLY CLOUDY', [3] = 'OVERCAST', [45] = 'FOG', [48] = 'FREEZING FOG',
     [51] = 'LIGHT DRIZZLE', [53] = 'DRIZZLE', [55] = 'HEAVY DRIZZLE', [56] = 'FREEZING DRIZZLE', [57] = 'FREEZING DRIZZLE',
     [61] = 'LIGHT RAIN', [63] = 'RAIN', [65] = 'HEAVY RAIN', [66] = 'FREEZING RAIN', [67] = 'FREEZING RAIN', [71] = 'LIGHT SNOW',
@@ -1064,9 +1126,127 @@ local function uv(x)
     local w = n < 3 and 'LOW' or n < 6 and 'MODERATE' or n < 8 and 'HIGH' or n < 11 and 'VERY HIGH' or 'EXTREME'
     return string.format('%.1f  %s', n, w)
 end
+local function labels(t) for j = 1, 7 do set('HCL' .. (j - 1), t[j] or '') end end
+local function compass(dir) local pts = { 'N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW' }; return pts[math.floor((dir % 360) / 45 + 0.5) % 8 + 1] end
+local function showCard(code, isDay)
+    for _, n in ipairs(KINDS) do SKIN:Bang('!HideMeterGroup', 'HDay' .. n) end
+    SKIN:Bang('!UpdateMeterGroup', 'DayCard'); SKIN:Bang('!ShowMeterGroup', 'DayCard')
+    SKIN:Bang('!ShowMeterGroup', 'HDay' .. kind(code, isDay)); SKIN:Bang('!Redraw')
+end
+
+-- wind dial: the pointer shows where the wind is blowing to (the bearing it comes from + 180); the ring lights clockwise for the
+-- speed from just before the pointer (full ring = 60 mph or 100 km/h). Both the lit and the dark part are translucent gradients in
+-- 15-degree sections; LIT and DARK give the opacity along each part (0 = its start, 1 = its end), measured from the reference
+local LIT = { { 0, 0.45 }, { 0.375, 0.81 }, { 0.46, 0.92 }, { 0.54, 0.91 }, { 1, 0.33 } }
+local DARK = { { 0, 0.08 }, { 0.5, 0.26 }, { 1, 0.08 } }
+local function along(tab, t)
+    for i = 2, #tab do
+        local a, b = tab[i - 1], tab[i]
+        if t <= b[1] then return a[2] + (b[2] - a[2]) * (t - a[1]) / (b[1] - a[1]) end
+    end
+    return tab[#tab][2]
+end
+local WD = { cx = @WDC@, cy = @WDC@, ring = { @WDR@ }, wedge = { @WDW@ }, sections = @WDS@, lead = @WDL@ }   -- from WIND_DIAL in slots3.py
+local function wxy(r, deg, sc) local a = math.rad(deg); return (WD.cx + r * math.sin(a)) * sc, (WD.cy - r * math.cos(a)) * sc end
+local function wpt(r, deg, sc) return string.format('%.1f,%.1f', wxy(r, deg, sc)) end
+function WindDial()
+    local f = NOW and NOW.f or {}
+    local w, from, g = tonumber(f[7] or ''), tonumber(f[8] or ''), tonumber(f[9] or '')
+    if not (w and from) or tonumber(SKIN:GetVariable('WindVisible', '1')) ~= 1 then SKIN:Bang('!HideMeterGroup', 'WindDial'); return end
+    -- the colour is WindColor (X2ui Settings > COLOURS); the dial sets its own opacities, so only R,G,B count. The small dots are
+    -- the accent colour; when the dial itself is that colour, the title colour (Phosphor), or else the light text colour (Graphite)
+    local function rgb(k) return (SKIN:GetVariable(k, ''):gsub('%s', ''):match('^%d+,%d+,%d+')) end
+    local col = rgb('WindColor') or '130,209,222'
+    set('WindRGB', col)
+    set('WindDot', (rgb('AccentColor') ~= col) and '#AccentColor#' or ((rgb('TitleColor') ~= col) and '#TitleColor#' or '#ValueColor#'))
+    local to = (from + 180) % 360
+    local sc = tonumber(SKIN:GetVariable('Scale', '1')) or 1
+    local full = (UNITS.wind == 'mph') and 60 or 100
+    local span = (w > 0) and math.max(15, math.min(360, w / full * 360)) or 0
+    local start = (to - WD.lead) % 360
+    local r1, r2 = WD.ring[1], WD.ring[2]
+    local n = 0
+    -- one part of the ring in 15-degree sections. Two translucent shapes that only touch leave a hairline where their smoothed
+    -- edges meet, so each section runs on under the next by just enough to cancel it (more the more opaque it is)
+    local function part(a0, len, tab)
+        local pos = 0
+        while pos < len - 0.05 and n < WD.sections do
+            local e = math.min(len, pos + 15)
+            local al = along(tab, (pos + e) / 2 / len)
+            local e2 = (e < len) and e + math.deg(math.min(1.5, al / (6 * (1 - al))) / (r2 * sc)) or e
+            local p0, p1 = a0 + pos, a0 + e2
+            set('WSec' .. n, wpt(r2, p0, sc) .. string.format(' | ArcTo %s,%.1f,%.1f,0,0,0', wpt(r2, p1, sc), r2 * sc, r2 * sc)
+                .. ' | LineTo ' .. wpt(r1, p1, sc) .. string.format(' | ArcTo %s,%.1f,%.1f,0,1,0 | ClosePath 1', wpt(r1, p0, sc), r1 * sc, r1 * sc))
+            set('WSecA' .. n, math.floor(al * 255 + 0.5))
+            n, pos = n + 1, e
+        end
+    end
+    local gap = (span > 0 and span < 358) and 1 or 0      -- the thin dark cut at both ends of the lit arc
+    part(start, span, LIT)
+    part(start + span + gap, 360 - span - 2 * gap, DARK)
+    for k = n, WD.sections - 1 do set('WSec' .. k, '0,0 | LineTo 0,0'); set('WSecA' .. k, 0) end
+    local b, t, half = WD.wedge[1], WD.wedge[2], WD.wedge[3]
+    -- the base follows the ring's inner edge: an arc back from the second base corner to the first
+    set('WWedge', wpt(b, to - half, sc) .. ' | LineTo ' .. wpt(t, to, sc) .. ' | LineTo ' .. wpt(b, to + half, sc)
+                  .. string.format(' | ArcTo %s,%.1f,%.1f,0,1,0 | ClosePath 1', wpt(b, to - half, sc), b * sc, b * sc))
+    if w <= 0 then set('WWedge', '0,0 | LineTo 0,0') end      -- calm: no direction to point in
+    local sx, sy = wxy(WD.ring[1] - 2.5, start, sc)
+    local ex, ey = wxy(WD.ring[1] - 2.5, start + span, sc)
+    set('WSx', string.format('%.1f', sx)); set('WSy', string.format('%.1f', sy))
+    set('WGx', string.format('%.1f', ex)); set('WGy', string.format('%.1f', ey))
+    local pts = { 'N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW' }
+    local c = pts[math.floor((from % 360) / 45 + 0.5) % 8 + 1]
+    local r = function(x) return string.format('%d', math.floor(x + 0.5)) end
+    set('WindTip', (w > 0) and ('Wind from the ' .. c .. ' (' .. r(from) .. '\194\176) at ' .. r(w) .. ' ' .. UNITS.wind .. (g and (', gusts ' .. r(g) .. ' ' .. UNITS.wind) or '')) or 'Calm')
+    SKIN:Bang('!ShowMeterGroup', 'WindDial'); SKIN:Bang('!UpdateMeterGroup', 'WindDial')
+end
+
+-- the wind button beside the radar colours button; the choice is kept
+function ToggleWind()
+    local v = (tonumber(SKIN:GetVariable('WindVisible', '1')) == 1) and 0 or 1
+    SKIN:Bang('!SetVariable', 'WindVisible', v)
+    SKIN:Bang('!WriteKeyValue', 'Variables', 'WindVisible', v, SKIN:ReplaceVariables('#@#WeatherVariables.inc'))
+    WindDial()
+    SKIN:Bang('!Redraw')
+end
+
+-- the current-conditions card (hover the current icon): the day card's frame with the current details
+local function ShowNow()
+    if not NOW then return end
+    local f, deg = NOW.f, SKIN:GetVariable('Deg', '')
+    local n = function(i) return tonumber(f[i] or '') end
+    local r = function(x) return x and string.format('%d', math.floor(x + 0.5)) or '--' end
+    local imperial = UNITS.wind == 'mph'
+    set('HCTitle', 'NOW  ' .. ((f[12] and f[12] ~= '') and ('UPDATED ' .. clock(f[12])) or ''))
+    set('HCTemp', r(tonumber(NOW.temp or '')) .. deg)
+    local cond = CODES[tonumber(NOW.code or '') or -1] or '--'
+    set('HCCond', n(5) and (cond .. '  \194\183  ' .. r(n(5)) .. '% CLOUD') or cond)
+    labels({ 'FEELS LIKE', 'HUMIDITY', 'PRECIP', 'WIND', 'PRESSURE', 'VISIBILITY', 'UV INDEX' })
+    set('HCFeel', n(1) and (r(n(1)) .. deg) or '--')
+    set('HCRain', n(2) and (r(n(2)) .. '%' .. (n(3) and ('  \194\183  DEW ' .. r(n(3)) .. deg) or '')) or '--')
+    -- the current precipitation is a sum over the service's own time step (15 minutes), not an hour
+    local mins = n(13) and math.floor(n(13) / 60 + 0.5)
+    local span = (mins == 60) and ' LAST HOUR' or (mins and (' LAST ' .. mins .. ' MIN') or '')
+    set('HCWind', n(4) and (string.format(UNITS.rain == 'in' and '%.2f' or '%.1f', n(4)) .. ' ' .. UNITS.rain .. span) or '--')
+    local w, d, g = n(7), n(8), n(9)
+    set('HCUV', w and (((d and w > 0) and (compass(d) .. ' ') or '') .. r(w) .. ' ' .. UNITS.wind .. (g and ('  \194\183  GUSTS ' .. r(g)) or '')) or '--')
+    local p = n(6)
+    set('HCRise', p and (imperial and string.format('%.2f INHG', p * 0.0295300) or string.format('%d HPA', math.floor(p + 0.5))) or '--')
+    local v = n(10)
+    if v then
+        local km = (NOW.vis == 'ft') and (v * 0.0003048) or (v / 1000)
+        set('HCSet', imperial and string.format('%.1f MI', km / 1.609344) or string.format('%.1f KM', km))
+    else set('HCSet', '--') end
+    set('HCDay', uv(f[11]))
+    showCard(NOW.code, NOW.day)
+end
+
 function ShowDay(i)
-    local f = INFO[tonumber(i or SKIN:GetVariable('HoverDay', '')) or -1]
+    local which = tonumber(i or SKIN:GetVariable('HoverDay', '')) or -2
+    if which == -1 then return ShowNow() end
+    local f = INFO[which]
     if not f then return end
+    labels({ 'FEELS LIKE', 'PRECIP', 'WIND', 'UV INDEX', 'SUNRISE', 'SUNSET', 'DAYLIGHT' })
     local r = function(x) local n = tonumber(x); return n and string.format('%d', math.floor(n + 0.5)) or '--' end
     local y, m, dd = (f[1] or ''):match('(%d+)%-(%d+)%-(%d+)')
     local title = '--'

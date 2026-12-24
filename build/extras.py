@@ -68,6 +68,11 @@ def setup():
             '-Dest "#SETTINGSPATH#Plugins" -Rainmeter "#PROGRAMPATH#Rainmeter.exe"',
             'State=Hide', 'OutputType=UTF8', 'UpdateDivider=-1', 'OnUpdateAction=[!CommandMeasure MeasurePlugins "Run"]',
             'IfMatch=ADDED', 'IfMatchAction=[!RefreshApp]', 'DynamicVariables=1')
+    # after a .rmskin install over an older X2UI: your own files back from Skins\@Backup (installer.py), once
+    ini.sec('MeasureRestore', 'Measure=Plugin', 'Plugin=RunCommand', 'Program=powershell.exe',
+            'Parameter=-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\\X2ui-Update.ps1" -Root "#ROOTCONFIGPATH#." -Restore',
+            'State=Hide', 'OutputType=UTF8', 'Timeout=60000', 'UpdateDivider=-1', 'OnUpdateAction=[!CommandMeasure MeasureSetup "BringBack()"]',
+            'FinishAction=[!CommandMeasure MeasureSetup "BroughtBack()"]')
     # header
     ini.sec('MeterTitle', 'Meter=String', 'MeterStyle=sTitle', 'Text=X2UI SETUP', f'X={S(18)}', f'Y={S(22)}', 'StringAlign=LeftCenter', f'FontSize={ui.pt(14)}',
             'InlinePattern2=^\\S+', 'InlineSetting2=Color | #TitleColor#', 'InlinePattern3=2', 'InlineSetting3=Color | #TitleColor#')
@@ -591,6 +596,21 @@ function Closed()
     f:close(); dropReturn()
 end
 
+-- The .rmskin leaves Rmskin.txt behind (installer.py): Rainmeter's installer has just moved the X2UI that was here to
+-- Skins\@Backup. X2ui-Update.ps1 -Restore brings your own files back from there and deletes the note; Setup loads again
+-- with them if there were any. While the note is still there it does not, so this cannot loop.
+local function justInstalled()
+    local f = io.open(SKIN:ReplaceVariables('#@#Rmskin.txt'), 'rb'); if not f then return false end
+    f:close(); return true
+end
+function BringBack()
+    if done then return end     -- Setup is about to reload to fit the screen, which would stop it halfway: the next load does it
+    if justInstalled() then SKIN:Bang('!CommandMeasure', 'MeasureRestore', 'Run') end
+end
+function BroughtBack()
+    if not done and not justInstalled() and str('MeasureRestore'):find('RESTORED', 1, true) then done = true; SKIN:Bang('!Refresh') end
+end
+
 function Initialize()
     -- Setup runs on its own: X2UI's other skins close (after a reinstall Rainmeter brings back the ones that were open), and
     -- the last step opens the chosen layout. Skins that are not X2UI's are left alone.
@@ -1061,19 +1081,25 @@ def history():
     v = []
     _, a = ui.button(ini, 'BtnPrev', 20, 44, '◀', '[!CommandMeasure MeasureHistory "Sensor(-1)"]', w=30); v.append(a)
     ini.sec('SensorName', 'Meter=String', 'MeterStyle=sValue', 'Text=#SensorName#', f'X={S(60)}', f'Y={S(59)}', 'StringAlign=LeftCenter', f'FontSize={ui.pt(14)}',
-            f'W={S(250)}', f'H={S(20)}', 'ClipString=1')
+            f'W={F("250+#SpareW#")}', f'H={S(20)}', 'ClipString=1')
     _, a = ui.button(ini, 'BtnNext', 318, 44, '▶', '[!CommandMeasure MeasureHistory "Sensor(1)"]', w=30); v.append(a)
     for i, (t, m) in enumerate((('1 H', 60), ('24 H', 1440))):
         _, a = ui.button(ini, f'BtnR{m}', 360 + i * 58, 44, t, f'[!CommandMeasure MeasureHistory "Range({m})"]', w=52); v.append(a)
         fix_key(ini, f'BtnR{m}Text', 'FontColor', f'[#BtnR{m}Col]'); v.append(f'BtnR{m}Col=#ChipOffText#')
     _, a = ui.button(ini, 'BtnExport', 478, 44, 'EXPORT', '["#@#History"]', w=93, lit=False); v.append(a)
-    ui.box(ini, 'GraphBox', 20, 86, 551, 360)
+    # the panel fills its size (elastic.fit, stretch): the graph takes the spare width and height, the buttons from BtnNext on
+    # keep to the right edge, the statistics to the bottom
+    for nm, x, w in (('BtnNext', 318, 30), ('BtnR60', 360, 52), ('BtnR1440', 418, 52), ('BtnExport', 478, 93)):
+        fix_key(ini, nm, 'X', F(f'{x}+#SpareW#')); fix_key(ini, nm + 'Text', 'X', F(f'{x + w / 2}+#SpareW#'))
+    ini.sec('GraphBox', 'Meter=Shape', f'X={S(20)}', f'Y={S(86)}',
+            f'Shape=Rectangle {S(.5)},{S(.5)},{F("550+#SpareW#")},{F("359+#SpareH#")},{S(4)} | Fill Color 0,0,0,1 | StrokeWidth {S(1)} | Stroke Color #BoxColor#',
+            'DynamicVariables=1')
     ini.sec('Graph', 'Meter=Shape', f'X={S(21)}', f'Y={S(87)}', 'Shape=Path Area | Fill Color #GraphDown#,46 | StrokeWidth 0',
             'Shape2=Path Line | Fill Color 0,0,0,0 | StrokeWidth (1.3*#Scale#) | Stroke Color #GraphDown# | StrokeLineJoin Round', 'Area=[#Area]', 'Line=[#Path]',
             'DynamicVariables=1')
     for i in range(3):
-        ini.sec(f'Axis{i}', 'Meter=String', 'MeterStyle=sLabel', f'Text=[#Axis{i}]', f'X={S(26)}', f'Y={S(92 + i * 170)}', f'FontSize={ui.pt(9)}')
-    ini.sec('Stats', 'Meter=String', 'MeterStyle=sText', 'Text=#Stats#', f'X={S(20)}', f'Y={S(470)}', 'StringAlign=LeftCenter', f'FontSize={ui.pt(12)}',
+        ini.sec(f'Axis{i}', 'Meter=String', 'MeterStyle=sLabel', f'Text=[#Axis{i}]', f'X={S(26)}', f'Y={F(f"{92 + i * 170}+{i / 2}*#SpareH#")}', f'FontSize={ui.pt(9)}')
+    ini.sec('Stats', 'Meter=String', 'MeterStyle=sText', 'Text=#Stats#', f'X={S(20)}', f'Y={F("470+#SpareH#")}', 'StringAlign=LeftCenter', f'FontSize={ui.pt(12)}',
             'InlinePattern2=(MIN|AVG|MAX)', 'InlineSetting2=Color | #LabelColor#')
     add_vars(ini, v + ['Area=0,0 | LineTo 0,0'])
     ini.write('Skins/History/History.ini')
@@ -1129,6 +1155,29 @@ local function set(k, v)
 end
 local function split(l) local t = {}; for c in (l .. ','):gmatch('([^,]*),') do t[#t + 1] = c end; return t end
 
+-- Readings that are not temperatures are left out (the CSV keeps them): a row where every sensor reads 0 (HWiNFO was not
+-- answering), and a dip of up to 3 minutes far below anything the sensor normally reads (a sensor that drops to 0 or -10 for a
+-- minute). Only dips below its normal floor count, so a real one-minute load spike is never dropped.
+local function clean(data)
+    local v = {}
+    for _, r in ipairs(data) do if r.v then v[#v + 1] = r.v end end
+    if #v < 30 then return end
+    table.sort(v)
+    local p10, p90 = v[math.max(1, math.floor(#v * 0.1))], v[math.floor(#v * 0.9)]
+    local floor = p10 - math.max(2, 1.5 * (p90 - p10))
+    if p10 > 15 then floor = math.max(floor, p10 / 2) end
+    local i = 1
+    while i <= #data do
+        if data[i].v and data[i].v < floor then
+            local j = i
+            while j < #data and data[j + 1].v and data[j + 1].v < floor do j = j + 1 end
+            if j - i < 3 then for k = i, j do data[k].v = nil end end
+            i = j
+        end
+        i = i + 1
+    end
+end
+
 local function rows()
     local out, names = {}, nil
     for d = 1, 0, -1 do
@@ -1143,18 +1192,23 @@ local function rows()
                     if hh then
                         local base = os.date('*t', os.time() - d * 86400)
                         local ts = os.time({ year = base.year, month = base.month, day = base.day, hour = tonumber(hh), min = tonumber(mm) })
-                        out[#out + 1] = { t = ts, v = tonumber(c[sensor + 1]) }
+                        local any = false
+                        for k = 2, #c do if (tonumber(c[k]) or 0) ~= 0 then any = true; break end end
+                        out[#out + 1] = { t = ts, v = any and tonumber(c[sensor + 1]) or nil }
                     end
                 end
             end
             f:close()
         end
     end
+    clean(out)
     return out, names
 end
 
+local function num(k) return tonumber(SKIN:ParseFormula(SKIN:ReplaceVariables('#' .. k .. '#'))) end
 local function draw()
     local data, names = rows()
+    GW, GH = 549 + (num('SpareW') or 0), 358 + (num('SpareH') or 0)      -- the graph fills the panel
     set('SensorName', ((names and names[sensor + 1]) or ('SENSOR ' .. sensor)):upper())
     local now, from = os.time(), os.time() - range * 60
     local pts, lo, hi, sum, n = {}, 1e9, -1e9, 0, 0
@@ -1164,10 +1218,12 @@ local function draw()
     if n < 2 then
         set('Path', '0,0 | LineTo 0,0'); set('Area', '0,0 | LineTo 0,0'); set('Stats', 'NOT ENOUGH DATA YET  ' .. SKIN:GetVariable('Dot') .. '  ONE POINT A MINUTE')
     else
-        local top, bot = hi + 2, math.max(0, lo - 2)
-        local sc = tonumber(SKIN:ParseFormula(SKIN:ReplaceVariables('#ZScale#'))) or tonumber(SKIN:ReplaceVariables('#Scale#')) or 1   -- History scales to fit its size
+        -- the scale always covers every point: a reading below zero (a delta sensor) lowers the floor instead of being drawn
+        -- below the graph and out of the panel (4.0.6 drew dips to -10 past the bottom of the window)
+        local top, bot = hi + 2, (lo >= 0) and math.max(0, lo - 2) or (lo - 2)
+        local sc = num('ZScale') or tonumber(SKIN:ReplaceVariables('#Scale#')) or 1   -- text and controls scale with the panel
         local function X(t) return string.format('%.1f', (t - from) / (now - from) * GW * sc) end
-        local function Y(v) return string.format('%.1f', (GH - (v - bot) / (top - bot) * GH) * sc) end
+        local function Y(v) return string.format('%.1f', math.max(0, math.min(GH, GH - (v - bot) / (top - bot) * GH)) * sc) end
         local p = { X(pts[1].t) .. ',' .. Y(pts[1].v) }
         for i = 2, #pts do p[#p + 1] = 'LineTo ' .. X(pts[i].t) .. ',' .. Y(pts[i].v) end
         set('Path', table.concat(p, ' | '))

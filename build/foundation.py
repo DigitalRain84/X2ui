@@ -5,7 +5,7 @@ from paths import ASSETS
 from rm import Ini, OUT, write_text
 
 SRC = ASSETS
-VERSION = '4.0.6'
+VERSION = '4.0.7'
 
 # ----------------------------------------------------------------------------- themes
 # Every colour the skins use. Names are semantic; the same keys exist in every theme.
@@ -45,7 +45,8 @@ KEYS = [
    ('BarZone4', 'Bar zone 4 (hot / alert)'),
    ('BarOff', 'Unlit bar segments'),
    ('GraphDown', 'Download / main graph line'),
-   ('GraphUp', 'Upload / second graph line')]),
+   ('GraphUp', 'Upload / second graph line'),
+   ('WindColor', 'Wind dial on the weather map')]),
  ('Alerts', [
    ('AlertColor', 'Critical alert popups'),
    ('AlarmColor', 'Alarm popups'),
@@ -63,7 +64,7 @@ THEMES = {
    'ControlColor': '105,222,239', 'ControlActive': '211,224,171', 'ChipOnFill': '30,35,40', 'ChipOnText': '211,224,171', 'ChipOffFill': '17,21,24',
    'ChipOffText': '63,71,76', 'ToggleOnColor': '86,170,181',
    'BarZone1': '50,65,72', 'BarZone2': '86,170,181', 'BarZone3': '233,248,189', 'BarZone4': '183,76,47', 'BarOff': '28,36,40',
-   'GraphDown': '130,209,222', 'GraphUp': '233,248,189',
+   'GraphDown': '130,209,222', 'GraphUp': '233,248,189', 'WindColor': '130,209,222',
    'AlertColor': '196,87,58', 'AlarmColor': '86,170,181', 'ReminderColor': '233,248,189'}),
  # 1: Patina (was Oxide Core), from the X2ui 2 palette (String Styles 1.inc): tan text 210,180,140, rust 183,76,47 units and titles, amber 234,163,0
  #    accents, brown 110,63,18 frame, neutral 40,40,40 buttons, the original temperature-bar zones
@@ -75,7 +76,7 @@ THEMES = {
    'ControlColor': '183,76,47', 'ControlActive': '220,126,36', 'ChipOnFill': '40,40,40', 'ChipOnText': '234,163,0', 'ChipOffFill': '24,24,24',
    'ChipOffText': '96,88,76', 'ToggleOnColor': '234,163,0',
    'BarZone1': '96,45,0', 'BarZone2': '158,124,0', 'BarZone3': '255,162,0', 'BarZone4': '255,53,0', 'BarOff': '36,32,28',
-   'GraphDown': '210,180,140', 'GraphUp': '234,163,0',
+   'GraphDown': '210,180,140', 'GraphUp': '234,163,0', 'WindColor': '210,180,140',
    'AlertColor': '183,76,47', 'AlarmColor': '234,163,0', 'ReminderColor': '210,180,140'}),
  # 3: Graphite (was Lunar Console), written from scratch: neutral greys with a single amber accent for anything that needs attention
  3: ('Graphite', {
@@ -86,7 +87,7 @@ THEMES = {
    'ControlColor': '200,200,204', 'ControlActive': '255,255,255', 'ChipOnFill': '34,34,36', 'ChipOnText': '232,232,236', 'ChipOffFill': '18,18,19',
    'ChipOffText': '70,70,74', 'ToggleOnColor': '184,132,26',
    'BarZone1': '56,56,60', 'BarZone2': '140,140,146', 'BarZone3': '210,210,214', 'BarZone4': '184,132,26', 'BarOff': '30,30,32',
-   'GraphDown': '200,200,204', 'GraphUp': '184,132,26',
+   'GraphDown': '200,200,204', 'GraphUp': '184,132,26', 'WindColor': '184,132,26',
    'AlertColor': '184,132,26', 'AlarmColor': '200,200,204', 'ReminderColor': '255,255,255'}),
  # 4: Phosphor: after a colour barcode of the first Matrix film, kept on the warm (olive / pale yellow) side of its greens, no
  #    mint or teal. The title word and the triangle's top bar share 207,255,20 (#CFFF14), a yellow-leaning neon green (as Legacy pairs its title and top bar).
@@ -100,7 +101,7 @@ THEMES = {
    'ControlColor': '150,160,124', 'ControlActive': '226,230,196', 'ChipOnFill': '32,36,28', 'ChipOnText': '214,220,160', 'ChipOffFill': '17,19,15',
    'ChipOffText': '88,94,72', 'ToggleOnColor': '207,255,20',
    'BarZone1': '62,70,50', 'BarZone2': '118,134,90', 'BarZone3': '190,196,140', 'BarZone4': '190,60,50', 'BarOff': '32,35,28',
-   'GraphDown': '160,176,110', 'GraphUp': '190,196,140',
+   'GraphDown': '160,176,110', 'GraphUp': '190,196,140', 'WindColor': '226,232,160',
    'AlertColor': '190,60,50', 'AlarmColor': '226,232,160', 'ReminderColor': '214,218,190'}),
 }
 
@@ -190,7 +191,7 @@ def write_variables():
       'MusicSpectrum=0', 'MusicSpecOff=1', 'MusicUpdate=1000', 'MusicDiv=1',
       '; Process Monitoring sort column: CPU, RAM, IO or GPU', 'ProcSort=CPU',
       '; Clock format for Master Control (Setup step 5 switches 12 / 24 h)',
-      'ClockFmt=%#I:%M', 'AmPmFmt=%p', 'Hour24=0',
+      'ClockFmt=%#I:%M', 'AmPmFmt=%p', 'Hour24=0', 'CalWeekStart=1',
       '; Setup progress (SetupDone=1 once the first launch has been made)',
       'SetupStep=1', 'SetupMode=AUTO', 'SetupMonitor=1', 'SetupPicks=', 'SetupDone=0', 'SetupDetected=0', 'BrowserPath=', 'ModuleChoice=',
       '; ---------- sounds ----------',
@@ -388,8 +389,15 @@ with ROWS reset to DEFAULT.
 ## Updates
 
 Release checks run against this repository. With **AUTO UPDATE** on, Master Control checks at load and every 12 hours
-and installs newer releases unattended. User data (sensor assignments, alarms, palettes, keys, location) is never
-overwritten; `Variables.inc` is merged, preserving existing values and adding only new keys.
+and installs newer releases unattended. User data (sensor assignments, alarms, events, palettes, keys, location, history,
+layout) is never overwritten; `Variables.inc` is merged, preserving existing values and adding only new keys. An upgrade
+through the `.rmskin` retains the same data: Setup restores it from the copy Rainmeter keeps in `Skins\\@Backup`.
+
+## Reporting a problem
+
+**X2ui Settings > REPORT ISSUE** opens a prefilled GitHub issue: component versions, hardware, display geometry, layout
+settings, loaded panels and assigned sensor names. Nothing is submitted automatically, and no location, key, path or
+account data is included.
 
 ## Themes
 

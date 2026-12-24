@@ -7,6 +7,7 @@ are the build's output; edit the Python here, not the files it writes.
 
 - Python 3.12 or later, with Pillow (`pip install Pillow`; it draws the resize cursors)
 - Lua 5.4 shared library, for the checks and tests (Ubuntu/Debian: `apt install liblua5.4-0`)
+- PowerShell 7 (`pwsh`), optional: the installer and report tests run the real scripts and are skipped without it
 
 ## Commands
 
@@ -31,6 +32,8 @@ the GitHub release text are both built from them.
 | `panels.py`, `cpugpu.py`, `crit.py`, `extras.py`, `slots*.py`, `bay.py`, `settings.py`, `mastercontrol.py` | One or more skins each |
 | `layout.py`, `userlayout.py`, `screen.py` | The layout deployer, the user layout layer and monitor detection |
 | `sensors.py` | HWiNFO sensor detection (`X2uiSensors.lua`) |
+| `installer.py` | The zip installer, the updater and the list of files no install may replace |
+| `report.py` | REPORT ISSUE: the script that fills in a GitHub issue |
 | `manual.py`, `manualsrc/manual.json` | The Manual skin and its text |
 | `assets/` | Inputs copied rather than generated: fonts, sounds, plugins, radar scripts, the base `X2uiPanels.lua` |
 | `lint.py`, `luacheck.py`, `ordercheck.py`, `varcheck.py`, `deepcheck.py`, `luasmoke.py` | Static checks and the script smoke test |

@@ -6,9 +6,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deepcheck.py')).read().split('def cfg_name')[0]
 src = src.replace("OUT = 'out/X2ui'", "OUT = %r" % os.environ.get('SMOKE_OUT', 'out/X2ui'))
 exec(src)
-import tempfile
-SCR = os.path.join(tempfile.gettempdir(), 'x2ui-smoke')
-shutil.rmtree(SCR, ignore_errors=True); shutil.copytree(OUT, SCR + '/X2ui')
+import atexit, tempfile
+SCR = tempfile.mkdtemp(prefix='x2ui-smoke-')       # a folder of its own, so two users or two runs never meet
+atexit.register(shutil.rmtree, SCR, ignore_errors=True)
+shutil.copytree(OUT, SCR + '/X2ui')
 os.makedirs(SCR + '/settings', exist_ok=True)
 
 

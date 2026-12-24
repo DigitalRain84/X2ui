@@ -4,3 +4,4 @@
 ;   yearly 12-24|Eve             every year
 ;   monthly 18|Payday            every month on that day
 ;   weekly Fri|Pizza             every week on that day
+;   biweekly 2026-12-26|Payday   every other week, counted from that date

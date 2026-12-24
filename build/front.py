@@ -1,4 +1,4 @@
-"""Slot skins (News, Weather, Clock ...) come to the front when they open and when the pointer moves onto them.
+r"""Slot skins (News, Weather, Clock ...) come to the front when they open and when the pointer moves onto them.
 !ZPos 1 then !ZPos 0: going topmost and back to normal leaves the window above every other normal window
 (!ZPos 0 alone does nothing to a window that is already normal).
 

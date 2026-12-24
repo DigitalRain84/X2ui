@@ -11,6 +11,8 @@ Builds nothing itself: run build.py first. Copies out/X2ui to release/X2ui, then
 """
 import os, re, shutil, struct, sys, zipfile
 
+import installer
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out', 'X2ui')
 REL = os.path.join(HERE, 'release')
@@ -73,10 +75,6 @@ def private_values():
     return vals
 
 
-KEEP_VARS = ['@Resources\\Variables.inc', '@Resources\\WeatherVariables.inc', '@Resources\\UserSensorInput.inc', '@Resources\\Alarms.inc',
-             'Skins\\Quick Launch\\Apps.inc', 'Skins\\Weather\\RainViewer\\IPLocation.inc', 'Skins\\Drives\\DriveTypes.inc', 'Skins\\News\\Feeds.inc']
-
-
 def main():
     if not os.path.isdir(OUT):
         sys.exit('run build.py first')
@@ -91,6 +89,13 @@ def main():
             shutil.rmtree(p)
         elif os.path.exists(p):
             os.remove(p)
+
+    # the files the installers keep are the ones that ship: a wrong path in installer.py would let an update replace a user's file
+    ships = {os.path.relpath(os.path.join(r, f), DST).replace(os.sep, '\\') for r, _, fs in os.walk(DST) for f in fs}
+    wrong = [f for f in installer.KEEP + installer.RMSKIN_VARS if f not in ships and f not in installer.NOT_SHIPPED]
+    wrong += [f for f in installer.MADE + installer.NOT_SHIPPED + [installer.RMSKIN_MARK] if f in ships]
+    if wrong:
+        sys.exit('installer.py does not match the package: ' + ', '.join(wrong))
 
     # ---- first-run defaults
     # sensors: Setup's import fills these from HWiNFO. Counts back to the skins' own default (0); board-specific voltage
@@ -162,9 +167,11 @@ def main():
     ini = ('[rmskin]\r\nName=X2ui\r\nAuthor=DigitalRain84\r\nVersion=' + ver + '\r\nMinimumRainmeter=4.5.0.0\r\nMinimumWindows=10.0\r\n'
            'LoadType=Skin\r\nLoad=X2ui\\Skins\\Setup\\Setup.ini\r\n'
            # installing over an older copy keeps the user's settings in these files (keys the new files still have)
-           'VariableFiles=' + ' | '.join('X2ui\\' + f for f in KEEP_VARS) + '\r\n')
+           'VariableFiles=' + ' | '.join('X2ui\\' + f for f in installer.RMSKIN_VARS) + '\r\n')
     with zipfile.ZipFile(rp, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('RMSKIN.ini', ini)
+        # tells Setup that Rainmeter's installer put this copy here: it then brings the user's files back from Skins\@Backup
+        z.writestr('Skins/X2ui/' + installer.RMSKIN_MARK.replace('\\', '/'), installer.RMSKIN_NOTE)
         for r, _, fs in os.walk(DST):
             for f in fs:
                 p = os.path.join(r, f)

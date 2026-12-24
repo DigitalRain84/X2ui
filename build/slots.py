@@ -542,8 +542,14 @@ local function checkAlarms(t)
 end
 
 -- Events.txt (the Calendar writes it): "YYYY-MM-DD HH:MM|Title", and repeating ones with a time:
--- "weekly Fri 18:00|Title", "monthly 18 09:00|Title", "yearly 12-24 19:00|Title". Entries without a time don't remind.
+-- "weekly Fri 18:00|Title", "biweekly 2026-12-26 09:00|Title", "monthly 18 09:00|Title", "yearly 12-24 19:00|Title".
+-- Entries without a time don't remind.
 local WDAY = { sun = 1, mon = 2, tue = 3, wed = 4, thu = 5, fri = 6, sat = 7 }
+-- a day number that counts whole days, from the date alone (CalendarView.lua has the same one)
+local function dayNo(y, m, d)
+    if m <= 2 then y, m = y - 1, m + 12 end
+    return 365 * y + math.floor(y / 4) - math.floor(y / 100) + math.floor(y / 400) + math.floor((153 * (m - 3) + 2) / 5) + d
+end
 
 -- when (os.time) does this line happen today or tomorrow? (tomorrow matters when the lead time crosses midnight)
 local function occurrences(line)
@@ -562,6 +568,13 @@ local function occurrences(line)
         local base = os.date('*t', os.time() + off * 86400)
         local hit = false
         if kind == 'weekly' then hit = WDAY[a1:sub(1, 3):lower()] == base.wday
+        elseif kind == 'biweekly' then
+            -- every 14 days from the date in the entry ("biweekly 2026-12-26 09:00|Payday")
+            local by, bm, bd = a1:match('^(%d%d%d%d)%-(%d%d)%-(%d%d)$')
+            if by then
+                local d0, d1 = dayNo(tonumber(by), tonumber(bm), tonumber(bd)), dayNo(base.year, base.month, base.day)
+                hit = d1 >= d0 and (d1 - d0) % 14 == 0
+            end
         elseif kind == 'monthly' then hit = tonumber(a1) == base.day
         elseif kind == 'yearly' then
             local ym, yd = a1:match('^(%d%d?)%-(%d%d?)$')

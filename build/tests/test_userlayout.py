@@ -15,7 +15,8 @@ local function wini(entries)
 end
 -- a tiny WriteKeyValue
 local function wkv(file,k,v)
-  local f=io.open(file,'r'); local t=f and f:read('*a') or '[Variables]\n'; if f then f:close() end
+  local f=io.open(file,'r'); if not f then return end  -- like Rainmeter: a missing file is not created
+  local t=f:read('*a'); f:close()
   if t:find('\n'..k..'=[^\n]*') then t=t:gsub('\n'..k..'=[^\n]*','\n'..k..'='..v) else t=t..k..'='..v..'\n' end
   f=io.open(file,'w'); f:write(t); f:close()
 end

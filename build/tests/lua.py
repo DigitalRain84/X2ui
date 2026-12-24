@@ -26,6 +26,14 @@ def run(code):
     return msg
 
 
+def script(name, folder):
+    """a UTF-8 copy of a built script, for dofile() from a test; returns its path"""
+    b = open(os.path.join(OUT, '@Resources', 'Scripts', name), 'rb').read()
+    p = os.path.join(folder, name).replace('\\', '/')
+    open(p, 'w', encoding='utf-8', newline='').write(b.decode('utf-16') if b[:2] == b'\xff\xfe' else b.decode('utf-8-sig'))
+    return p
+
+
 def lstr(s):
     """a Lua long-bracket string literal for any text"""
     n = 0
