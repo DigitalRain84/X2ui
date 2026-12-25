@@ -3,8 +3,12 @@ r"""REPORT ISSUE (X2ui Settings): X2ui-Report.ps1 collects what a bug report nee
 The issue text travels in the link, so its length matters. For somebody who is not signed in, GitHub wraps the whole link,
 encoded once more, in its sign-in address: up to 6127 characters of that work, from 6192 its sign-in page answers with an error,
 and from about 7800 it drops the text (measured December 2026). The script measures that longer form, keeps it under 5700 and
-leaves sensor names out from the end of the list until it fits. The link goes through a small local page because Windows
-refuses to open very long links directly."""
+leaves out the oldest log lines and the last sensor names until it fits. The link goes through a small local page because
+Windows refuses to open very long links directly.
+
+Rainmeter's log: with Log to file on, Rainmeter.log holds everything since Rainmeter started (it is emptied at every start).
+Without it Rainmeter only keeps its last lines in memory (20 in 4.5, 50 in 5.0) and shows them in its log window, so the list in
+that window is read, the way a screen reader does it. Errors in a Lua script carry no panel name in 4.5, only the script's."""
 from rm import write_text
 import extras
 
@@ -20,8 +24,10 @@ SENSORS = [   # (heading, UserSensorInput.inc keys), the most useful first: a re
 REPORT_PS1 = r'''# X2ui-Report.ps1 (X2UI 4): REPORT ISSUE in X2ui Settings. Opens a new GitHub issue in your browser with your setup filled in.
 # Nothing is sent until you submit the issue on GitHub, and everything collected is in its text, to check or remove first.
 #   Collected: the versions of X2UI, Rainmeter, HWiNFO and Windows; CPU and GPU; screens; X2UI's theme and layout settings; the
-#              open X2UI panels with their size and position; the names of the sensors the panels use
-#   Left out:  location, keys, feeds, calendar, apps, file paths, the names of the PC and the user
+#              open X2UI panels with their size and position; the names of the sensors the panels use; X2UI's errors and
+#              warnings from Rainmeter's log (its log window opens for a moment if Log to file is off)
+#   Left out:  location, keys, feeds, calendar, apps, web addresses, file paths, the names of the PC and the user. The files that
+#              hold them are read here only to take them out of the log lines
 # Prints OPENED or FAILED.
 param([Parameter(Mandatory = $true)][string]$Root, [string]$Settings = '', [string]$Rainmeter = '', [string]$Screens = '')
 $ErrorActionPreference = 'SilentlyContinue'
@@ -69,8 +75,9 @@ function Add-Panel {
     if ("$($script:x)$($script:y)") { $t += " at $($script:x),$($script:y)" }
     $script:panels += $t
 }
-if ($Settings) {
-    foreach ($l in Get-Content -LiteralPath (Join-Path $Settings 'Rainmeter.ini')) {
+$rini = @(); if ($Settings) { $rini = @(Get-Content -LiteralPath (Join-Path $Settings 'Rainmeter.ini')) }
+if ($rini.Count) {
+    foreach ($l in $rini) {
         if ($l -match '^\s*\[(.+)\]\s*$') {
             Add-Panel
             $s = $Matches[1]; $on = $false; $x = ''; $y = ''
@@ -105,14 +112,126 @@ foreach ($g in @(
 --SENSORS--
 )) { $n = Get-Names $g[1]; if ($n) { $sensors.Add("- **$($g[0]):** $n") } }
 
+# ---------- Rainmeter's log, newest line first: @(level, time, source, message)
+$from = ''; $seen = 0
+function Read-LogFile([string]$path) {
+    try {
+        # Rainmeter keeps writing to it; the last 2 MB are plenty
+        $f = New-Object IO.FileStream($path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]'ReadWrite, Delete')
+        if ($f.Length -gt 2MB) { [void]$f.Seek(-2MB, [IO.SeekOrigin]::End) }
+        $r = New-Object IO.StreamReader($f, [Text.Encoding]::UTF8)
+        $text = $r.ReadToEnd(); $r.Dispose()
+    } catch { return }
+    $script:from = 'file'
+    $m = [regex]::Matches($text, '(?m)^(ERRO|WARN) \((\d\d:\d\d:\d\d)[^)]*\) (.*?): ([^\r\n]*)')
+    for ($i = $m.Count - 1; $i -ge [math]::Max(0, $m.Count - 3000); $i--) { $g = $m[$i].Groups; , @($g[1].Value, $g[2].Value, $g[3].Value, $g[4].Value) }
+}
+# Rainmeter's log window, through the interface Windows has for screen readers: the first $max rows of its list, each as level,
+# time, source, message. As a grid, or, if Windows does not offer it as one, from the texts inside each row.
+$clock = '^\d\d:\d\d:\d\d'
+function Get-ListRows($list, [int]$max) {
+    $p = $null
+    if ($list.TryGetCurrentPattern([Windows.Automation.GridPattern]::Pattern, [ref]$p) -and $p.Current.ColumnCount -ge 4) {
+        $n = [math]::Min($p.Current.RowCount, $max)
+        for ($r = 0; $r -lt $n; $r++) { , @(foreach ($k in 0..3) { "$($p.GetItem($r, $k).Current.Name)" }) }
+        return
+    }
+    $any = [Windows.Automation.Condition]::TrueCondition; $children = [Windows.Automation.TreeScope]::Children; $n = 0
+    foreach ($e in $list.FindAll($children, $any)) {
+        $c = @(foreach ($k in $e.FindAll($children, $any)) { "$($k.Current.Name)" })
+        for ($i = 1; $i -lt $c.Count - 2; $i++) { if ($c[$i] -match $clock) { , @($c[($i - 1)..($i + 2)]); $n++; break } }
+        if ($n -ge $max) { break }
+    }
+}
+# The window is closed again unless it was open before; if it cannot be read it stays, to copy from.
+function Read-LogWindow {
+    $window = $null; $open = @()
+    try {
+        Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes -ErrorAction Stop
+        $A = [Windows.Automation.AutomationElement]; $children = [Windows.Automation.TreeScope]::Children
+        $session = (Get-Process -Id $PID).SessionId
+        $id = [int](Get-Process -Name Rainmeter | Where-Object { $_.SessionId -eq $session } | Select-Object -First 1).Id
+        $mine = New-Object Windows.Automation.PropertyCondition($A::ProcessIdProperty, $id)
+        $dialog = New-Object Windows.Automation.PropertyCondition($A::ClassNameProperty, '#32770')
+        $dialog = New-Object Windows.Automation.AndCondition($mine, $dialog)
+        $list = New-Object Windows.Automation.PropertyCondition($A::ClassNameProperty, 'SysListView32')
+        $open = @(foreach ($w in $A::RootElement.FindAll($children, $dialog)) { $w.Current.NativeWindowHandle })
+        & $Rainmeter '!About' 'Log'
+        for ($i = 0; $i -lt 30 -and -not $window; $i++) {
+            Start-Sleep -Milliseconds 100
+            foreach ($w in $A::RootElement.FindAll($children, $dialog)) {
+                $l = $w.FindFirst([Windows.Automation.TreeScope]::Descendants, $list); if (-not $l) { continue }
+                # other Rainmeter windows have lists too: the log's second column is a time
+                $first = @(Get-ListRows $l 1)
+                if ($first.Count -and $first[0][1] -match $clock) { $window = $w; break }
+            }
+        }
+        if (-not $window) { return }
+        foreach ($c in @(Get-ListRows $l 200)) {
+            $script:seen++; $script:from = 'window'
+            , @($c[0], ($c[1] -replace '\..*$', ''), $c[2], $c[3])
+        }
+    } catch { } finally {
+        if ($window) { try { if ($open -notcontains $window.Current.NativeWindowHandle) { $window.GetCurrentPattern([Windows.Automation.WindowPattern]::Pattern).Close() } } catch { } }
+    }
+}
+$rows = @(); if ($rini -match '^\s*Logging\s*=\s*1\s*$') { $rows = @(Read-LogFile (Join-Path $Settings 'Rainmeter.log')) }
+if (-not $from) { $rows = @(Read-LogWindow) }
+
+# what a log line may not carry: the user's own entries, and everything that looks like an address, a path or a place
+$name = Split-Path -Leaf $Root
+$names = @($env:USERNAME, $env:COMPUTERNAME, $env:USERDOMAIN)
+$hide = $names + $v['PingHost'], $v['BrowserPath']
+foreach ($f in '@Resources\WeatherVariables.inc', 'Skins\Weather\RainViewer\IPLocation.inc', 'Skins\News\Feeds.inc') { $hide += (Read-Inc $f).Values }
+$apps = Read-Inc 'Skins\Quick Launch\Apps.inc'
+$hide += foreach ($k in $apps.Keys) { if ($k -match '^QL\d+(Name|Path)$') { $apps[$k] } }
+$hide += foreach ($l in Get-Content -LiteralPath (Join-Path $Root '@Resources\Calendar\Events.txt') -Encoding UTF8) { ($l -split '\|', 2)[1] }
+$hide = @($hide | ForEach-Object { "$_".Trim() } | Where-Object { $_.Length -ge 4 -or ($_.Length -ge 2 -and $names -contains $_) } | Select-Object -Unique | Sort-Object -Property Length -Descending)
+function Hide-Private([string]$s) {
+    $s = [regex]::Replace($s, '(?i)[a-z]:[\\/][^"<>|*?]*?[\\/]' + [regex]::Escape($name) + '[\\/]', '')     # X2UI's own files: from its folder on
+    $s = [regex]::Replace($s, '(?i)\b[a-z][a-z0-9+.-]*://[^\s"<>|]*|[\w.+-]+@[\w-]+\.[\w.-]+', '(address)')
+    $s = [regex]::Replace($s, '(?i)(?<![a-z])[a-z]:[\\/][^"<>|*?]*|\\\\[\w.$-]+\\[^"<>|*?]*', '(path)')
+    $s = [regex]::Replace($s, '(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\d.])', '(IP)')
+    $s = [regex]::Replace($s, '-?\d{1,3}\.\d{4,}', '(number)')
+    foreach ($w in $hide) { $s = [regex]::Replace($s, '(?i)(?<!\w)' + [regex]::Escape($w) + '(?!\w)', '***') }
+    $s = ($s -replace '[\x00-\x1f]+', ' ').Replace('`', "'").Trim()
+    if ($s.Length -gt 200) { $s = $s.Substring(0, 197) + '...' }
+    $s
+}
+$scripts = @(Get-ChildItem -LiteralPath $Root -Recurse -Filter *.lua | ForEach-Object { $_.Name })
+$found = New-Object System.Collections.Generic.List[string]; $times = @{}
+foreach ($r in $rows) {
+    $level, $time, $src, $msg = $r
+    if ($level -match '^(Notice|Debug)' -or $msg -match '^(Refreshing|Deactivating) skin') { continue }
+    # a line without a source: one of our scripts, a line that names X2UI, or an error of Rainmeter's own that names no other skin
+    $ours = if ($src) { $src.StartsWith("$name\", [StringComparison]::OrdinalIgnoreCase) }
+            elseif ($msg -match '([^\\/:]+\.lua):\d+') { $scripts -contains $Matches[1].Trim() }
+            else { $msg -match ('(?<!\w)' + [regex]::Escape($name) + '\\') -or ($msg -notmatch '\\' -and $level -match '^(Err|Warn)') }
+    if (-not $ours) { continue }
+    $where = $src -replace '^.*\\', '' -replace '\s+-\s+\[', ' ['
+    $key = "$where $(Hide-Private $msg)".Trim()
+    if ($times.ContainsKey($key)) { $times[$key][1]++; continue }
+    if ($found.Count -ge 15) { continue }
+    $times[$key] = @("$(switch -Wildcard ($level) { 'Err*' { 'ERRO' } 'Warn*' { 'WARN' } default { $level } }) $time", 1); $found.Add($key)
+}
+$log = New-Object System.Collections.Generic.List[string]
+for ($i = $found.Count - 1; $i -ge 0; $i--) { $t = $times[$found[$i]]; $log.Add("$($t[0]) $($found[$i])$(if ($t[1] -gt 1) { " (x$($t[1]))" })") }
+$span = if ($from -eq 'file') { 'since Rainmeter started' } else { "among the last $seen lines of Rainmeter's log" }
+$about = if (-not $from) { "It could not be read here. Copy the lines that name $name from Rainmeter's log window into this section." }
+         elseif ($log.Count) { "X2UI's errors and warnings $span, newest last. Report made at $(Get-Date -Format 'HH:mm:ss')." }
+         elseif ($from -eq 'file') { "No errors or warnings from X2UI $span." }
+         else { "No errors or warnings from X2UI $span. To keep them all, turn on Log to file in Rainmeter's settings, make the problem happen and use REPORT ISSUE again." }
+
 # ---------- the issue
 $head = @(
     '## What happened?', '', '', '',
     '## What did you expect to happen?', '', '', '',
     '## Steps to reproduce', '', '1. ', '',
     'Does it happen every time? ', '',
-    '## Screenshots and log', '',
-    'Drop screenshots here. For errors, also the Rainmeter log: tray icon, About, Log.', '', '',
+    '## Screenshots', '',
+    'Drop screenshots here.', '', '',
+    '## Rainmeter log', '')
+$setup = @('',
     '## Setup', '',
     'Filled in by X2ui Settings > REPORT ISSUE. Remove anything you would rather not share.', '',
     "- **X2UI:** $x2", "- **Rainmeter:** $rm", "- **HWiNFO64:** $hw", "- **Windows:** $win", "- **CPU:** $cpu", "- **GPU:** $gpu", "- **Screens:** $Screens",
@@ -124,13 +243,18 @@ function Encode([string]$s) {
     $s = [uri]::EscapeDataString($s).Replace('(', '%28').Replace(')', '%29').Replace('*', '%2A').Replace("'", '%27').Replace('!', '%21')
     $s.Replace('%20', '+').Replace('%2C', ',').Replace('%3A', ':').Replace('%2F', '/').Replace('%3B', ';')
 }
-$cut = 0
+$cut = 0; $gone = 0
 while ($true) {
-    $body = ($head + $sensors.ToArray() + @(if ($cut) { "- ($cut more left out to keep the link short)" })) -join "`n"
+    $lines = @($about); if ($gone) { $lines += "$gone older left out to keep the link short." }
+    if ($log.Count) { $lines += @('```') + $log.ToArray() + @('```') }
+    $body = ($head + $lines + $setup + $sensors.ToArray() + @(if ($cut) { "- ($cut more left out to keep the link short)" })) -join "`n"
     $url = "https://github.com/$repo/issues/new?title=$(Encode '[BUG] ')&body=$(Encode $body)"
     # signed out, GitHub carries the link through its sign-in page, encoded once more: that fails from about 6200 characters
-    if ([uri]::EscapeDataString($url).Length -le 5600 -or -not $sensors.Count) { break }
-    $sensors.RemoveAt($sensors.Count - 1); $cut++
+    if ([uri]::EscapeDataString($url).Length -le 5600) { break }
+    # eight log lines and the first two sensor lists (temperatures, fans) go last
+    if ($log.Count -gt 8 -or ($log.Count -and $sensors.Count -le 2)) { $log.RemoveAt(0); $gone++ }
+    elseif ($sensors.Count) { $sensors.RemoveAt($sensors.Count - 1); $cut++ }
+    else { break }
 }
 
 # a small local page that goes straight on to GitHub: Windows refuses to open links this long itself

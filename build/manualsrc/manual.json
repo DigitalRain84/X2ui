@@ -659,7 +659,11 @@
    ],
    [
     "li",
-    "**LATENCY** (panels 800 or more wide): the current ping, graphed like DOWN and UP, with jitter and packet loss over the last 150 pings (5 minutes) under it. `TIMEOUT` shows while the ping host does not answer."
+    "**LATENCY** (panels 800 or more wide): the current ping, graphed like DOWN and UP, with jitter and packet loss over the last 150 pings (5 minutes) under it. `TIMEOUT` shows while the ping host does not answer, here and in the PING cell of a narrow panel."
+   ],
+   [
+    "li",
+    "**Without a connection**, DOWN and UP take the theme's second primary colour, and readings that need an adapter show `--`. The WAN IP and the link speed are read again as soon as the connection returns."
    ],
    [
     "li",
@@ -1127,7 +1131,11 @@
    ],
    [
     "p",
-    "`REPORT ISSUE` opens a new GitHub issue in your browser with your setup already filled in: the versions of X2UI, Rainmeter, HWiNFO and Windows, your CPU and GPU, screens and scaling, X2UI's layout settings, the open panels with their size and position, and the names of the sensors in use. Describe the problem, add a screenshot and submit it. Nothing is sent before that, and you can remove any line first. Your location, keys, feeds, calendar, apps, file paths and user name are not included."
+    "`REPORT ISSUE` closes X2ui Settings and opens a new GitHub issue in your browser with your setup already filled in: the versions of X2UI, Rainmeter, HWiNFO and Windows, your CPU and GPU, screens and scaling, X2UI's layout settings, the open panels with their size and position, the names of the sensors in use, and X2UI's errors and warnings from the Rainmeter log. Describe the problem, add a screenshot and submit it. Nothing is sent before that, and you can remove any line first. Your location, keys, feeds, calendar, apps, web addresses, file paths and user name are not included."
+   ],
+   [
+    "p",
+    "Rainmeter normally keeps only its last 20 to 50 log lines, so its log window opens for a moment while they are read. For a problem that is hard to catch, turn on Log to file in Rainmeter's settings, make the problem happen, then use `REPORT ISSUE`: the log then covers everything since Rainmeter started."
    ]
   ]
  },
@@ -1295,7 +1303,7 @@
    ],
    [
     "row",
-    "Something else is wrong | X2ui Settings > `REPORT ISSUE` opens a GitHub issue with your setup filled in."
+    "Something else is wrong | X2ui Settings > `REPORT ISSUE` opens a GitHub issue with your setup and X2UI's log lines filled in."
    ]
   ]
  },

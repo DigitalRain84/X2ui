@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" alt="X2UI telemetry dashboard" width="100%"></p>
 
-# X2UI 4.0.7
+# X2UI 4.0.8
 
 X2UI is a comprehensive desktop operations suite that leverages Rainmeter as its GUI, Lua and PowerShell for its underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully customizable, real-time monitoring and control environment with a dynamically rendered interface. It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 formats, with nearly every panel offering additional manual resizing.
 
@@ -50,10 +50,10 @@ Weather with radar, Music, Critical Monitoring alert configuration and X2ui Sett
 
 ## Installation
 
-**`.rmskin`:** Run `X2ui-4.0.7.rmskin` from the [latest release](../../releases/latest).
+**`.rmskin`:** Run `X2ui-4.0.8.rmskin` from the [latest release](../../releases/latest).
 The required plugins are bundled, and Setup launches on completion.
 
-**Zip:** Extract `X2ui-4.0.7.zip` and run `X2ui\Install-X2ui.ps1` with PowerShell. It deploys to the Rainmeter
+**Zip:** Extract `X2ui-4.0.8.zip` and run `X2ui\Install-X2ui.ps1` with PowerShell. It deploys to the Rainmeter
 Skins directory, upgrades existing installs in place and preserves user configuration.
 
 Setup handles configuration end to end; no `.ini` editing is required:
@@ -105,8 +105,8 @@ through the `.rmskin` retains the same data: Setup restores it from the copy Rai
 ## Reporting a problem
 
 **X2ui Settings > REPORT ISSUE** opens a prefilled GitHub issue: component versions, hardware, display geometry, layout
-settings, loaded panels and assigned sensor names. Nothing is submitted automatically, and no location, key, path or
-account data is included.
+settings, loaded panels, assigned sensor names, and the suite's errors and warnings from the Rainmeter log. Nothing is
+submitted automatically, and no location, key, address, path or account data is included.
 
 ## Themes
 

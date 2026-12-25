@@ -1257,26 +1257,29 @@ def network():
     ini.sec('MeasureNetFmt', 'Measure=Script', 'ScriptFile=#@#Scripts\\NetFormat.lua',
             comment='speeds and peaks scaled to the right unit (KBIT/S, MBIT/S, GBIT/S or KB/S, MB/S, GB/S), graph span')
     si = lambda name, t, *x: ini.sec(name, 'Measure=Plugin', 'Plugin=SysInfo', f'SysInfoType={t}', 'SysInfoData=Best', 'UpdateDivider=5', *x)
+    # with no adapter, SysInfo has no text and Rainmeter shows its number, 0: the header is left blank and the cells read --
+    none = ['RegExpSubstitute=1', 'Substitute="^0?$":"--"']
     si('MeasureAdapter', 'ADAPTER_DESCRIPTION', 'RegExpSubstitute=1',
-       'Substitute="(?i)\\s*(family controller|controller|network connection|adapter|\\(R\\)|\\(TM\\))":"","\\s+":" "')
-    si('MeasureType', 'ADAPTER_TYPE')
+       'Substitute="(?i)\\s*(family controller|controller|network connection|adapter|\\(R\\)|\\(TM\\))":"","\\s+":" ","^0$":""')
+    si('MeasureType', 'ADAPTER_TYPE', *none)
     si('MeasureLAN', 'LAN_CONNECTIVITY', 'Substitute="-1":"DISCONNECTED","1":"CONNECTED"')
-    # no internet: the speeds, graphs and arrows change from the graph colours to the theme's primary 2 until it is back
-    si('MeasureNet', 'INTERNET_CONNECTIVITY', 'Substitute="-1":"DISCONNECTED","1":"CONNECTED"', 'IfMatch=DISCONNECTED',
-       'IfMatchAction=[!SetVariable NetDownCol "#ThemePrimary2#"][!SetVariable NetUpCol "#ThemePrimary2#"][!UpdateMeter *][!Redraw]',
-       'IfNotMatchAction=[!SetVariable NetDownCol "#GraphDown#"][!SetVariable NetUpCol "#GraphUp#"][!UpdateMeter *][!Redraw]')
-    si('MeasureMask', 'NET_MASK')
-    si('MeasureIP', 'IP_ADDRESS')
-    ini.sec('MeasureDNS', 'Measure=Plugin', 'Plugin=SysInfo', 'SysInfoType=DNS_SERVER', 'UpdateDivider=30')
+    # no internet: the speeds, graphs and arrows change from the graph colours to the theme's primary 2 until it is back. The WAN
+    # address is cleared, and looked up again as soon as the connection returns (its own lookup is every 80 minutes). The test
+    # is on the number (1 or -1): IfMatch sees no text here, Substitute or not, so up to 4.0.7 this never happened
+    si('MeasureNet', 'INTERNET_CONNECTIVITY', 'Substitute="-1":"DISCONNECTED","1":"CONNECTED"', 'IfCondition=MeasureNet < 0',
+       'IfTrueAction=[!SetVariable NetDownCol "#ThemePrimary2#"][!SetVariable NetUpCol "#ThemePrimary2#"][!CommandMeasure MeasureWAN "Reset"][!UpdateMeasure MeasureDNS][!UpdateMeter *][!Redraw]',
+       'IfFalseAction=[!SetVariable NetDownCol "#GraphDown#"][!SetVariable NetUpCol "#GraphUp#"][!CommandMeasure MeasureWAN "Update"][!UpdateMeasure MeasureDNS][!UpdateMeter *][!Redraw]')
+    si('MeasureMask', 'NET_MASK', *none)
+    si('MeasureIP', 'IP_ADDRESS', *none)
+    ini.sec('MeasureDNS', 'Measure=Plugin', 'Plugin=SysInfo', 'SysInfoType=DNS_SERVER', 'UpdateDivider=30', *none)
     ini.sec('MeasureWAN', 'Measure=WebParser', 'URL=https://api.ipify.org', 'RegExp=(?siU)^(.*)$', 'StringIndex=1', 'UpdateRate=2400',
-            'Substitute="":"-"')
+            'Substitute="":"--"')
     ini.sec('MeasureWANMasked', 'Measure=String', 'String=[MeasureWAN]', 'DynamicVariables=1', 'UpdateDivider=1', 'RegExpSubstitute=1',
             'Substitute="\\d":"•"')
     # a ping every update (2 s): LATENCY's reading, graph, jitter and loss (NetFormat.lua); a lost ping returns TimeoutValue
     ini.sec('MeasurePing', 'Measure=Plugin', 'Plugin=PingPlugin', 'DestAddress=#PingHost#', 'UpdateRate=1', 'Timeout=1800', 'TimeoutValue=-1')
-    ini.sec('MeasurePingMs', 'Measure=Calc', 'Formula=Max(MeasurePing, 0)', 'UpdateDivider=1')
     ini.sec('MeasurePingGraph', 'Measure=Calc', 'Formula=Max(MeasurePing, 0)', 'UpdateDivider=#NetGraphDiv#', comment='the LATENCY graph: a sample with the speed graphs')
-    si('MeasureGateway', 'GATEWAY_ADDRESS')
+    si('MeasureGateway', 'GATEWAY_ADDRESS', *none)
     # link speed of the adapter with the default route (Get-NetAdapter), on load and every 10 minutes
     ini.sec('MeasureLink', 'Measure=Plugin', 'Plugin=RunCommand', 'Program=powershell.exe',
             'Parameter=-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\\NetLink.ps1"', 'State=Hide', 'OutputType=UTF8',
@@ -1329,9 +1332,8 @@ def network():
             f'FontSize={ui.pt(11)}', 'DynamicVariables=1', f'Hidden={lat}', 'ToolTipText=Ping to #PingHost# (gear > PING HOST)')
     ini.sec('MeterValLAT', 'Meter=String', 'MeterStyle=sValue', 'Text=#NetLatTxt#', f'X={F(f"{x0}+#GW#")}', f'Y={S(42)}', 'StringAlign=Right',
             f'FontSize={ui.pt(24)}', 'FontColor=#NetLatCol#', 'InlinePattern2=  \\S+$', f'InlineSetting2=Size | {ui.pt(11)}', 'InlinePattern3=  \\S+$',
-            'InlineSetting3=Color | #UnitColor#', 'InlinePattern4=  \\S+$', 'InlineSetting4=Weight | 400', 'InlinePattern5=^TIMEOUT$',
-            'InlineSetting5=Color | #ThemePrimary2#', 'InlinePattern6=^TIMEOUT$', f'InlineSetting6=Size | {ui.pt(11)}', 'DynamicVariables=1',
-            f'Hidden={lat}')
+            'InlineSetting3=Color | #UnitColor#', 'InlinePattern4=  \\S+$', 'InlineSetting4=Weight | 400', 'InlinePattern5=TIMEOUT$',
+            'InlineSetting5=Color | #ThemePrimary2#', 'DynamicVariables=1', f'Hidden={lat}')
     boxf(ini, 'MeterGraphBoxLAT', x0, '#GY#', '#GW#', '#GH#', extra=[f'Hidden={lat}'])
     ui.grid_backdrop(ini, 'MeterGLAT', 'MeasurePingGraph', F(f"{x0}+1"), F("#GY#+1"), F("#GW#-2"), F("#GH#-2"), extra=[f'Hidden={lat}'],
                      path=True)
@@ -1342,7 +1344,7 @@ def network():
             'LineColor=#NetLatCol#', f'LineWidth={S(1.3)}', 'AutoScale=1', 'AntiAlias=1', 'DynamicVariables=1', f'Hidden={lat}')
     stat_pair(ini, 'LAT', x0, 'JITTER', '#NetJitTxt#', 'LOSS', '#NetLossTxt#', extra=[f'Hidden={lat}'])
     items = [('TYPE', 'MeasureType', ''), ('LAN', 'MeasureLAN', ''), ('INTERNET', 'MeasureNet', ''), ('NET MASK', 'MeasureMask', ''),
-             ('LAN IP', 'MeasureIP', ''), ('WAN IP', 'MeasureWANMasked', 'wan'), ('DNS', 'MeasureDNS', ''), ('PING', 'MeasurePingMs', 'ping'),
+             ('LAN IP', 'MeasureIP', ''), ('WAN IP', 'MeasureWANMasked', 'wan'), ('DNS', 'MeasureDNS', ''), ('PING', '', 'ping'),
              ('GATEWAY', 'MeasureGateway', 'gw')]
     for j, (lab, meas, kind) in enumerate(items):
         r, c = divmod(min(j, 7), 4)
@@ -1360,17 +1362,17 @@ def network():
             extra = [f'LeftMouseUpAction=[!SetOption MeterIVal{j} MeasureName "[#WanNext]"][!SetVariable WanNext "[#WanNow]"][!SetVariable WanNow "[#WanNext]"][!UpdateMeter MeterIVal{j}][!Redraw]',
                      'ToolTipText=Click to show / hide']
         if kind == 'ping':
-            txt = '%1 MS'
-        ini.sec(f'MeterIVal{j}', 'Meter=String', 'MeterStyle=sValue', f'MeasureName={meas}', f'Text={txt}', f'X={F(x0)}', f'Y={F(f"{y0}+20")}',
+            txt = '#NetPingTxt#'        # from NetFormat.lua, so a lost ping reads TIMEOUT here too (it read 0 MS up to 4.0.7)
+        ini.sec(f'MeterIVal{j}', 'Meter=String', 'MeterStyle=sValue', *([f'MeasureName={meas}'] if meas else []), f'Text={txt}', f'X={F(x0)}', f'Y={F(f"{y0}+20")}',
                 f'FontSize={ui.pt(15)}', f'W={F("#IW#")}', f'H={S(22)}', 'ClipString=1', 'StringCase=Upper',
-                'InlinePattern2=^DISCONNECTED$', 'InlineSetting2=Color | #ThemePrimary2#', *extra)
+                f'InlinePattern2=^{"TIMEOUT" if kind == "ping" else "DISCONNECTED"}$', 'InlineSetting2=Color | #ThemePrimary2#', *extra)
     v = gear_menu_var(ini, 'NetW', [
         ('BtnUnits', 'UNITS: #NetUnit#', '[!CommandMeasure MeasureNetFmt "Toggle()"]'),
         ('BtnGraph', 'GRAPH: #NetGraphText#', '[!WriteKeyValue Variables NetGraphDiv (5-#NetGraphDiv#) "#@#Variables.inc"][!Refresh]'),
         ('BtnPing', 'PING HOST: #PingHost#', '[!CommandMeasure MeasurePingIn "ExecuteBatch 1"]'),
     ], W0)
     add_vars(ini, v + ['NetUnit=BITS', 'NetGraphText=--', 'NetDOWNTxt=0  KBIT/S', 'NetUPTxt=0  KBIT/S', 'NetPeakDOWNTxt=0 KBIT/S', 'NetPeakUPTxt=0 KBIT/S',
-                       'NetSessDOWNTxt=0 B', 'NetSessUPTxt=0 B', 'NetLatTxt=--  MS', 'NetJitTxt=-- MS', 'NetLossTxt=-- %', 'NetLinkTxt=', 'NetHeadTxt=', 'NetLatCol=#TitleColor#',
+                       'NetSessDOWNTxt=0 B', 'NetSessUPTxt=0 B', 'NetLatTxt=--  MS', 'NetPingTxt=-- MS', 'NetJitTxt=-- MS', 'NetLossTxt=-- %', 'NetLinkTxt=', 'NetHeadTxt=', 'NetLatCol=#TitleColor#',
                        'WanNow=MeasureWANMasked', 'WanNext=MeasureWAN', 'NetDownCol=#GraphDown#', 'NetUpCol=#GraphUp#'])
     ini.write('Skins/Network Monitoring/Network Monitoring.ini')
     write_text('@Resources/Scripts/NetFormat.lua', NETFMT_LUA)
@@ -1408,10 +1410,12 @@ end
 
 -- LATENCY: the last WINDOW pings (a lost one is -1, MeasurePing's TimeoutValue). Jitter is the mean change between
 -- consecutive answered pings; loss is the share of pings with no answer.
-local WINDOW, pings, started = 150, {}, false
+local WINDOW, pings, updates = 150, {}, 0
 local function latency(ms)
-    if ms ~= 0 then started = true end
-    if not started then return end          -- the first ping has not answered yet (the plugin reads 0 until it does)
+    -- the plugin reads 0 until its first ping is answered or given up (1.8 s, so by the second update). After that 0 is a real
+    -- answer: under 1 ms, a router for example (up to 4.0.7 such a host never showed a value)
+    updates = updates + 1
+    if ms == 0 and updates < 3 then return end
     pings[#pings + 1] = ms
     if #pings > WINDOW then table.remove(pings, 1) end
     local lost, sum, n, prev = 0, 0, 0, nil
@@ -1422,7 +1426,11 @@ local function latency(ms)
             prev = p
         end
     end
-    set('NetLatTxt', ms < 0 and 'TIMEOUT' or (string.format('%d', math.floor(ms + 0.5)) .. '  MS'))
+    -- a lost ping reads TIMEOUT where MS sits. The first space stays at the number's size, which keeps the line's height, so
+    -- the word lands on the number's baseline; the unit's patterns (two spaces, then a word) give it the unit's size and weight
+    local n0 = string.format('%d', math.floor(math.max(ms, 0) + 0.5))
+    set('NetLatTxt', ms < 0 and '   TIMEOUT' or (n0 .. '  MS'))
+    set('NetPingTxt', ms < 0 and 'TIMEOUT' or (n0 .. ' MS'))       -- the PING cell of a narrow panel
     set('NetJitTxt', n > 0 and string.format('%.1f MS', sum / n) or '-- MS')
     local loss = lost / #pings * 100
     set('NetLossTxt', string.format(loss > 0 and loss < 10 and '%.1f %%' or '%d %%', loss > 0 and loss < 10 and loss or math.floor(loss + 0.5)))
@@ -1437,11 +1445,18 @@ end
 -- header: the adapter's name and link speed, right-aligned before the icons. On a narrow panel it would run into the
 -- title, so leading words of the name go first (REALTEK GAMING 2.5GBE > GAMING 2.5GBE > 2.5GBE), then the name; the full
 -- name stays in the tooltip. Measured on the meter itself, so any font, scale or width fits.
-local fitKey = nil
+local fitKey, adapter = nil, nil
 local function fit()
     local am, t, a = SKIN:GetMeasure('MeasureAdapter'), SKIN:GetMeter('MeterTitle'), SKIN:GetMeter('MeterAdapter')
     if not (am and t and a) or t:GetW() == 0 then return end
     local name, link = am:GetStringValue() or '', SKIN:GetVariable('NetLinkTxt') or ''
+    -- another adapter, none, or the connection back: the old link speed goes, and the new one is read now (the regular read
+    -- is every 10 minutes)
+    if adapter and name ~= adapter then
+        set('NetLinkTxt', ''); link = ''
+        if name ~= '' then SKIN:Bang('!CommandMeasure', 'MeasureLink', 'Run') end
+    end
+    adapter = name
     local key = name .. '|' .. link
     if key == fitKey then return end
     fitKey = key

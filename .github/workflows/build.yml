@@ -8,6 +8,9 @@ on:
     paths: ['build/**', '.github/workflows/build.yml']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest

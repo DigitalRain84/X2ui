@@ -5,7 +5,7 @@ from paths import ASSETS
 from rm import Ini, OUT, write_text
 
 SRC = ASSETS
-VERSION = '4.0.7'
+VERSION = '4.0.8'
 
 # ----------------------------------------------------------------------------- themes
 # Every colour the skins use. Names are semantic; the same keys exist in every theme.
@@ -396,8 +396,8 @@ through the `.rmskin` retains the same data: Setup restores it from the copy Rai
 ## Reporting a problem
 
 **X2ui Settings > REPORT ISSUE** opens a prefilled GitHub issue: component versions, hardware, display geometry, layout
-settings, loaded panels and assigned sensor names. Nothing is submitted automatically, and no location, key, path or
-account data is included.
+settings, loaded panels, assigned sensor names, and the suite's errors and warnings from the Rainmeter log. Nothing is
+submitted automatically, and no location, key, address, path or account data is included.
 
 ## Themes
 

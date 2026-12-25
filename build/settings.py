@@ -65,7 +65,7 @@ def x2settings():
     ini.sec('MeasureUpdState', 'Measure=String', 'String=#UpdText#', 'DynamicVariables=1', 'IfMatch=AVAILABLE',
             'IfMatchAction=[!SetOption BtnCheckText Text "INSTALL"][!SetOption BtnCheck LeftMouseUpAction """[!SetVariable UpdText "INSTALLING..."][!UpdateMeter *][!Redraw][!CommandMeasure MeasureApply "Run"]"""]',
             comment='when a newer release is found, CHECK NOW becomes INSTALL')
-    # REPORT ISSUE: opens a new GitHub issue in the browser with the setup filled in (report.py)
+    # REPORT ISSUE: opens a new GitHub issue in the browser with the setup and the log filled in (report.py)
     ini.sec('MeasureReport', 'Measure=Plugin', 'Plugin=RunCommand', 'Program=powershell.exe',
             'Parameter=-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "#@#Scripts\\X2ui-Report.ps1" -Root "#ROOTCONFIGPATH#." '
             '-Settings "#SETTINGSPATH#." -Rainmeter "#PROGRAMPATH#Rainmeter.exe" -Screens "[#RepScreens]"',
@@ -195,8 +195,8 @@ def x2settings():
     btn('BtnReset', 555 - rw, 0, rw, 'RESET TO DEFAULTS', '[!CommandMeasure MeasureSettings "Reset()"]', lit=True)
     for b in ('BtnReport', 'BtnReset'):
         fix_key(ini, b, 'Y', F('#CritH#-46')); fix_key(ini, b + 'Text', 'Y', F('#CritH#-31'))
-    ui.set_key(ini, 'BtnReport', 'ToolTipText', 'Opens a new GitHub issue in your browser with your setup filled in: versions, screens, open panels and '
-               'sensor names. Nothing is sent until you submit it there.')
+    ui.set_key(ini, 'BtnReport', 'ToolTipText', 'Closes X2ui Settings and opens a new GitHub issue in your browser with your setup filled in: versions, '
+               'screens, open panels, sensor names and X2UI\'s errors from the Rainmeter log. Nothing is sent until you submit it there.')
     add_vars(ini, v + ['ScaleText=1.00', 'RepScreens='])
     import xspages
     xspages.add(ini, F, fix_key, add_vars, QL_OPTIONS, list(QL_ICONS))
@@ -375,8 +375,10 @@ function RestoreUserLayout()
     end
 end
 
--- REPORT ISSUE: X2ui-Report.ps1 collects versions, screens, open panels and sensor names, and opens a new GitHub issue in the
--- browser with them filled in. The screens go along from here: Rainmeter's own monitor numbers and pixels.
+-- REPORT ISSUE: X2ui-Report.ps1 collects versions, screens, open panels, sensor names and X2UI's lines from the Rainmeter log, and
+-- opens a new GitHub issue in the browser with them filled in. The screens go along from here: Rainmeter's own monitor numbers
+-- and pixels. X2ui Settings goes away on the click and closes when the script is done: Rainmeter ends a panel's programs with the
+-- panel, so closing it at once would stop the report. If the browser does not open, it comes back and says so.
 local reporting = false
 local function note(t) set('ResetText', t); SKIN:Bang('!UpdateMeter', 'ResetNote'); SKIN:Bang('!Redraw') end
 function Report()
@@ -388,13 +390,14 @@ function Report()
         s[#s + 1] = string.format('%d: %dx%d at %d,%d', m.idx, m.pw, m.ph, m.x, m.y)
     end
     set('RepScreens', table.concat(s, '; '))
-    note('COLLECTING YOUR SETUP')
+    SKIN:Bang('!Hide')
     SKIN:Bang('!UpdateMeasure', 'MeasureReport'); SKIN:Bang('!CommandMeasure', 'MeasureReport', 'Run')
 end
 function Reported()
     reporting = false
     local m = SKIN:GetMeasure('MeasureReport')
-    note((m and m:GetStringValue() or ''):find('OPENED', 1, true) and 'OPENED IN YOUR BROWSER' or 'COULD NOT OPEN IT')
+    if (m and m:GetStringValue() or ''):find('OPENED', 1, true) then SKIN:Bang('!DeactivateConfig'); return end
+    SKIN:Bang('!Show'); note('COULD NOT OPEN IT')
 end
 
 function Reset()
