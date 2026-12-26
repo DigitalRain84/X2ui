@@ -289,11 +289,11 @@ Oxanium font  (@Resources/Fonts)
   Copyright 2019 The Oxanium Project Authors
   Licence: SIL Open Font License 1.1 (@Resources/Fonts/Oxanium-OFL.txt)
 ''')
-    write_text('README.md', f'''<p align="center"><img src="docs/banner.png" alt="X2UI telemetry dashboard" width="100%"></p>
+    write_text('README.md', f'''<p align="center"><img src="docs/banner.png" alt="X2ui telemetry dashboard" width="100%"></p>
 
-# X2UI {VERSION}
+# X2ui {VERSION}
 
-X2UI is a comprehensive desktop operations suite that leverages Rainmeter as its GUI, Lua and PowerShell for its underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully customizable, real-time monitoring and control environment with a dynamically rendered interface. It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 formats, with nearly every panel offering additional manual resizing.
+X2ui is a comprehensive desktop operations suite that leverages Rainmeter as its GUI, Lua and PowerShell for its underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully customizable, real-time monitoring and control environment with a dynamically rendered interface. It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 formats, with nearly every panel offering additional manual resizing.
 
 Sensor discovery is automated: detection classifies the HWiNFO Gadget registry by sensor name, unit and source chip,
 and populates each panel without manual index entry. All geometry is drawn procedurally rather than from bitmaps,
@@ -324,9 +324,9 @@ Music (1000 ms; 50 ms only while the live spectrum is on) and Fan Monitoring whi
 
 The generated layout at 21:9, 16:9 and 32:9:
 
-<p align="center"><img src="docs/layout-21x9.png" alt="X2UI at 21:9 (3440x1440)" width="100%"></p>
-<p align="center"><img src="docs/layout-16x9.png" alt="X2UI at 16:9 (2560x1440)" width="100%"></p>
-<p align="center"><img src="docs/layout-32x9.png" alt="X2UI at 32:9 (5120x1440)" width="100%"></p>
+<p align="center"><img src="docs/layout-21x9.png" alt="X2ui at 21:9 (3440x1440)" width="100%"></p>
+<p align="center"><img src="docs/layout-16x9.png" alt="X2ui at 16:9 (2560x1440)" width="100%"></p>
+<p align="center"><img src="docs/layout-32x9.png" alt="X2ui at 32:9 (5120x1440)" width="100%"></p>
 
 Weather with radar, Music, Critical Monitoring alert configuration and X2ui Settings:
 
