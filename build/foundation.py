@@ -264,12 +264,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Third-party parts keep their own licences:
+Third-party parts of X2ui keep their own licences:
 - Oxanium font: SIL Open Font License 1.1 (@Resources/Fonts/Oxanium-OFL.txt)
 - FrostedGlass and AppVolume Rainmeter plugins (@Resources/SkinPlugins): GNU GPL v3, unmodified builds by their
   authors; see THIRD-PARTY.txt for versions, copyright and where their source code is
 ''')
-    write_text('THIRD-PARTY.txt', '''Third-party parts shipped with X2UI (unchanged, as their authors released them)
+    write_text('THIRD-PARTY.txt', '''Third-party parts shipped with X2ui (unchanged, as their authors released them)
 
 FrostedGlass Rainmeter plugin 1.2.0, 64-bit and 32-bit  (@Resources/SkinPlugins/FrostedGlass/x64 and x86)
   Copyright (c) 2018 theAzack9, khanhas, Meti0X7CB, KazukiGames82
@@ -281,7 +281,7 @@ AppVolume Rainmeter plugin 1.2.3, 64-bit and 32-bit  (@Resources/SkinPlugins/App
   Licence: GNU General Public License v3.0
   Source code: https://github.com/khanhas/AppVolumePlugin
 
-Both are separate programs that Rainmeter loads; X2UI's own files stay under its MIT licence (LICENSE.txt).
+Both are separate programs that Rainmeter loads; X2ui's own files stay under its MIT licence (LICENSE.txt).
 The .rmskin package also carries them in Plugins/32bit and Plugins/64bit, where Rainmeter's installer expects them.
 The full text of the GNU GPL v3 is in @Resources/SkinPlugins/GPL-3.0.txt, and at https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -421,7 +421,7 @@ on every push that changes the build.
 
 ## Licence
 
-MIT (see [LICENSE.txt](LICENSE.txt)). Third-party components retain their own licences.
+MIT © 2012-2026 DigitalRain84 (see [LICENSE.txt](LICENSE.txt)). Third-party components retain their own licences.
 ''')
 
 

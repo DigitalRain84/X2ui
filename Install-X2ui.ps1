@@ -1,4 +1,4 @@
-# Install-X2ui.ps1 (X2UI 4): installs or upgrades X2UI from this folder into your Rainmeter Skins folder.
+# Install-X2ui.ps1 (X2ui 4): installs or upgrades X2ui from this folder into your Rainmeter Skins folder.
 #   Right-click > Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File .\Install-X2ui.ps1
 # Files you edit are never replaced once they exist (sensor list, weather location, alarms, events, feeds, Quick Launch,
 # game list, your colours). Variables.inc keeps all your values and only gains new keys. Rainmeter must be installed.
@@ -105,7 +105,7 @@ if (-not $SkinsPath) {
 }
 $dst = Join-Path $SkinsPath 'X2ui'
 if ((Resolve-Path $src).Path.TrimEnd('\') -eq $dst.TrimEnd('\')) { Write-Host 'Already in place.'; exit 0 }
-Write-Host "Installing X2UI to $dst"
+Write-Host "Installing X2ui to $dst"
 
 $r = Install-Files $src $dst 'added by the installer'
 if ($r.Busy.Count) {
@@ -116,7 +116,7 @@ if ($r.Busy.Count) {
 }
 Write-Host "$($r.Copied) files copied or already current, $($r.Kept) of your files kept."
 
-# ---- the two plugins X2UI needs that are not part of Rainmeter (Setup adds them too, if this cannot)
+# ---- the two plugins X2ui needs that are not part of Rainmeter (Setup adds them too, if this cannot)
 $rm = @("$env:ProgramFiles\Rainmeter\Rainmeter.exe", "${env:ProgramFiles(x86)}\Rainmeter\Rainmeter.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 try {
     $added = & (Join-Path $dst '@Resources\Scripts\Add-Plugins.ps1') -Source (Join-Path $dst '@Resources\SkinPlugins') -Dest (Join-Path $env:APPDATA 'Rainmeter\Plugins') -Rainmeter "$rm"

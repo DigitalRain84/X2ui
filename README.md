@@ -130,4 +130,4 @@ on every push that changes the build.
 
 ## Licence
 
-MIT (see [LICENSE.txt](LICENSE.txt)). Third-party components retain their own licences.
+MIT © 2012-2026 DigitalRain84 (see [LICENSE.txt](LICENSE.txt)). Third-party components retain their own licences.

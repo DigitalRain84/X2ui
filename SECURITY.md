@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release of X2UI receives fixes. With **AUTO UPDATE** on, X2UI installs new releases by itself.
+Only the latest release of X2ui receives fixes. With **AUTO UPDATE** on, X2ui installs new releases by itself.
 
 | Version | Supported |
 | --- | --- |
@@ -19,13 +19,13 @@ Please include:
 
 - what the problem is and what it could let someone do
 - the steps to reproduce it
-- the X2UI and Rainmeter versions you tested
+- the X2ui and Rainmeter versions you tested
 
-X2UI is maintained by one person, so replies are best effort. You'll get an answer as soon as possible, and you'll be credited in the release notes when it's fixed, unless you'd rather not be.
+X2ui is maintained by one person, so replies are best effort. You'll get an answer as soon as possible, and you'll be credited in the release notes when it's fixed, unless you'd rather not be.
 
 ## What's in scope
 
-X2UI runs inside Rainmeter with your user account's permissions. The parts most worth looking at:
+X2ui runs inside Rainmeter with your user account's permissions. The parts most worth looking at:
 
 - **Updates.** `X2ui-Update.ps1` downloads and installs releases from this repository's GitHub releases.
 - **Installer.** `Install-X2ui.ps1` copies files into your Rainmeter Skins folder.

@@ -1,6 +1,6 @@
-# Contributing to X2UI
+# Contributing to X2ui
 
-Thanks for wanting to help. X2UI is maintained by one person in their spare time, so the most useful contributions are the ones that make problems easy to see and fix.
+Thanks for wanting to help. X2ui is maintained by one person in their spare time, so the most useful contributions are the ones that make problems easy to see and fix.
 
 ## Ways to help
 
@@ -9,15 +9,15 @@ Thanks for wanting to help. X2UI is maintained by one person in their spare time
 Open an issue with the **Bug report** template and fill in as much as you can. The things that matter most:
 
 - **Steps to reproduce.** What you did, in order.
-- **Your setup.** X2UI, Rainmeter and HWiNFO versions, monitor resolution and Windows scaling.
+- **Your setup.** X2ui, Rainmeter and HWiNFO versions, monitor resolution and Windows scaling.
 - **The Rainmeter log.** The template explains how to save it.
 - **A full-screen screenshot** for anything to do with layout.
 
 Please **don't attach `WeatherVariables.inc`**. It holds your location and your CARTO map key.
 
-### Report a sensor that X2UI misreads
+### Report a sensor that X2ui misreads
 
-Sensor names differ between motherboards, graphics cards and HWiNFO versions, and every report teaches X2UI's detection about another machine. If a reading is missing, wrong or in the wrong slot, open a **Bug report** and attach `UserSensorInput.inc`, the board or card model, and your sensor list:
+Sensor names differ between motherboards, graphics cards and HWiNFO versions, and every report teaches X2ui's detection about another machine. If a reading is missing, wrong or in the wrong slot, open a **Bug report** and attach `UserSensorInput.inc`, the board or card model, and your sensor list:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Documents\Rainmeter\Skins\X2ui\@Resources\Scripts\X2ui-SensorList.ps1" > sensors.txt
@@ -36,13 +36,13 @@ Pull requests are welcome, especially for fixes. Before you start anything large
 Good to know:
 
 - **The suite is generated.** Every skin, script and include file in the repository root is written by the Python build in [`build/`](build/README.md). Make changes there, not in the generated files, and run `python check.py` in `build/` before opening the pull request; CI runs the same build, checks and tests on every push. A change made directly to a generated file may be ported to the build by hand. You'll be credited either way.
-- **Keep the file encoding.** Rainmeter `.ini`, `.inc` and `.lua` files in X2UI are saved as UTF-16 LE. Saving them as UTF-8 can break special characters.
+- **Keep the file encoding.** Rainmeter `.ini`, `.inc` and `.lua` files in X2ui are saved as UTF-16 LE. Saving them as UTF-8 can break special characters.
 - **Keep it focused.** One fix or feature per pull request.
-- **Test on real Rainmeter.** X2UI supports Rainmeter 4.5 and 5.0 on Windows 10 and 11. Please say which you tested.
+- **Test on real Rainmeter.** X2ui supports Rainmeter 4.5 and 5.0 on Windows 10 and 11. Please say which you tested.
 
 ## Design rules
 
-X2UI keeps to a few rules so that it stays consistent, light and easy to set up:
+X2ui keeps to a few rules so that it stays consistent, light and easy to set up:
 
 - **Everything is drawn.** Panels are built from Rainmeter shapes and maths, not stretched images, so they redraw cleanly at any size.
 - **2000 ms updates.** Panels update every 2 seconds, matching HWiNFO's default. Anything faster needs a good reason, such as the clock's second hand.

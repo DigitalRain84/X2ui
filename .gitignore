@@ -1,4 +1,4 @@
-# release packages: upload these to the GitHub release, never commit them
+# X2ui release packages: upload these to the GitHub release, never commit them
 dist/
 # build outputs (see build/.gitignore)
 build/out/

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-X2UI is a small, one-person project shared for anyone who likes a good-looking desktop and knowing what their hardware is doing. This page sets out how everyone is expected to treat each other in its issues, discussions and pull requests.
+X2ui is a small, one-person project shared for anyone who likes a good-looking desktop and knowing what their hardware is doing. This page sets out how everyone is expected to treat each other in its issues, discussions and pull requests.
 
 ## Be decent
 
