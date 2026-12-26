@@ -15,9 +15,9 @@ Run from this folder:
 
 | Command | Result |
 | --- | --- |
-| `python build.py` | Writes the complete suite to `out/X2ᴜɪ` |
+| `python build.py` | Writes the complete suite to `out/X2ui` |
 | `python check.py` | Builds, then runs every check and test; exit code 1 on any failure (the same run as CI) |
-| `python release.py` | Packages `out/X2ᴜɪ` as `release/X2ᴜɪ-<version>.zip` and `.rmskin`, after resetting personal values and verifying none ship |
+| `python release.py` | Packages `out/X2ui` as `release/X2ui-<version>.zip` and `.rmskin`, after resetting personal values and verifying none ship |
 
 The version comes from `VERSION` in `foundation.py`. Release notes live in `notes/<version>.md`; the Patch Notes skin and
 the GitHub release text are both built from them.
@@ -31,16 +31,16 @@ the GitHub release text are both built from them.
 | `foundation.py` | Variables, themes, styles, fonts and other assets |
 | `panels.py`, `cpugpu.py`, `crit.py`, `extras.py`, `slots*.py`, `bay.py`, `settings.py`, `mastercontrol.py` | One or more skins each |
 | `layout.py`, `userlayout.py`, `screen.py` | The layout deployer, the user layout layer and monitor detection |
-| `sensors.py` | HWiNFO sensor detection (`X2ᴜɪSensors.lua`) |
+| `sensors.py` | HWiNFO sensor detection (`X2uiSensors.lua`) |
 | `installer.py` | The zip installer, the updater and the list of files no install may replace |
 | `report.py` | REPORT ISSUE: the script that fills in a GitHub issue |
 | `manual.py`, `manualsrc/manual.json` | The Manual skin and its text |
-| `assets/` | Inputs copied rather than generated: fonts, sounds, plugins, radar scripts, the base `X2ᴜɪPanels.lua` |
+| `assets/` | Inputs copied rather than generated: fonts, sounds, plugins, radar scripts, the base `X2uiPanels.lua` |
 | `lint.py`, `luacheck.py`, `ordercheck.py`, `varcheck.py`, `deepcheck.py`, `luasmoke.py` | Static checks and the script smoke test |
 | `tests/` | Unit tests; `tests/fixtures/sensors` holds real HWiNFO sensor lists |
 
 ## Adding a sensor list to the tests
 
-Run `@Resources\Scripts\X2ᴜɪ-SensorList.ps1` on the machine (read-only; it prints every HWiNFO Gadget reading), save the
+Run `@Resources\Scripts\X2ui-SensorList.ps1` on the machine (read-only; it prints every HWiNFO Gadget reading), save the
 output as `tests/fixtures/sensors/<name>.txt`, and run `python check.py`. Detection must run on it, pick a CPU temperature
 for Critical Monitoring, and never pick a GPU temperature.
