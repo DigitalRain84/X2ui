@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/banner.png" alt="X2ui telemetry dashboard" width="100%"></p>
 
-# X2ui 4.0.8
+# X2ᴜɪ 4.0.8
 
-X2ui is a comprehensive desktop operations suite that leverages Rainmeter as its GUI, Lua and PowerShell for its underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully customizable, real-time monitoring and control environment with a dynamically rendered interface. It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 formats, with nearly every panel offering additional manual resizing.
+X2ᴜɪ is a comprehensive desktop operations suite that leverages Rainmeter as its GUI, Lua and PowerShell for its underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully customizable, real-time monitoring and control environment with a dynamically rendered interface. It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 formats, with nearly every panel offering additional manual resizing.
 
 Sensor discovery is automated: detection classifies the HWiNFO Gadget registry by sensor name, unit and source chip,
 and populates each panel without manual index entry. All geometry is drawn procedurally rather than from bitmaps,
@@ -37,9 +37,9 @@ The generated layout at 21:9, 16:9 and 32:9:
 <p align="center"><img src="docs/layout-16x9.png" alt="X2ui at 16:9 (2560x1440)" width="100%"></p>
 <p align="center"><img src="docs/layout-32x9.png" alt="X2ui at 32:9 (5120x1440)" width="100%"></p>
 
-Weather with radar, Music, Critical Monitoring alert configuration and X2ui Settings:
+Weather with radar, Music, Critical Monitoring alert configuration and X2ᴜɪ Settings:
 
-<p align="center"><img src="docs/panels.png" alt="Weather, Music, critical temperature alerts and X2ui Settings" width="100%"></p>
+<p align="center"><img src="docs/panels.png" alt="Weather, Music, critical temperature alerts and X2ᴜɪ Settings" width="100%"></p>
 
 ## Requirements
 
@@ -63,12 +63,12 @@ Setup handles configuration end to end; no `.ini` editing is required:
 2. **Layout:** Target display and panel selection; the arrangement is solved for that display's geometry.
 3. **Sensors:** Automatic assignment for CPU, GPU, frame-rate, temperature, voltage and fan sensors. Overrides are
    available afterwards per panel through **EDIT SENSOR IDS**.
-4. **Apps:** Browser and Quick Launch targets. The Game Mode process list is managed in X2ui Settings.
+4. **Apps:** Browser and Quick Launch targets. The Game Mode process list is managed in X2ᴜɪ Settings.
 5. **Finish:** Theme, a deployment summary and the basemap key.
 
 <p align="center"><img src="docs/setup.png" alt="Setup: layout and sensor steps" width="100%"></p>
 
-Setup can be re-run from X2ui Settings without losing configuration, extended panels included.
+Setup can be re-run from X2ᴜɪ Settings without losing configuration, extended panels included.
 
 ### Basemap key (free)
 
@@ -92,7 +92,7 @@ Fan, Voltage and Drive Monitoring enumerate every qualifying sensor. A per-panel
 placed freely, across monitors included. Overflow is paged through an indexed **ROW** control in the header
 (ROW 1, ROW 2 ...): click to advance, or scroll on it.
 
-**X2ui Settings > AUTO LAYOUT** restores the reference arrangement for the current display at standard sizes,
+**X2ᴜɪ Settings > AUTO LAYOUT** restores the reference arrangement for the current display at standard sizes,
 with ROWS reset to DEFAULT.
 
 ## Updates
@@ -104,7 +104,7 @@ through the `.rmskin` retains the same data: Setup restores it from the copy Rai
 
 ## Reporting a problem
 
-**X2ui Settings > REPORT ISSUE** opens a prefilled GitHub issue: component versions, hardware, display geometry, layout
+**X2ᴜɪ Settings > REPORT ISSUE** opens a prefilled GitHub issue: component versions, hardware, display geometry, layout
 settings, loaded panels, assigned sensor names, and the suite's errors and warnings from the Rainmeter log. Nothing is
 submitted automatically, and no location, key, address, path or account data is included.
 
