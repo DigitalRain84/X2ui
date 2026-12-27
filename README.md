@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner.png" alt="X2ui telemetry dashboard" width="100%"></p>
 
-# X2ᴜɪ 4.0.8
+# X2ᴜɪ Telemetry Dashboard
 
 X2ᴜɪ is a comprehensive desktop operations suite that leverages Rainmeter as its GUI, Lua and PowerShell for its underlying functionality, and HWiNFO for hardware telemetry. It transforms the Windows desktop into a fully customizable, real-time monitoring and control environment with a dynamically rendered interface. It automatically scales to fit your display, supporting resolutions from 1280×800 through ultrawide 32:9 formats, with nearly every panel offering additional manual resizing.
 
