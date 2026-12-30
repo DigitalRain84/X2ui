@@ -3,8 +3,10 @@
 #   -Apply    downloads the newest release and installs it over the suite, keeping your settings
 #   -Auto     -Check, then -Apply when a newer release exists (Master Control runs this when AutoUpdate=1)
 #   -Restore  no download: after a .rmskin install over an older X2UI, brings your files back from Skins\@Backup (Setup runs it)
-# A release is a tag like v4.0.1 with an asset named X2ui*.zip (or, failing that, GitHub's source zip). The zip holds the X2ui folder
-# (Skins, @Resources ...) or its contents. Files you edit are never replaced; Variables.inc only gains the new keys.
+#   A tag that is not a version number prints "VERSION NOT COMPARABLE" and changes nothing.
+# A release is a tag like v4.0.1 with an asset named X2ui*.zip whose SHA-256 digest GitHub publishes; a download that does not
+# match it is never installed. The zip holds the X2ui folder (Skins, @Resources ...) or its contents. Files you edit are never
+# replaced; Variables.inc only gains the new keys.
 param([Parameter(Mandatory = $true)][string]$Root, [switch]$Check, [switch]$Apply, [switch]$Auto, [switch]$Restore)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -186,8 +188,10 @@ try {
     $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'X2UI-Updater'; 'Accept' = 'application/vnd.github+json' } -TimeoutSec 20
 } catch { 'CHECK FAILED'; exit 1 }
 $latest = ($rel.tag_name -replace '^[vV]', '').Trim()
-$newer = $false
-try { $newer = [version]$latest -gt [version]$current } catch { $newer = $latest -ne $current }
+# a tag such as "latest" or "4.1-beta" cannot be ordered against the installed version: say so and change nothing
+$lv = $null; $cv = $null
+if (-not [version]::TryParse($latest, [ref]$lv) -or -not [version]::TryParse($current, [ref]$cv)) { 'VERSION NOT COMPARABLE'; exit 1 }
+$newer = $lv -gt $cv
 if ($Check -or ($Auto -and -not $newer)) {
     if ($newer) { "V$latest AVAILABLE" } else { "V$current IS CURRENT" }
     if (-not $Auto) { exit 0 }
@@ -196,13 +200,17 @@ if (-not $newer -and -not $Apply) { exit 0 }
 if (-not ($Apply -or $Auto)) { exit 0 }
 
 # ---------- install
-$asset = $rel.assets | Where-Object { $_.name -like 'X2ui*.zip' } | Select-Object -First 1
-$url = if ($asset) { $asset.browser_download_url } else { $rel.zipball_url }
 $tmp = Join-Path $env:TEMP ('X2ui-update-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 try {
+    # only the release asset: GitHub publishes its SHA-256 digest ("sha256:<hex>"); its source zip has none
+    $asset = $rel.assets | Where-Object { $_.name -like 'X2ui*.zip' } | Select-Object -First 1
+    if (-not $asset) { throw 'release has no X2ui zip asset' }
+    if ("$($asset.digest)" -notmatch '^sha256:([0-9a-fA-F]{64})$') { throw 'release asset has no sha-256 digest' }
+    $want = $Matches[1]
     $zip = Join-Path $tmp 'x2ui.zip'
-    Invoke-WebRequest -Uri $url -OutFile $zip -Headers @{ 'User-Agent' = 'X2UI-Updater' } -UseBasicParsing -TimeoutSec 120
+    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $zip -Headers @{ 'User-Agent' = 'X2UI-Updater' } -UseBasicParsing -TimeoutSec 120
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $want) { throw 'download does not match the published sha-256 digest' }
     Expand-Archive -Path $zip -DestinationPath (Join-Path $tmp 'x') -Force
     # find the folder that holds Skins and @Resources
     $src = Get-ChildItem -Path (Join-Path $tmp 'x') -Recurse -Directory -Filter '@Resources' | Select-Object -First 1

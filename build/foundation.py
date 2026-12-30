@@ -5,7 +5,7 @@ from paths import ASSETS
 from rm import Ini, OUT, write_text
 
 SRC = ASSETS
-VERSION = '4.0.8'
+VERSION = '4.0.9'
 
 # ----------------------------------------------------------------------------- themes
 # Every colour the skins use. Names are semantic; the same keys exist in every theme.

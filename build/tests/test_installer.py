@@ -1,7 +1,7 @@
 """Install-X2ui.ps1 and X2ui-Update.ps1, run for real under PowerShell 7 on small copies of the suite: your files survive every
 way of installing, the version moves last, and -Restore brings back what a .rmskin install leaves in Skins\\@Backup.
 Skipped where PowerShell (pwsh) is not installed; GitHub's Ubuntu runners have it."""
-import os, re, shutil, subprocess, sys, tempfile, time, zipfile
+import hashlib, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lua import OUT, BUILD, lstr, run, script
 sys.path.insert(0, BUILD)
@@ -80,11 +80,14 @@ function Start-Sleep { }
 '''
 
 
-def web(tag, zp):
+def web(tag, zp, digest=None):
+    """a GitHub release whose X2ui zip asset is zp; digest is the published "sha256:<hex>" (default: zp's own; '' for none)"""
+    if digest is None:
+        digest = 'sha256:' + hashlib.sha256(open(zp, 'rb').read()).hexdigest()
     return r'''
-function Invoke-RestMethod { [pscustomobject]@{ tag_name = '%s'; zipball_url = 'x'; assets = @([pscustomobject]@{ name = 'X2ui-test.zip'; browser_download_url = 'y' }) } }
+function Invoke-RestMethod { [pscustomobject]@{ tag_name = '%s'; zipball_url = 'x'; assets = @([pscustomobject]@{ name = 'X2ui-test.zip'; browser_download_url = 'y'; digest = '%s' }) } }
 function Invoke-WebRequest { param($Uri, $OutFile, $Headers, [switch]$UseBasicParsing, $TimeoutSec) Microsoft.PowerShell.Management\Copy-Item -LiteralPath '%s' -Destination $OutFile }
-''' % (tag, zp)
+''' % (tag, digest, zp)
 
 
 # Setup's side (SetupView.lua): it runs -Restore only when the .rmskin's note is there, reloads once it is gone, never loops
@@ -168,6 +171,14 @@ def main():
         assert ps(t, up + '-Check', web('v4.0.6', zp)) == 'V4.0.6 IS CURRENT'
         assert ps(t, up + '-Auto', web('v4.0.6', zp)) == 'V4.0.6 IS CURRENT'
         assert ps(t, up + '-Check', 'function Invoke-RestMethod { throw }') == 'CHECK FAILED'
+        # a tag that is not a version number is never taken for a newer release
+        assert ps(t, up + '-Check', web('latest', zp)) == 'VERSION NOT COMPARABLE'
+        assert ps(t, up + '-Auto', web('v4.1-beta', zp)) == 'VERSION NOT COMPARABLE'
+        # a download that does not match the published digest, or an asset without one, is never installed
+        bad = ps(t, up + '-Auto', web('v4.0.7', zp, 'sha256:' + '0' * 64))
+        assert bad == 'UPDATE FAILED: DOWNLOAD DOES NOT MATCH THE PUBLISHED SHA-256 DIGEST', bad
+        assert ps(t, up + '-Auto', web('v4.0.7', zp, '')) == 'UPDATE FAILED: RELEASE ASSET HAS NO SHA-256 DIGEST'
+        assert ps(t, up + '-Check', web('v4.0.7', zp)) == 'V4.0.7 AVAILABLE', 'a refused download must change nothing'
         assert ps(t, up + '-Auto', web('v4.0.7', zp) + BUSY) == 'UPDATE PAUSED: 1 FILE(S) IN USE'
         assert ps(t, up + '-Check', web('v4.0.7', zp)) == 'V4.0.7 AVAILABLE', 'a paused update must be offered again'
         assert ps(t, up + '-Auto', web('v4.0.7', zp)) == 'UPDATED TO V4.0.7'

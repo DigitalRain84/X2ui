@@ -50,10 +50,10 @@ Weather with radar, Music, Critical Monitoring alert configuration and X2ᴜɪ S
 
 ## Installation
 
-**`.rmskin`:** Run `X2ui-4.0.8.rmskin` from the [latest release](../../releases/latest).
+**`.rmskin`:** Run `X2ui-4.0.9.rmskin` from the [latest release](../../releases/latest).
 The required plugins are bundled, and Setup launches on completion.
 
-**Zip:** Extract `X2ui-4.0.8.zip` and run `X2ui\Install-X2ui.ps1` with PowerShell. It deploys to the Rainmeter
+**Zip:** Extract `X2ui-4.0.9.zip` and run `X2ui\Install-X2ui.ps1` with PowerShell. It deploys to the Rainmeter
 Skins directory, upgrades existing installs in place and preserves user configuration.
 
 Setup handles configuration end to end; no `.ini` editing is required:
