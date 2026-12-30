@@ -1,7 +1,10 @@
 """Whole-suite static check of the built skins (out/X2ui).
 Reports: duplicate sections/keys, missing includes/files, bangs aimed at missing sections/configs,
 !CommandMeasure calls to missing Lua functions, MeasureName/MeterStyle/Container to missing sections,
-unbalanced brackets/parens/quotes, unknown bangs, Lua GetMeasure/GetMeter names missing from the skins that load the script."""
+unbalanced brackets/parens/quotes, unknown bangs, Lua GetMeasure/GetMeter names missing from the skins that load the script,
+Lua bangs and Calc formulas naming things that don't exist, and substitutes that would freeze Rainmeter.
+The last line is the number of findings; anything but 0 also gives exit code 1, and fails check.py and CI.
+Usage: python deepcheck.py   (from the folder that holds out/X2ui)"""
 import os, re, sys, collections
 OUT = 'out/X2ui'
 ROOT = 'X2ui'
@@ -109,7 +112,8 @@ class Skin:
                 keys = set(); continue
             if cur is None or '=' not in s: continue
             k, v = s.split('=', 1); k = k.strip(); kl = k.lower()
-            if kl in keys and not kl.startswith('@include'):
+            # Rainmeter keeps the first; a repeat of the same value changes nothing, a different one is lost
+            if kl in keys and not kl.startswith('@include') and cur['opts'].get(kl, '').strip() != v.strip():
                 self.dupkey.append((cur['name'], k, os.path.relpath(path, OUT)))
             keys.add(kl)
             cur['opts'].setdefault(kl, v)   # first one wins
@@ -205,7 +209,7 @@ for key, sk in skins.items():
                 si = SECBANGS[b]
                 if len(a) <= si: issues[me].append('[%s] !%s too few args' % (s['name'], bn)); continue
                 t = a[si]
-                if t in ('*',) or '#' in t or '[' in t or '\\' in t: continue
+                if t in ('*',) or '#' in t or '[' in t or '\\' in t or '%' in t: continue   # (%d: a template that Lua fills in)
                 if t.lower() not in tgt.secs:
                     issues[me].append('[%s] %s: !%s target [%s] not in %s' % (s['name'], ok, bn, t, tgt.cfg))
                     continue
@@ -246,7 +250,36 @@ for k in sorted(issues):
     print('==', k, len(v))
     for x in v[:60]: print('   ', x)
     n += len(v)
-print('TOTAL', n, 'skins', len(skins))
+if not skins: print('no skins found in ' + OUT + ': run build.py first'); n += 1
+print('structure', n, 'skins', len(skins))
+
+
+def found(*what):
+    """a finding of the checks below: printed, and counted with the rest"""
+    global n
+    n += 1
+    print(*what)
+
+
+def lua_args(rest):
+    """the arguments left on a SKIN:Bang line, up to its closing bracket"""
+    out, depth, q, cur, i = [], 0, None, '', 0
+    while i < len(rest):
+        c = rest[i]
+        if q:
+            cur += c
+            if c == '\\': cur += rest[i+1:i+2]; i += 1
+            elif c == q: q = None
+        elif c in '"\'': q = c; cur += c
+        elif c in '({[': depth += 1; cur += c
+        elif c in ')}]':
+            if depth == 0: break
+            depth -= 1; cur += c
+        elif c == ',' and depth == 0: out.append(cur.strip()); cur = ''
+        else: cur += c
+        i += 1
+    return out + [cur.strip()] if cur.strip() else out
+
 
 # Lua bangs with literal section targets
 SB = {'!showmeter','!hidemeter','!togglemeter','!updatemeter','!updatemeasure','!enablemeasure','!disablemeasure','!setoption','!commandmeasure','!togglemeasure','!pausemeasure','!unpausemeasure'}
@@ -257,21 +290,22 @@ for path, sks in users.items():
     for m in re.finditer(r"SKIN:Bang\(\s*'(![A-Za-z]+)'\s*,\s*'([\w ]+)'\s*([,)])", t):
         b, tgt = m.group(1).lower(), m.group(2)
         if b not in SB: continue
-        # a trailing config arg means another skin; skip those (checked by hand)
-        rest = t[m.end():m.end()+200].split('\n')[0]
+        rest = t[m.end():].split('\n')[0] if m.group(3) == ',' else ''
         nl += 1
-        if all(tgt.lower() not in sk.secs for sk in sks):
-            print('LUA', os.path.relpath(path, OUT), m.group(1), tgt, 'missing in', [sk.cfg for sk in sks], '| rest:', rest[:80])
+        # a trailing config argument means another skin: the section has to exist in one of the suite's skins
+        away = len(lua_args(rest)) >= CFGARG[b[1:]]
+        if all(tgt.lower() not in sk.secs for sk in (skins.values() if away else sks)):
+            found('LUA', os.path.relpath(path, OUT), m.group(1), tgt, 'missing in', [sk.cfg for sk in sks], '| rest:', rest[:80])
     for m in re.finditer(r"SKIN:Bang\(\s*'\[(![A-Za-z]+) ([\w]+)[ \]]", t):
         b, tgt = m.group(1).lower(), m.group(2)
         if b in SB:
             nl += 1
             if all(tgt.lower() not in sk.secs for sk in sks):
-                print('LUA[]', os.path.relpath(path, OUT), m.group(1), tgt, 'missing in', [sk.cfg for sk in sks])
+                found('LUA[]', os.path.relpath(path, OUT), m.group(1), tgt, 'missing in', [sk.cfg for sk in sks])
 print('lua literal bangs checked', nl, 'getmeasure', sum(len(re.findall(r'SKIN:Get(?:Measure|Meter)\(', rd(p))) for p in users))
 
 # Calc formulas / IfConditions naming measures that don't exist
-FN = set('abs acos asin atan atan2 ceil cos exp floor frac log max min rad round sgn sin sqrt tan trunc clamp pi e trunc'.split())
+FN = set('abs acos asin atan atan2 ceil cos exp floor frac log max min rad round sgn sin sqrt tan trunc clamp pi e random counter'.split())
 for key, sk in skins.items():
     for k, s in sk.secs.items():
         o = s['opts']
@@ -283,7 +317,7 @@ for key, sk in skins.items():
             for idn in re.findall(r'(?<![\w.])([A-Za-z_]\w*)', e2):
                 if idn.lower() in FN or re.fullmatch(r'0x[0-9a-f]+', idn.lower()): continue
                 if idn.lower() not in sk.secs:
-                    print('CALC', sk.cfg, s['name'], ok, idn)
+                    found('CALC', sk.cfg, s['name'], ok, idn)
 
 SKIPK = re.compile(r'(text|tooltip\w*|substitute|regexp|inlinepattern\d*|prefix|postfix|\w*action\w*|parameter|command\d*|program|url|stringvalue|defaultvalue|\w*template|notes|description|information|name|author|version|license|filter|finishaction|onupdateaction|.*value)$', re.I)
 bal = 0
@@ -293,7 +327,7 @@ for key, sk in skins.items():
             if SKIPK.fullmatch(ok) or k in ('variables', 'metadata') : continue
             if v.count('(') != v.count(')'):
                 bal += 1
-                if bal < 30: print('PAREN', sk.cfg, s['name'], ok, v[:120])
+                found('PAREN', sk.cfg, s['name'], ok, v[:120])
 print('paren issues', bal)
 
 # RegExpSubstitute patterns that can match an empty string: Rainmeter's replace loop never ends and Rainmeter freezes
@@ -303,7 +337,10 @@ for key, sk in skins.items():
         if o.get('regexpsubstitute', '').strip() != '1' or 'substitute' not in o: continue
         for pat, rep in re.findall(r'"([^"]*)"\s*:\s*"([^"]*)"', o['substitute']):
             try: rx = re.compile(pat)
-            except Exception: print('REGEX', sk.cfg, s['name'], 'does not compile:', pat); continue
+            except Exception: found('REGEX', sk.cfg, s['name'], 'does not compile:', pat); continue
             zero = any((m := rx.match(t)) is not None and m.end() == 0 for t in ['RPM', 'x', ' 1'])
             if zero or (rx.search('') is not None and rep == ''):
-                print('FREEZE', sk.cfg, s['name'], 'pattern can match nothing:', pat)
+                found('FREEZE', sk.cfg, s['name'], 'pattern can match nothing:', pat)
+
+print('findings', n)
+if __name__ == '__main__': sys.exit(1 if n else 0)

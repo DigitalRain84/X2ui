@@ -11,9 +11,14 @@ def run(args):
     return p.returncode, (p.stdout or '') + (p.stderr or '')
 
 
-def last_number(text, pattern):
+def count(text, pattern):
+    """the sum of every count a check reports (luacheck.py reports two), None when it reports none: it stopped early"""
     m = re.findall(pattern, text)
-    return int(m[-1]) if m else None
+    return sum(map(int, m)) if m else None
+
+
+# names varcheck.py can't place, all harmless: [PlayStop] is a bang, [KMGT] and [mhs] are regular expressions
+KNOWN = {'sec [PlayStop]', 'sec [KMGT]', 'sec [mhs]'}
 
 
 def main():
@@ -25,18 +30,21 @@ def main():
     # each check reports a count that must be 0
     for script, pattern, label in (('luacheck.py', r'bad (\d+)', 'Lua syntax (5.4 compile + 5.1 subset)'),
                                    ('ordercheck.py', r'bad:? (\d+)', 'section order'),
-                                   ('deepcheck.py', r'paren issues (\d+)', 'bang and formula brackets'),
+                                   ('deepcheck.py', r'findings (\d+)', 'structure: sections, keys, includes, bangs, brackets, script calls'),
                                    ('luasmoke.py', r'with errors (\d+)', 'every script measure under a mock Rainmeter')):
         code, out = run([script])
-        n = last_number(out, pattern)
+        n = count(out, pattern)
         if code or n is None or n:
             print(out[-3000:]); print(f'FAIL {label}'); fails.append(label)
         else:
             print(f'ok   {label}')
-    # advisory: variables used without a definition the checker can see (a few known, harmless names are listed)
+    # variables and sections used without a definition the checker can see
     code, out = run(['varcheck.py'])
-    if out.strip():
-        print('note variable check:\n     ' + out.strip().replace('\n', '\n     '))
+    new = [l for l in out.splitlines() if set(re.findall(r"'([^']*)'", l)) - KNOWN or not re.search(r"\['", l)]
+    if code or new:
+        print('\n'.join(new) or out[-3000:]); print('FAIL variables'); fails.append('variables')
+    else:
+        print('ok   variables')
     for test in sorted(f for f in os.listdir(os.path.join(HERE, 'tests')) if f.startswith('test_') and f.endswith('.py')):
         code, out = run([os.path.join('tests', test)])
         print(out.rstrip())
