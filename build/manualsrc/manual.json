@@ -595,7 +595,7 @@
    ],
    [
     "li",
-    "`DETECT DRIVES` looks for drives now."
+    "`DETECT DRIVES` looks for drives and reads their types now."
    ]
   ]
  },
